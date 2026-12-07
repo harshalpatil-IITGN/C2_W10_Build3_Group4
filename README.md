@@ -1,4 +1,4 @@
-# <Product name> support inbox triage for an Indian digital bank
+# <Product name> Support inbox triage for an Indian digital bank
 
 <One paragraph, three sentences at most. Who uses this, what it decides for every message, and what it saves the bank, in the client's money. Write it last, when you have the numbers.>
 
