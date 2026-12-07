@@ -1,6 +1,6 @@
 # Field sample B: brief for people outside the team
 
-Send this to friends, family, classmates or colleagues who are not on the project team. Target: at least 5 people, 10 messages each, back by Tuesday 8 Dec evening.
+Send this to friends, family, classmates or colleagues who are not on the project team. Target: at least 10 messages gathered by each team member, back by Tuesday 8 Dec evening.
 
 ## What we are doing
 
