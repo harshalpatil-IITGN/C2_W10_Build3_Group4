@@ -29,14 +29,17 @@ def score_validation():
     train = "data/splits/train.csv"
     val = "data/splits/val.csv"
     scorer = [sys.executable, "client/accept.py"]
-    subprocess.run(scorer + ["leaks", "--train", train, "--val", val], cwd=ROOT, check=True)
+    subprocess.run(scorer + ["leaks", "--train", train,
+                   "--val", val], cwd=ROOT, check=True)
     with (ROOT / val).open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     ids = [row["id"].strip() for row in rows]
     if "" in ids or len(set(ids)) != len(ids):
-        raise ValueError("Each validation message needs a unique, nonempty id.")
+        raise ValueError(
+            "Each validation message needs a unique, nonempty id.")
     if sum(row["queue"] == "OUT_OF_SCOPE" for row in rows) != 100 or len(rows) <= 100:
-        raise ValueError("Expected banking validation rows and the 100 out-of-scope rows.")
+        raise ValueError(
+            "Expected banking validation rows and the 100 out-of-scope rows.")
 
     pred = "results/val/keyword.csv"
     result = "results/val/keyword.json"
@@ -69,7 +72,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--message", help="One customer message in quotes")
-    group.add_argument("--validation", action="store_true", help="Score Role 1's approved split")
+    group.add_argument("--validation", action="store_true",
+                       help="Score Role 1's approved split")
     args = parser.parse_args()
     if args.validation:
         score_validation()
