@@ -59,7 +59,7 @@ The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.
 
 ## I: Inputs. What you have and what you lack
 
-- **What the data is:** Banking77, 10,003 training and 3,080 test messages across 77 intents (35 to 187 training messages per intent), mapped by the bank to seven queues with `client/intent_to_queue.csv`. Out-of-scope examples come from CLINC150. Both are public sets under open licences. Exact counts in our split: 8,007 training and 2,096 validation messages, the latter including 100 out-of-scope (`data/splits/`).
+- **What the data is:** Banking77, 10,003 training and 3,080 test messages across 77 intents (35 to 187 training messages per intent), mapped by the bank to seven queues with `client/intent_to_queue.csv`. Out-of-scope examples come from CLINC150. Both are public sets under open licences. Exact counts in our split: 7,987 training and 2,096 validation messages, the latter including 100 out-of-scope (`data/splits/`).
 - **Biggest weakness for an Indian bank:** the messages were not written by this bank's customers, and the training labels contain some errors (Ying and Thomas 2022). Wording from Indian customers, such as rupee amounts, UPI, IMPS, NEFT and Hinglish phrasing, is likely missing. How often these appear in training: *(pending, data audit section 7)*.
 - **How field sample B tests this:** we gather about 10 messages per team member from family, friends and other cohorts, each labelled twice by two members (`docs/FIELD_B_BRIEF.md`). We score them apart from the frozen test and report the agreement between the two labellers, so the gap between dataset wording and real wording becomes a number.
 
