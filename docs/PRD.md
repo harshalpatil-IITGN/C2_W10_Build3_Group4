@@ -92,7 +92,16 @@ Our validation targets are stricter than the client's limits because we tune on 
 | Hand every message to a person | No automation | Passes every safety term | Fails both business terms | 0% auto-routed against the 70% minimum; Rs 12,000 per 1,000, not below the limit (brief, page 7) | Eliminated, Mon 7 Dec |
 | Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms; every fraud report goes to a desk that cannot freeze the card | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
 | Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation 23.1% (352 of 1,524 auto-routed) against the 3% limit (`results/val/keyword.json`) | Kept as the reference system; deployment verdict pending, Mon 7 Dec |
-| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen threshold *(pending, Tue 8 and Wed 9 Dec)* | Pending |
+| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen threshold: see the rows below; neural model pending | Baseline cut-offs chosen, Tue 8 Dec; neural model and ship decision pending |
+| TF-IDF baseline, no cut-off | 77-intent word model; every message auto-routed | Auto-routes 100% | Fails four terms | 19 fraud messages to a wrong queue of 159; Rs 22,080 per 1,000 (`results/val/baseline.json`) | Eliminated, Tue 8 Dec |
+| Balanced class weights, no cut-off | Same model with balanced weights | Auto-routes 100% | No better than unweighted | Rs 22,099 per 1,000 (`results/val/balanced_argmax.json`) | Eliminated, Tue 8 Dec |
+| Train directly on 7 queues | Cut-off 0.45 | Simpler labels | Fails four terms | 11 fraud to a wrong queue; 28 of 100 out-of-scope auto-routed; Rs 13,084 (`results/val/ablation_direct_7_queues.json`) | Eliminated, Tue 8 Dec |
+| Stop-word removal and stemming | Cut-off 0.45 | Passes the other four terms | Fails the fraud term | 8 fraud to a wrong queue; Rs 10,403 (`results/val/ablation_stopwords_stemming.json`) | Eliminated, Tue 8 Dec |
+| Character 3 to 5 grams | Cut-off 0.45 | Passes the other four terms | Narrowly fails the fraud term | 3 fraud to a wrong queue; Rs 5,017 (`results/val/ablation_char_3_5.json`) | Eliminated, Tue 8 Dec |
+| Out-of-scope as a 78th class | Cut-off 0.45 | Passes all five terms | Costs more than the selected policy | Rs 3,620 per 1,000 (`results/val/ablation_oos_78th_class.json`) | Eliminated, Tue 8 Dec |
+| One cut-off for all queues (0.45) | TF-IDF baseline | Passes all five terms; simplest rule | Costs more than the selected policy | Rs 3,584 per 1,000 (`results/val/threshold_0.45.json`) | Eliminated, Tue 8 Dec |
+| Two-cutoff fraud rule | Cut-off 0.45 plus a fraud guard | Passes all five terms; no fraud to a wrong queue | Costs slightly more than the selected policy | Rs 2,634 per 1,000 (`results/val/fraud_two_cutoffs.json`) | Eliminated, kept as an option, Tue 8 Dec |
+| One cut-off per queue | TF-IDF baseline, seven cut-offs (`config/thresholds.json`) | Passes all five terms at the lowest cost | Seven cut-offs tuned on validation, so the result may be optimistic | Rs 2,471 per 1,000; 0 fraud to a wrong queue; 84.0% auto-routed; 1.65% misroutes (`results/val/per_queue_thresholds.json`) | Selected baseline policy, Tue 8 Dec |
 
 ## G: Guardrails. When the system refuses and hands over
 
@@ -103,6 +112,8 @@ Our validation targets are stricter than the client's limits because we tune on 
 | Confidence below the threshold chosen on validation | A deliberately vague message such as "I need help" returns HUMAN |
 | Possible fraud with low confidence in FRAUD | A message about a payment the customer does not recognise is never auto-routed to a non-fraud queue; if unsure it goes to HUMAN (fraud rule, set by the Baseline Owner on validation) |
 | The model cannot be loaded or the input cannot be read | With the model file renamed, `predict` returns HUMAN and logs the error |
+
+**Why a confidence cut-off can reject off-topic messages:** on validation the median top-queue probability is 0.79 for banking messages and 0.28 for out-of-scope ones. At a cut-off of 0.45, 95 of 100 out-of-scope messages fall below it (93 of 100 are handed over under the selected per-queue cut-offs). The overlap is not zero: some score as high as 0.89 (`results/val/oos_histogram.png`, `oos_histogram.json`).
 
 ## E: Evidence that would change the decision
 
