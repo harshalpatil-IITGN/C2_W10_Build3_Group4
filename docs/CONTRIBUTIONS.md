@@ -1,5 +1,3 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Who did what
 
 Marks are individual. Each member's marks rest on that member's own commits, reviews, answers and chapter in the main video. A member whose contribution is thin can score lower than the team. This file is the map that points to that evidence; the evidence itself is the git history.
@@ -16,71 +14,57 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 
 | Role | Owns in code | Owns as a decision |
 |---|---|---|
-| Data and Evaluation Owner | `src/data.py`, the split, the leak check, the final frozen-test runs | What counts as a fair test |
-| Baseline and Operating-Point Owner | `src/baseline.py`, the trade-off chart | The threshold and any fraud rule |
-| Neural Model Owner | `src/neural.py`, the loss log and curve | The stopping rule and the model choice |
-| Product and Field Owner | `src/predict.py`, field sample B scoring, the cost chart, `docs/PRD.md` | Whether to ship, in the client's money |
-
-Team of three: there is no Product and Field Owner. The PRD goes to the Data Owner, `src/predict.py` to the Baseline Owner and the cost chart to the Neural Owner, and all three gather field sample B, which has 30 messages.
+| Role 1 · Data and Evaluation Owner | `src/data.py`, `tools/make_split.py`, `data/splits/`, `docs/DATA_AUDIT.md`, `results/final/`, `results/test_runs.log`, `v1-freeze` tag, `.gitignore`, `.gitattributes`, joined `video/main.mp4` | What counts as a fair test (split fraction, seed, duplicate handling, run validity) |
+| Role 2 · Baseline and Operating-Point Owner | `src/keyword_router.py`, `src/baseline.py`, `src/chart.py`, `config/settings.yaml`, `results/val/keyword.json`, `results/val/baseline.json`, trade-off chart, `docs/ERROR_SHEET.csv` | The cut-off and any fraud rule; Thursday's single change |
+| Role 3 · Neural Model Owner | `src/neural.py`, per-epoch loss log, loss curve, `models/neural_v1.pt` and vocabulary, `results/val/neural.json`, `tests/`, `requirements.txt`, `setup.sh` | The stopping rule and the model choice |
+| Role 4 · Product and Field Owner | `docs/PRD.md`, `src/predict.py`, `data/field_b.csv`, `results/field/`, cost chart, `README.md`, `docs/CONTRIBUTIONS.md`, `docs/FEEDBACK_LOG.md` | Whether to ship, and which system to recommend in the client's money |
 
 ## Members
 
-Copy one block per member. Each member fills and commits their own block.
-
-### Sharad (sharad-o1)
+### Harshal Patil (`harshalpatil-IITGN`)
 
 | Field | Entry |
 |---|---|
-| Role | Product and Field Owner |
-| Files I own | `docs/PRD.md`, `src/predict.py`, field sample B scoring, the cost chart |
-| Pull requests I authored | #1 (PRD and contributions block) |
-| Pull requests I reviewed | none yet |
-| Decisions I own | Whether to ship, in the bank's money |
-| The one number I will defend, and its file | Cost per 1,000 messages at our chosen operating point, `results/val/baseline.json` (pending Tuesday) |
-| My chapter in the main video (start time) | TBD |
+| Role | Role 1 — Data and Evaluation Owner |
+| Files I own | `tools/make_split.py`, `data/splits/train.csv`, `data/splits/val.csv`, `data/field_a.csv`, `data/frozen_test.csv`, `data/oos_train.csv`, `data/oos_val.csv`, `src/baseline_1.py`, `src/sl.py`, `data/wordcloud/`, `results/preprocessed/`, `results/val/keyword.json`, `docs/DATA_AUDIT.md` *(pending)*, `results/final/` *(pending)*, `results/test_runs.log` *(pending)* |
+| Pull requests I authored | `#4` (`Harshal_Data_and_Evaluation_Owner` — split generation, leak-check validation, `src/keyword_router.py` fix, `src/baseline_1.py`, `results/val/keyword.json`, `results/preprocessed/`); plus wordcloud upsert & `src/sl.py` updates |
+| Pull requests I reviewed | `#5` (`Shivam_Baseline_and_Operating_Point_Owner` — keyword router & `config/settings.yaml`), `#7` (`Sharad_Product_and_Field_Owner` — field sample B `label_2`, agreement `kappa 1.00`, README limitation) |
+| Decisions I own | Fair test definition: split fraction, seed, duplicate handling, and run validity (`DEC-001` pending in `docs/DECISIONS.md`) |
+| The one number I will defend, and its file | `0` validation/training text overlaps (`Leak check passed` on `8007` train / `2096` val rows via `client/accept.py leaks`), and keyword-router validation misroute rate `23.10%` (`352` of `1524` auto-routed, `58` fraud missed, `Rs 65,335.88` cost/1,000) in `results/val/keyword.json` |
+| My chapter in the main video (start time) | Data, split, and leak check *(start time pending Wednesday's recording)* |
 
-### ### Shivam Singh (@Shiv-25-AI)
+### Shivam Singh (`Shiv-25-AI`)
 
+| Field | Entry |
+|---|---|
 | Role | Role 2 — Baseline and Operating-Point Owner |
-| Files I own | Monday: `src/keyword_router.py`, `config/settings.yaml` and `results/val/keyword.json` (score pending Role 1’s approved validation split). |
-| Pull requests I authored | 
-| Pull requests I reviewed | Pending — I am assigned to review Role 1’s data-split PR. |
-| Decisions I own | On Monday, I check the bank’s “one in five” wrong-route estimate. I also own baseline threshold selection and any fraud-specific routing rule. |
-| The one number I will defend, and its file | Keyword-router wrong-route rate on validation = wrong automatic routes ÷ all automatic routes × 100. The measured value will come from `results/val/keyword.json`. |
-| My chapter in the main video (start time) | Keyword router, TF-IDF baseline and threshold selection. Start time pending Wednesday’s recording. |
+| Files I own | `src/keyword_router.py`, `config/settings.yaml`, `results/val/keyword.json`, `src/baseline.py` *(pending)*, `src/chart.py` *(pending)*, `results/val/baseline.json` *(pending)*, trade-off chart *(pending)*, `docs/ERROR_SHEET.csv` *(pending)* |
+| Pull requests I authored | `#5` (`Shivam_Baseline_and_Operating_Point_Owner` — `src/keyword_router.py`, `config/settings.yaml`) |
+| Pull requests I reviewed | Pending *(assigned to review Role 1's data split & Role 4's `src/predict.py`)* |
+| Decisions I own | Validation of the bank's "one in five" wrong-route estimate, baseline operating-point threshold selection, any fraud-specific routing rule, and Thursday's single change (`DEC-002`, `DEC-003`, `DEC-005`, `DEC-006` pending in `docs/DECISIONS.md`) |
+| The one number I will defend, and its file | Keyword-router wrong-route rate on validation: `23.10%` (`352` of `1524` auto-routed; `+3.10` pp vs the client's `20%` estimate) in `results/val/keyword.json`; baseline threshold numbers pending `results/val/baseline.json` |
+| My chapter in the main video (start time) | Keyword router, TF-IDF baseline, and threshold selection *(start time pending Wednesday's recording)* |
 
-### <Name> (<GitHub handle>)
-
-| Field | Entry |
-|---|---|
-| Role | |
-| Files I own | |
-| Pull requests I authored | |
-| Pull requests I reviewed | |
-| Decisions I own | |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
-
-### <Name> (<GitHub handle>)
+### Vasudev Kamath Mundkur (`vasudevkamath`)
 
 | Field | Entry |
 |---|---|
-| Role | |
-| Files I own | |
-| Pull requests I authored | |
-| Pull requests I reviewed | |
-| Decisions I own | |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
+| Role | Role 3 — Neural Model Owner |
+| Files I own | `src/neural.py` *(pending)*, per-epoch loss log & loss curve *(pending)*, `models/neural_v1.pt` and `models/neural_v1_vocab.json` *(pending)*, `results/val/neural.json` *(pending)*, `tests/` *(pending)*, `requirements.txt`, `setup.sh`, `README.md` (`f3fa657`, `bde94e8`) |
+| Pull requests I authored | Direct commits `f3fa657`, `bde94e8` on `Vasudev_Neural_Model_Owner` (`README.md` updates); neural model PR pending |
+| Pull requests I reviewed | Pending *(assigned to counter-sign Role 1's leak check, review Role 2's keyword router / baseline / `DEC-003`, and second-tag `docs/ERROR_SHEET.csv`)* |
+| Decisions I own | Neural stopping rule (`DEC-004`, written before full training) and neural model choice |
+| The one number I will defend, and its file | Validation loss at the stopping epoch and validation metrics in `results/val/neural.json` *(pending Stage 3 training)* |
+| My chapter in the main video (start time) | Neural model, loss curve, and stopping rule *(start time pending Wednesday's recording)* |
 
-### <Name> (<GitHub handle>)
+### Sharad Panchal (`sharad-o1`)
 
 | Field | Entry |
 |---|---|
-| Role | |
-| Files I own | |
-| Pull requests I authored | |
-| Pull requests I reviewed | |
-| Decisions I own | |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
+| Role | Role 4 — Product and Field Owner |
+| Files I own | `docs/PRD.md`, `src/predict.py` *(pending)*, `data/field_b.csv`, `results/field/` (`results/field/b_agreement.txt`), cost chart *(pending)*, `README.md`, `docs/CONTRIBUTIONS.md`, `docs/FEEDBACK_LOG.md` *(pending)*, `tools/snapshot.py`, `video/README.md`, `.gitattributes` |
+| Pull requests I authored | `#1`, `#2`, `#6`, `#7`, `#8` (`Sharad_Product_and_Field_Owner` — `docs/PRD.md`, `tools/snapshot.py`, `video/README.md`, `.gitattributes`, client-built data files, `data/field_b.csv` messages & `label_1`/`label_2` settlement, `results/field/b_agreement.txt`, `README.md` field sample B limitation) |
+| Pull requests I reviewed | Merged `#1`, `#2`, `#6`, `#8` on `main` / `staging` |
+| Decisions I own | Whether to ship, and which system to recommend to the bank in the client's money |
+| The one number I will defend, and its file | Field sample B inter-labeller agreement (`kappa 1.00` in `results/field/b_agreement.txt`) and cost per 1,000 messages at our chosen operating point (`results/val/baseline.json`, pending) |
+| My chapter in the main video (start time) | Field samples, agreement, and what they say about the client's third claim *(start time pending Wednesday's recording)* |

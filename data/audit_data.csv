@@ -1,0 +1,51 @@
+id,text,intent,queue
+S51,How old does someone need to be to register for an account?,age_limit,ACCOUNT
+S52,Do you offer banking services in Canada or only in Europe?,country_support,ACCOUNT
+S53,I moved to a new apartment and need to update my home address in the app.,edit_personal_details,ACCOUNT
+S54,"Please delete my account permanently, I no longer need it.",terminate_account,ACCOUNT
+S55,My passport scan keeps failing during the identity check. What should I do?,verify_my_identity,ACCOUNT
+S56,Why do I have to upload a selfie and my ID just to use the app?,why_verify_identity,ACCOUNT
+S57,I changed my phone number recently—how do I update it on my profile?,edit_personal_details,ACCOUNT
+S58,"I just received my new debit card in the mail, how do I activate it?",activate_my_card,CARDS
+S59,Can I link my card to Apple Pay for contactless payments?,apple_pay_or_google_pay,CARDS
+S60,It has been two weeks since I ordered my card and it still hasn't arrived.,card_arrival,CARDS
+S61,My contactless chip stopped working at the grocery store today.,card_not_working,CARDS
+S62,Can I reset my card PIN directly inside the mobile app?,change_pin,CARDS
+S63,My card was declined at a restaurant even though I have plenty of balance.,declined_card_payment,CARDS
+S64,How do I request a physical card instead of just using the virtual one?,get_physical_card,CARDS
+S65,I entered the wrong PIN three times at a terminal and now my card is locked.,pin_blocked,CARDS
+S66,Which ATMs can I use to withdraw cash without running into issues?,atm_support,CASH
+S67,Does my card work at international ATMs when I travel abroad?,atm_support,CASH
+S68,I tried taking out £100 at an ATM and it gave me an error message.,declined_cash_withdrawal,CASH
+S69,The ATM debited my account for $50 but didn't dispense any bills.,wrong_amount_of_cash_received,CASH
+S70,Is there a daily limit on how much cash I can pull out from an ATM?,atm_support,CASH
+S71,My cash withdrawal from this morning is still showing as pending.,pending_cash_withdrawal,CASH
+S72,Why was I charged an extra fee for paying with my card overseas?,card_payment_fee_charged,CHARGES
+S73,The EUR to GBP conversion rate on my hotel payment looks way off.,card_payment_wrong_exchange_rate,CHARGES
+S74,Is there a markup fee when converting currencies over the weekend?,exchange_charge,CHARGES
+S75,How do I convert my GBP balance into Euros directly in the app?,exchange_via_app,CHARGES
+S76,There is a mysterious £5 fee on my monthly statement that I don't understand.,extra_charge_on_statement,CHARGES
+S77,The merchant cancelled my order last week—can you help me get a refund?,request_refund,CHARGES
+S78,Why did a card payment from yesterday suddenly disappear and revert?,reverted_card_payment?,CHARGES
+S79,Do you charge anything when I top up my balance via bank transfer?,top_up_by_bank_transfer_charge,CHARGES
+S80,There is a £42 online charge on my account that I definitely did not make.,card_payment_not_recognised,FRAUD
+S81,Someone withdrew cash from my account at an ATM in another city!,cash_withdrawal_not_recognised,FRAUD
+S82,I think my card details were skimmed—there are three strange transactions.,compromised_card,FRAUD
+S83,I left my wallet on the train and need to freeze my card immediately.,lost_or_stolen_card,FRAUD
+S84,I don't recognise this subscription charge from a merchant I've never used.,card_payment_not_recognised,FRAUD
+S85,"My card was stolen out of my bag, please block it right now.",lost_or_stolen_card,FRAUD
+S86,I see an ATM withdrawal on my feed from 2 AM while I was asleep.,cash_withdrawal_not_recognised,FRAUD
+S87,I received a suspicious verification code I didn't request—is my card compromised?,compromised_card,FRAUD
+S88,I topped up my account two hours ago and it's still stuck in pending.,pending_top_up,TOPUPS
+S89,What is the maximum amount I can add to my account in a single day?,top_up_limits,TOPUPS
+S90,My top-up went through and then got reversed back to my bank account.,top_up_reverted,TOPUPS
+S91,Can I add funds to my account using a Visa debit card?,topping_up_by_card,TOPUPS
+S92,Why did my card top-up fail when I tried adding £200?,top_up_failed,TOPUPS
+S93,How long does a bank transfer top-up usually take to show up?,pending_top_up,TOPUPS
+S94,"Every time I try to wire money to my landlord, the transfer gets declined.",declined_transfer,TRANSFERS
+S95,My transfer to my friend failed twice even though the IBAN is right.,failed_transfer,TRANSFERS
+S96,Where can I find my account number and sort code to receive my salary?,receiving_money,TRANSFERS
+S97,Why was my bank transfer rejected without any explanation?,declined_transfer,TRANSFERS
+S98,Someone sent me money yesterday and I still haven't received it.,receiving_money,TRANSFERS
+S99,I tried sending funds to an external bank account and got a failure notice.,failed_transfer,TRANSFERS
+S100,Can I receive international transfers in USD into my account?,receiving_money,TRANSFERS
