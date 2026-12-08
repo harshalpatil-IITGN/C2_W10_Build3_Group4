@@ -27,17 +27,27 @@ Team of three: there is no Product and Field Owner. The PRD goes to the Data Own
 
 Copy one block per member. Each member fills and commits their own block.
 
-### <Name> (<GitHub handle>)
+### Sharad (sharad-o1)
 
 | Field | Entry |
 |---|---|
-| Role | |
-| Files I own | |
-| Pull requests I authored | <#n, #n> |
-| Pull requests I reviewed | <#n, #n> |
-| Decisions I own | <DEC-00n, DEC-00n> |
-| The one number I will defend, and its file | |
-| My chapter in the main video (start time) | |
+| Role | Product and Field Owner |
+| Files I own | `docs/PRD.md`, `src/predict.py`, field sample B scoring, the cost chart |
+| Pull requests I authored | #1 (PRD and contributions block) |
+| Pull requests I reviewed | none yet |
+| Decisions I own | Whether to ship, in the bank's money |
+| The one number I will defend, and its file | Cost per 1,000 messages at our chosen operating point, `results/val/baseline.json` (pending Tuesday) |
+| My chapter in the main video (start time) | TBD |
+
+### ### Shivam Singh (@Shiv-25-AI)
+
+| Role | Role 2 — Baseline and Operating-Point Owner |
+| Files I own | Monday: `src/keyword_router.py`, `config/settings.yaml` and `results/val/keyword.json` (score pending Role 1’s approved validation split). |
+| Pull requests I authored | 
+| Pull requests I reviewed | Pending — I am assigned to review Role 1’s data-split PR. |
+| Decisions I own | On Monday, I check the bank’s “one in five” wrong-route estimate. I also own baseline threshold selection and any fraud-specific routing rule. |
+| The one number I will defend, and its file | Keyword-router wrong-route rate on validation = wrong automatic routes ÷ all automatic routes × 100. The measured value will come from `results/val/keyword.json`. |
+| My chapter in the main video (start time) | Keyword router, TF-IDF baseline and threshold selection. Start time pending Wednesday’s recording. |
 
 ### <Name> (<GitHub handle>)
 
