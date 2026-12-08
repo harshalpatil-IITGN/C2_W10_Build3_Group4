@@ -1,0 +1,23 @@
+{
+  "gold": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\data\\splits\\val.csv",
+  "pred": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\results\\val\\threshold_0.25.csv",
+  "scoring_source": "client/accept.py",
+  "n": 2096,
+  "auto": 2049,
+  "mis": 164,
+  "fraud": 159,
+  "fraud_missed": 18,
+  "oos": 100,
+  "oos_auto": 76,
+  "humans": 47,
+  "cost": 20574.43,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": false,
+    "Out-of-scope messages auto-routed": false,
+    "Misroutes among auto-routed messages": false,
+    "Messages auto-routed": true,
+    "Cost per 1,000 messages": false
+  },
+  "all_terms_pass": false,
+  "threshold": 0.25
+}
