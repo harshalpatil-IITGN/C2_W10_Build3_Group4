@@ -8,5 +8,5 @@
   "oos_below_cutoff": 95,
   "oos_median_top_probability": 0.282,
   "oos_max_top_probability": 0.889,
-  "oos_handed_over_with_per_queue_cutoffs": 93
+  "oos_handed_over_with_selected_setup": 95
 }

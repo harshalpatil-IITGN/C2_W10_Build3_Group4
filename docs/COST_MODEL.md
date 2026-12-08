@@ -39,6 +39,9 @@ Redraw with `python src/product_charts.py`.
 | No cut-off | Rs 22,080 | `results/val/baseline.json` |
 | One cut-off, 0.45 (cheapest single value) | Rs 3,584 | `results/val/threshold_0.45.json` |
 | One cut-off, 0.95 | Rs 10,311 | `results/val/threshold_0.95.json` |
-| One cut-off per queue (selected) | Rs 2,471 | `results/val/per_queue_thresholds.json` |
+| One cut-off per queue | Rs 2,471 | `results/val/per_queue_thresholds.json` |
+| 0.45 plus the two-cut-off fraud rule (selected) | Rs 2,634 | `results/val/fraud_two_cutoffs.json` |
+
+The selected setup is not the cheapest: it pays Rs 163 more per 1,000 for a fraud check that applies even when FRAUD is not the top queue.
 
 Reading: below 0.45 missed fraud drives the cost; above it the cost of handing messages to a person does.

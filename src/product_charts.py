@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from predict import load, route
+
 ROOT = Path(__file__).resolve().parents[1]
 VAL_RESULTS = ROOT / "results" / "val"
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -32,7 +34,7 @@ plt.rcParams.update({
 
 def cost_chart():
     s = pd.read_csv(VAL_RESULTS / "threshold_sweep.csv")
-    chosen = json.loads((VAL_RESULTS / "per_queue_thresholds.json").read_text())
+    chosen = json.loads((VAL_RESULTS / "fraud_two_cutoffs.json").read_text())
     parts = [
         ("Handed to a person (Rs 12 each)", s.humans * 12, BLUE),
         ("Wrong queue (Rs 40 each)", s.mis * 40, AQUA),
@@ -51,7 +53,7 @@ def cost_chart():
     ax.text(0.975, 12300, "Bank limit: below Rs 12,000", ha="right", color=INK)
     best = s.loc[s.cost.idxmin()]
     ax.annotate(f"Cheapest single cut-off {best.threshold:.2f}: Rs {best.cost:,.0f}\n"
-                f"Chosen per-queue cut-offs: Rs {chosen['cost']:,.0f}",
+                f"Chosen, 0.45 plus fraud rule: Rs {chosen['cost']:,.0f}",
                 xy=(best.threshold, best.cost + 200), xytext=(0.47, 8200),
                 arrowprops={"arrowstyle": "-", "color": MUTED})
     ax.set_xticks(s.threshold[1::2])
@@ -75,12 +77,12 @@ def oos_histogram():
     qprobs = np.zeros((len(val), len(queues)))
     for j, intent in enumerate(bundle["model"].classes_):
         qprobs[:, queues.index(bundle["intent_to_queue"][intent])] += probs[:, j]
-    top, top_p = qprobs.argmax(axis=1), qprobs.max(axis=1)
+    top_p = qprobs.max(axis=1)
 
     # The saved model must reproduce the scored predictions before we chart it.
-    cuts = bundle["per_queue_thresholds"]
-    pred = [queues[i] if p >= cuts[queues[i]] else "HUMAN" for i, p in zip(top, top_p)]
-    scored = pd.read_csv(VAL_RESULTS / "per_queue_thresholds.csv")
+    _, cuts = load()
+    pred = [route(text, bundle, cuts)[0] for text in val.text.astype(str)]
+    scored = pd.read_csv(VAL_RESULTS / "fraud_two_cutoffs.csv")
     differ = int((np.array(pred) != scored.queue.to_numpy()).sum())
     assert differ == 0, f"saved model disagrees with the scored predictions on {differ} rows"
 
@@ -116,7 +118,7 @@ def oos_histogram():
         "oos_below_cutoff": int((top_p[oos] < cut).sum()),
         "oos_median_top_probability": round(float(np.median(top_p[oos])), 3),
         "oos_max_top_probability": round(float(top_p[oos].max()), 3),
-        "oos_handed_over_with_per_queue_cutoffs": int(sum(p == "HUMAN" for p, o in zip(pred, oos) if o)),
+        "oos_handed_over_with_selected_setup": int(sum(p == "HUMAN" for p, o in zip(pred, oos) if o)),
     }
     (VAL_RESULTS / "oos_histogram.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
