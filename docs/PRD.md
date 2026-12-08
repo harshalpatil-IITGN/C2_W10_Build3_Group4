@@ -90,8 +90,8 @@ Our validation targets are stricter than the client's limits because we tune on 
 | Option | What it is | Evidence for | Evidence against | The deciding number | Verdict and date |
 |---|---|---|---|---|---|
 | Hand every message to a person | No automation | Passes every safety term | Fails both business terms | 0% auto-routed against the 70% minimum; Rs 12,000 per 1,000, not below the limit (brief, page 7) | Eliminated, Mon 7 Dec |
-| Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
-| Keep the bank's keyword router | The current system | Already in production | The client says one in five land wrong | Misroute rate on validation *(pending, `results/val/keyword.json`)* | Pending, Mon 7 Dec |
+| Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms; every fraud report goes to a desk that cannot freeze the card | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
+| Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation *(pending, `results/val/keyword.json`)* | Kept as the reference system; deployment verdict pending, Mon 7 Dec |
 | Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen threshold *(pending, Tue 8 and Wed 9 Dec)* | Pending |
 
 ## G: Guardrails. When the system refuses and hands over
