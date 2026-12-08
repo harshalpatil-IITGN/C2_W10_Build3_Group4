@@ -1,6 +1,6 @@
 {
-  "gold": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\data\\splits\\val.csv",
-  "pred": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\results\\val\\threshold_0.80.csv",
+  "gold": "E:\\IITGN_Projects\\Week_10(build_week)\\C2_W10_Build3_Kit\\C2_W10_Build3_Kit\\repo-starter\\data\\splits\\val.csv",
+  "pred": "E:\\IITGN_Projects\\Week_10(build_week)\\C2_W10_Build3_Kit\\C2_W10_Build3_Kit\\repo-starter\\results\\val\\threshold_0.80.csv",
   "scoring_source": "client/accept.py",
   "n": 2096,
   "auto": 941,
