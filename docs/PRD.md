@@ -54,8 +54,8 @@ The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.
 **The client's claims and how we test them.**
 
 1. "About one message in five lands in the wrong queue." Settled by the keyword router's misroute rate on our validation set, scored by `client/accept.py`. A rate near 20% supports the claim; a very different rate means it was a guess.
-2. "93% accuracy." Addressed in the data audit (label quality) and by reporting the five client terms instead of one accuracy figure.
-3. "Customers write like the dataset." Tested with field samples A and B.
+2. "93% accuracy." Settled by the number of fraud messages auto-routed to a wrong queue on the frozen test (client limit 4 of 240), in `results/final/<system>.json`. If a system exceeds the limit, an accuracy figure does not make it safe to ship. Label quality, which limits what any accuracy figure means, is covered in the data audit, and we report all five client terms.
+3. "Customers write like the dataset." Settled by the misroute rate among auto-routed messages on field sample B, in `results/field/b_<system>.json`, compared with the same system's rate on validation. More than double the validation rate counts against the claim. Field sample A (`results/field/a_<system>.json`) is a second check.
 
 ## I: Inputs. What you have and what you lack
 
