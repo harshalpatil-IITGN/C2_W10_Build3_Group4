@@ -33,7 +33,7 @@ Copy one block per member. Each member fills and commits their own block.
 |---|---|
 | Role | Product and Field Owner |
 | Files I own | `docs/PRD.md`, `src/predict.py`, field sample B scoring, the cost chart |
-| Pull requests I authored | #1 (PRD and contributions block) |
+| Pull requests I authored | #1 (PRD and contributions block), #2 (field sample B messages and data files), #6 (staging merge), #7 (field sample B labels and agreement), #8 (PRD claims 2 and 3) |
 | Pull requests I reviewed | none yet |
 | Decisions I own | Whether to ship, in the bank's money |
 | The one number I will defend, and its file | Cost per 1,000 messages at our chosen operating point, `results/val/baseline.json` (pending Tuesday) |
