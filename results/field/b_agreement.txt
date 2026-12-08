@@ -1,0 +1,3 @@
+
+Field sample B: 40 messages. The two labellers agree on 40 (100%).
+Agreement beyond chance (Cohen's kappa): 1.00

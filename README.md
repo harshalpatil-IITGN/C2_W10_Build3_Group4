@@ -47,7 +47,7 @@ python client/build_data.py       # downloads and checks the data; builds the fr
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
 | A | 360 banking and card messages written for another dataset | | `results/field/` |
-| B | <n> messages written by people outside the team; labeller agreement <x>% (kappa <y>) | | `results/field/` |
+| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | | `results/field/` |
 
 <Two sentences: what the field samples say about the client's third claim.>
 
