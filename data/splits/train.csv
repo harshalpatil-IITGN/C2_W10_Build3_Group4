@@ -1377,8 +1377,6 @@ TR01374,Can you unblock my blocked pin?,CARDS,pin_blocked
 TR01375,"My PIN is unlocked, what do I do?",CARDS,pin_blocked
 TR01376,My account is locked because I used the wrong pin too many times.  Please help.p,CARDS,pin_blocked
 TR01377,"After putting in the wrong PIN too many times, I was blocked. Can you assist me in changing it?",CARDS,pin_blocked
-TR01378,"
-How do I unblock my PIN?",CARDS,pin_blocked
 TR01379,What happens if I forget my PIN?,CARDS,pin_blocked
 TR01380,I managed to drunken block my card :(( Help!,CARDS,pin_blocked
 TR01381,Why is my PIN blocked?,CARDS,pin_blocked
@@ -1651,7 +1649,6 @@ TR01647,How do I know if my top-up went through?,TOPUPS,pending_top_up
 TR01648,Can you please sort out your top up? I need this to go through asap because I really need the money. It's already been pending for an hour.,TOPUPS,pending_top_up
 TR01649,Can you tell me why my pop-up is still pending?,TOPUPS,pending_top_up
 TR01650,What's taking my top-up so long?,TOPUPS,pending_top_up
-TR01651,When will my top up process?,TOPUPS,pending_top_up
 TR01652,Can you explain to me why a top-up would still be pending?,TOPUPS,pending_top_up
 TR01653,How long will it take for my top up to work? It's still pending,TOPUPS,pending_top_up
 TR01654,Isn't my top-up supposed to mean its complete?,TOPUPS,pending_top_up
@@ -1852,12 +1849,9 @@ TR01848,Do I need to use a limit on top-ups?,TOPUPS,top_up_limits
 TR01849,What amount can I top-up?,TOPUPS,top_up_limits
 TR01850,Can you tell me the limit for top ups?,TOPUPS,top_up_limits
 TR01851,I need someone to assist me with explaining how much I can top-up.,TOPUPS,top_up_limits
-TR01852,What is the most I can top-up?,TOPUPS,top_up_limits
-TR01853,Is there a limit for top ups?,TOPUPS,top_up_limits
 TR01854,How often can I top up my account?,TOPUPS,top_up_limits
 TR01855,What's the amount that I can top-up?,TOPUPS,top_up_limits
 TR01856,Do you limit my top-ups?,TOPUPS,top_up_limits
-TR01857,is there a limit on top ups,TOPUPS,top_up_limits
 TR01858,What is the top-up limit on my cards?,TOPUPS,top_up_limits
 TR01859,What's my limit for topping up?,TOPUPS,top_up_limits
 TR01860,what are limits to top up,TOPUPS,top_up_limits
@@ -1866,7 +1860,6 @@ TR01862,How much is the limit for top-ups?,TOPUPS,top_up_limits
 TR01863,How much can I top up on my card?,TOPUPS,top_up_limits
 TR01864,limits on top ups,TOPUPS,top_up_limits
 TR01865,What is the daily limit on my card?,TOPUPS,top_up_limits
-TR01866,What's the top-up limit?,TOPUPS,top_up_limits
 TR01867,Why did I only receive a partial amount of what I tried to withdraw?,CASH,wrong_amount_of_cash_received
 TR01868,my atm transaction was wrong,CASH,wrong_amount_of_cash_received
 TR01869,The ATM didn't give me enough money.,CASH,wrong_amount_of_cash_received
@@ -2485,7 +2478,6 @@ TR02481,How do I know where I can use my card?,CARDS,card_acceptance
 TR02482,Are there businesses that don't accept this card?,CARDS,card_acceptance
 TR02483,Is the card welcomed by everybody?,CARDS,card_acceptance
 TR02484,Do you have a list of businesses that accept this card?,CARDS,card_acceptance
-TR02485,What businesses accept this card?,CARDS,card_acceptance
 TR02486,This card is accepted by what businesses?,CARDS,card_acceptance
 TR02487,WHAT IS THE ATMOSPHERE OF IT,CARDS,card_acceptance
 TR02488,What kind of businesses will take my card?,CARDS,card_acceptance
@@ -2495,8 +2487,6 @@ TR02491,Who accepts the card?,CARDS,card_acceptance
 TR02492,You accepts my card?,CARDS,card_acceptance
 TR02493,Is my card accepted anywhere?,CARDS,card_acceptance
 TR02494,Is my card denied anywhere?,CARDS,card_acceptance
-TR02495,"
-Where can I use my card?",CARDS,card_acceptance
 TR02496,Where can I use my Mastercard?,CARDS,card_acceptance
 TR02497,where is card accepted,CARDS,card_acceptance
 TR02498,Where can my card be used?,CARDS,card_acceptance
@@ -2972,7 +2962,6 @@ TR02967,"Change of location, need to change details",ACCOUNT,edit_personal_detai
 TR02968,How can I edit my personal details in the app?,ACCOUNT,edit_personal_details
 TR02969,I would like to change my personal details.,ACCOUNT,edit_personal_details
 TR02970,Can you walk me through how I can edit some of my personal information?,ACCOUNT,edit_personal_details
-TR02971,How do I change my address ?,ACCOUNT,edit_personal_details
 TR02972,Can I change my name?  I am not married.,ACCOUNT,edit_personal_details
 TR02973,"Since I got married, I need to change my name.",ACCOUNT,edit_personal_details
 TR02974,Is it possible to change my address?,ACCOUNT,edit_personal_details
@@ -2991,7 +2980,6 @@ TR02986,I just got married and need to change my name on the account,ACCOUNT,edi
 TR02987,How do I update my address?,ACCOUNT,edit_personal_details
 TR02988,I just got married and I need to change my name,ACCOUNT,edit_personal_details
 TR02989,Can I update my details?,ACCOUNT,edit_personal_details
-TR02990,I need to update my address.,ACCOUNT,edit_personal_details
 TR02991,is there a way to change name?,ACCOUNT,edit_personal_details
 TR02992,I must change my address.,ACCOUNT,edit_personal_details
 TR02993,How do I modify my details?,ACCOUNT,edit_personal_details
@@ -3582,8 +3570,6 @@ TR03577,I sees some suspicious spending on my credit card that I don't recall I 
 TR03578,There are charges on my card that I haven't purchased.,FRAUD,compromised_card
 TR03579,I suspect someone used my card.,FRAUD,compromised_card
 TR03580,Please tell me how you can stop unauthorized payments from being made on my card since on this bill I see that this has happened. There are transactions that I never made from a place I've never been to.,FRAUD,compromised_card
-TR03581,"There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.
-",FRAUD,compromised_card
 TR03582,Someone has been using my card. There are unfamiliar transactions on there. Can you freeze the card to keep this from happening?,FRAUD,compromised_card
 TR03583,What can I do if my card details where stolen from my car? I think they used my card to buy gas.,FRAUD,compromised_card
 TR03584,"I can't be sure, but I think that someone may be using my card.",FRAUD,compromised_card
@@ -3661,8 +3647,6 @@ TR03655,Is there a way to find an ATM around me?,CASH,atm_support
 TR03656,Will any ATM's decline my card?,CASH,atm_support
 TR03657,What ATMs can I use my card?,CASH,atm_support
 TR03658,What cash stations take this card?,CASH,atm_support
-TR03659,"
-At which ATMs can I use this card?",CASH,atm_support
 TR03660,Please provide me a list of ATMs that accept my card.,CASH,atm_support
 TR03661,Can I use my card at an ATM?,CASH,atm_support
 TR03662,Where is the nearest Mastercard ATM?,CASH,atm_support
@@ -5744,7 +5728,6 @@ TR05735,I didn't know there was a charge for tranferring. What is the charge?,CH
 TR05736,"I transferred money, why was charged for an extra fee?",CHARGES,transfer_fee_charged
 TR05737,When I made a transfer I was charged extra.,CHARGES,transfer_fee_charged
 TR05738,I've been using my account while abroad for a while but only recently I've been charged a fee. Why am I only being charged a fee now.,CHARGES,transfer_fee_charged
-TR05739,why am I being charged a fee for transferring money ?,CHARGES,transfer_fee_charged
 TR05740,I transferred money from one account to another account and I charged a fee for it. Why is that?,CHARGES,transfer_fee_charged
 TR05741,Why was I charged extra when transferring?,CHARGES,transfer_fee_charged
 TR05742,During the last month I used this account to make payments for my place abroad. I noticed the fees have increased and I wonder why. Shouldn't frequent users have less fees as incentive to keep using instead of increasing them out of nowhere?,CHARGES,transfer_fee_charged
@@ -6033,7 +6016,6 @@ TR06024,Hello. I'm trying to transfer some money to a friend but it keeps gettin
 TR06025,I've been trying to make a transfer and it doesn't seem to be working. (5 times) What is wrong with your system?,TRANSFERS,failed_transfer
 TR06026,Why are my transfers not going through.  I have tried over 4 times to get it to work.  This is just a simple transfer.  Is something else causing this in the system?  Is it broken?,TRANSFERS,failed_transfer
 TR06027,Why was I not able to complete my transfer?,TRANSFERS,failed_transfer
-TR06028,"The transfer keeps failing , I tried to transfer some money to friends this morning but it keeps getting rejected for some reason, Would you please check the issue?",TRANSFERS,failed_transfer
 TR06029,Why was my transaction declined?,TRANSFERS,failed_transfer
 TR06030,Why wouldn't a transfer go through?,TRANSFERS,failed_transfer
 TR06031,Can you please tell me why my transfer failed?,TRANSFERS,failed_transfer
@@ -6165,7 +6147,6 @@ TR06155,For what reason must I authenticate the top up?,TOPUPS,verify_top_up
 TR06156,what's my top-up verification code?,TOPUPS,verify_top_up
 TR06157,Does the top-up need verified?,TOPUPS,verify_top_up
 TR06158,I am having trouble finding the top-up card verification code.,TOPUPS,verify_top_up
-TR06159,Where can I find the top up verification code?,TOPUPS,verify_top_up
 TR06160,How is top-up verified?,TOPUPS,verify_top_up
 TR06161,Do I need to verify my top-up card?,TOPUPS,verify_top_up
 TR06162,How do i verify my card?,TOPUPS,verify_top_up
@@ -6390,7 +6371,6 @@ TR06380,Can I cash deposit to top up my account,TOPUPS,top_up_by_cash_or_cheque
 TR06381,How dp i top up with a cheque ?,TOPUPS,top_up_by_cash_or_cheque
 TR06382,I would like to use this cheque to top up.  Can you tell me how to do that?,TOPUPS,top_up_by_cash_or_cheque
 TR06383,What are the steps for depositing cash into my account?,TOPUPS,top_up_by_cash_or_cheque
-TR06384,Can I top-up by cheque?,TOPUPS,top_up_by_cash_or_cheque
 TR06385,Can I use a cheque to top up my account,TOPUPS,top_up_by_cash_or_cheque
 TR06386,I'm trying to use a cheque to top up,TOPUPS,top_up_by_cash_or_cheque
 TR06387,How do you top up with a cheque?,TOPUPS,top_up_by_cash_or_cheque
@@ -6830,7 +6810,6 @@ TR06820,"I attempted to top-up with my card this morning, but the transaction wa
 TR06821,I tried to top-up but it got denied.,TOPUPS,top_up_failed
 TR06822,I think the top up failed,TOPUPS,top_up_failed
 TR06823,My credit card was just denied for top up! Can you tell me why this happened and what's going on?,TOPUPS,top_up_failed
-TR06824,My top up has failed,TOPUPS,top_up_failed
 TR06825,Why is it failing to top-up?,TOPUPS,top_up_failed
 TR06826,I can't get the top-up to work! What's going on here.,TOPUPS,top_up_failed
 TR06827,How do I know if my top up worked?,TOPUPS,top_up_failed
@@ -6845,7 +6824,6 @@ TR06835,"I have the funds, why can I not use my top-up?",TOPUPS,top_up_failed
 TR06836,"Hello, I trying to top up with my card today but it didn't work. When I tried last time it worked but today it isn't. Could you take a look at it for me?",TOPUPS,top_up_failed
 TR06837,Why are you keeping my money from me by declining my card? What is going on?,TOPUPS,top_up_failed
 TR06838,"I desperately need to top-up my card, so why is it being declined? Can you solve this for me? I need to use my card immediately!",TOPUPS,top_up_failed
-TR06839,Why did the app deny my top-up?,TOPUPS,top_up_failed
 TR06840,My top-up was rejected,TOPUPS,top_up_failed
 TR06841,Fix my top up,TOPUPS,top_up_failed
 TR06842,I am having problems with a top-up.,TOPUPS,top_up_failed
@@ -6871,7 +6849,6 @@ TR06861,I have been trying unsuccessfully to top-up my card.  Is the system down
 TR06862,I am having a huge problem with my card being declined and it's really important that I top-up today.  Would you please look into this further and let me know how I can get this fixed?,TOPUPS,top_up_failed
 TR06863,"My card keeps getting declined when I try to use it.  I would like to top-up, but it is not going though.",TOPUPS,top_up_failed
 TR06864,"I just topped up, and the app denied it.",TOPUPS,top_up_failed
-TR06865,Why did my top-up not work?,TOPUPS,top_up_failed
 TR06866,"Hi I've been trying to top up my card for the past day but it gets declined, I need it topped up urgently! Can somebody get back to me to resolve this or explain any different ways I can top up my card?",TOPUPS,top_up_failed
 TR06867,Please explain why my top-up didn't go through.,TOPUPS,top_up_failed
 TR06868,Can you tell me why my credit card was declined while trying to top-up?,TOPUPS,top_up_failed
@@ -7754,7 +7731,6 @@ TR07744,Can I use the apple watch to make a top-up?,CARDS,apple_pay_or_google_pa
 TR07745,"My American express works with my apple pay, why is top up not working?",CARDS,apple_pay_or_google_pay
 TR07746,I would like to know if I can top up with Google Pay.,CARDS,apple_pay_or_google_pay
 TR07747,Can I top up using my apple watch?,CARDS,apple_pay_or_google_pay
-TR07748,Can I use Apple Pay to top-up?,CARDS,apple_pay_or_google_pay
 TR07749,Why doesn't my Google pay top up work?,CARDS,apple_pay_or_google_pay
 TR07750,How can I set up Google Pay on my device?,CARDS,apple_pay_or_google_pay
 TR07751,Can you show me how to top up with Google play?,CARDS,apple_pay_or_google_pay

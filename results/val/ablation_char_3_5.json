@@ -1,0 +1,24 @@
+{
+  "gold": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\data\\splits\\val.csv",
+  "pred": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\results\\val\\ablation_char_3_5.csv",
+  "scoring_source": "client/accept.py",
+  "n": 2096,
+  "auto": 1813,
+  "mis": 28,
+  "fraud": 159,
+  "fraud_missed": 3,
+  "oos": 100,
+  "oos_auto": 2,
+  "humans": 283,
+  "cost": 5017.18,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": false,
+    "Out-of-scope messages auto-routed": true,
+    "Misroutes among auto-routed messages": true,
+    "Messages auto-routed": true,
+    "Cost per 1,000 messages": true
+  },
+  "all_terms_pass": false,
+  "experiment": "character n-grams 3-5",
+  "threshold_reused_for_comparison": 0.45
+}
