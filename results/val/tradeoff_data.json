@@ -1,0 +1,154 @@
+[
+  {
+    "threshold": 0.05,
+    "cost": 22080.152671755728,
+    "auto_share": 1.0,
+    "fraud_missed_rate": 0.11949685534591195,
+    "oos_auto_rate": 1.0,
+    "misroute_rate": 0.09875954198473283
+  },
+  {
+    "threshold": 0.1,
+    "cost": 22080.152671755728,
+    "auto_share": 1.0,
+    "fraud_missed_rate": 0.11949685534591195,
+    "oos_auto_rate": 1.0,
+    "misroute_rate": 0.09875954198473283
+  },
+  {
+    "threshold": 0.15,
+    "cost": 22080.152671755728,
+    "auto_share": 1.0,
+    "fraud_missed_rate": 0.11949685534591195,
+    "oos_auto_rate": 1.0,
+    "misroute_rate": 0.09875954198473283
+  },
+  {
+    "threshold": 0.2,
+    "cost": 22053.435114503816,
+    "auto_share": 0.9990458015267175,
+    "fraud_missed_rate": 0.11949685534591195,
+    "oos_auto_rate": 1.0,
+    "misroute_rate": 0.09789875835721108
+  },
+  {
+    "threshold": 0.25,
+    "cost": 20574.427480916027,
+    "auto_share": 0.9775763358778626,
+    "fraud_missed_rate": 0.11320754716981132,
+    "oos_auto_rate": 0.76,
+    "misroute_rate": 0.08003904343582235
+  },
+  {
+    "threshold": 0.3,
+    "cost": 14068.702290076337,
+    "auto_share": 0.9360687022900763,
+    "fraud_missed_rate": 0.07547169811320754,
+    "oos_auto_rate": 0.33,
+    "misroute_rate": 0.04943934760448522
+  },
+  {
+    "threshold": 0.35,
+    "cost": 9015.26717557252,
+    "auto_share": 0.8959923664122137,
+    "fraud_missed_rate": 0.0440251572327044,
+    "oos_auto_rate": 0.13,
+    "misroute_rate": 0.03035143769968051
+  },
+  {
+    "threshold": 0.4,
+    "cost": 8230.91603053435,
+    "auto_share": 0.8611641221374046,
+    "fraud_missed_rate": 0.03773584905660377,
+    "oos_auto_rate": 0.09,
+    "misroute_rate": 0.02437673130193906
+  },
+  {
+    "threshold": 0.45,
+    "cost": 3583.9694656488546,
+    "auto_share": 0.8206106870229007,
+    "fraud_missed_rate": 0.006289308176100629,
+    "oos_auto_rate": 0.05,
+    "misroute_rate": 0.014534883720930232
+  },
+  {
+    "threshold": 0.5,
+    "cost": 3902.6717557251905,
+    "auto_share": 0.7829198473282443,
+    "fraud_missed_rate": 0.006289308176100629,
+    "oos_auto_rate": 0.04,
+    "misroute_rate": 0.010968921389396709
+  },
+  {
+    "threshold": 0.55,
+    "cost": 4240.458015267175,
+    "auto_share": 0.7452290076335878,
+    "fraud_missed_rate": 0.006289308176100629,
+    "oos_auto_rate": 0.03,
+    "misroute_rate": 0.0076824583866837385
+  },
+  {
+    "threshold": 0.6,
+    "cost": 4759.541984732825,
+    "auto_share": 0.700381679389313,
+    "fraud_missed_rate": 0.006289308176100629,
+    "oos_auto_rate": 0.03,
+    "misroute_rate": 0.007493188010899182
+  },
+  {
+    "threshold": 0.65,
+    "cost": 5288.167938931298,
+    "auto_share": 0.6531488549618321,
+    "fraud_missed_rate": 0.006289308176100629,
+    "oos_auto_rate": 0.03,
+    "misroute_rate": 0.006574141709276844
+  },
+  {
+    "threshold": 0.7,
+    "cost": 5034.351145038168,
+    "auto_share": 0.5916030534351145,
+    "fraud_missed_rate": 0.0,
+    "oos_auto_rate": 0.03,
+    "misroute_rate": 0.00564516129032258
+  },
+  {
+    "threshold": 0.75,
+    "cost": 5738.5496183206105,
+    "auto_share": 0.5281488549618321,
+    "fraud_missed_rate": 0.0,
+    "oos_auto_rate": 0.02,
+    "misroute_rate": 0.0036133694670280035
+  },
+  {
+    "threshold": 0.8,
+    "cost": 6650.763358778626,
+    "auto_share": 0.44895038167938933,
+    "fraud_missed_rate": 0.0,
+    "oos_auto_rate": 0.01,
+    "misroute_rate": 0.0021253985122210413
+  },
+  {
+    "threshold": 0.85,
+    "cost": 7622.137404580153,
+    "auto_share": 0.366412213740458,
+    "fraud_missed_rate": 0.0,
+    "oos_auto_rate": 0.01,
+    "misroute_rate": 0.0013020833333333333
+  },
+  {
+    "threshold": 0.9,
+    "cost": 8845.419847328245,
+    "auto_share": 0.26288167938931295,
+    "fraud_missed_rate": 0.0,
+    "oos_auto_rate": 0.0,
+    "misroute_rate": 0.0
+  },
+  {
+    "threshold": 0.95,
+    "cost": 10311.068702290075,
+    "auto_share": 0.1407442748091603,
+    "fraud_missed_rate": 0.0,
+    "oos_auto_rate": 0.0,
+    "misroute_rate": 0.0
+  }
+]

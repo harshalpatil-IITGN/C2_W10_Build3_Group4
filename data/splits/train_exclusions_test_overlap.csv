@@ -1,0 +1,25 @@
+id,raw_text,intent,queue
+TR01378,"
+How do I unblock my PIN?",pin_blocked,CARDS
+TR01651,When will my top up process?,pending_top_up,TOPUPS
+TR01852,What is the most I can top-up?,top_up_limits,TOPUPS
+TR01853,Is there a limit for top ups?,top_up_limits,TOPUPS
+TR01857,is there a limit on top ups,top_up_limits,TOPUPS
+TR01866,What's the top-up limit?,top_up_limits,TOPUPS
+TR02485,What businesses accept this card?,card_acceptance,CARDS
+TR02495,"
+Where can I use my card?",card_acceptance,CARDS
+TR02971,How do I change my address ?,edit_personal_details,ACCOUNT
+TR02990,I need to update my address.,edit_personal_details,ACCOUNT
+TR03581,"There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.
+",compromised_card,FRAUD
+TR03659,"
+At which ATMs can I use this card?",atm_support,CASH
+TR05739,why am I being charged a fee for transferring money ?,transfer_fee_charged,CHARGES
+TR06028,"The transfer keeps failing , I tried to transfer some money to friends this morning but it keeps getting rejected for some reason, Would you please check the issue?",failed_transfer,TRANSFERS
+TR06159,Where can I find the top up verification code?,verify_top_up,TOPUPS
+TR06384,Can I top-up by cheque?,top_up_by_cash_or_cheque,TOPUPS
+TR06824,My top up has failed,top_up_failed,TOPUPS
+TR06839,Why did the app deny my top-up?,top_up_failed,TOPUPS
+TR06865,Why did my top-up not work?,top_up_failed,TOPUPS
+TR07748,Can I use Apple Pay to top-up?,apple_pay_or_google_pay,CARDS

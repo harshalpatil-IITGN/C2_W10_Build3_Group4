@@ -1,0 +1,24 @@
+{
+  "gold": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\data\\splits\\val.csv",
+  "pred": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\results\\val\\balanced_argmax.csv",
+  "scoring_source": "client/accept.py",
+  "n": 2096,
+  "auto": 2096,
+  "mis": 208,
+  "fraud": 159,
+  "fraud_missed": 19,
+  "oos": 100,
+  "oos_auto": 100,
+  "humans": 0,
+  "cost": 22099.24,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": false,
+    "Out-of-scope messages auto-routed": false,
+    "Misroutes among auto-routed messages": false,
+    "Messages auto-routed": true,
+    "Cost per 1,000 messages": false
+  },
+  "all_terms_pass": false,
+  "class_weight": "balanced",
+  "training_class_count": 77
+}
