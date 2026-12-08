@@ -27,6 +27,18 @@ Team of three: there is no Product and Field Owner. The PRD goes to the Data Own
 
 Copy one block per member. Each member fills and commits their own block.
 
+### Sharad (sharad-o1)
+
+| Field | Entry |
+|---|---|
+| Role | Product and Field Owner |
+| Files I own | `docs/PRD.md`, `src/predict.py`, field sample B scoring, the cost chart |
+| Pull requests I authored | #1 (PRD and contributions block) |
+| Pull requests I reviewed | none yet |
+| Decisions I own | Whether to ship, in the bank's money |
+| The one number I will defend, and its file | Cost per 1,000 messages at our chosen operating point, `results/val/baseline.json` (pending Tuesday) |
+| My chapter in the main video (start time) | TBD |
+
 ### ### Shivam Singh (@Shiv-25-AI)
 
 | Role | Role 2 — Baseline and Operating-Point Owner |
