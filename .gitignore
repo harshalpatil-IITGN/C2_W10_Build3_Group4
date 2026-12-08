@@ -15,3 +15,5 @@ __pycache__/
 
 # Evidence bundle from tools/snapshot.py: regenerate it, do not commit it
 snapshot.md
+
+ref_doc/

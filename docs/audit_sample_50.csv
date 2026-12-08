@@ -1,0 +1,51 @@
+id,text,intent,queue
+S01,Can you tell me the cost of a transfer?,top_up_by_bank_transfer_charge,CHARGES
+S02,I think something went wrong with my exchange between Russian Ruble and UK pounds. I was overcharged during the swap.,card_payment_wrong_exchange_rate,CHARGES
+S03,I see some transactions that I don't recognize.  I think someone stole my details.,compromised_card,FRAUD
+S04,Where can the pin be located?,get_physical_card,CARDS
+S05,Where do I go to edit my personal details on my account?,edit_personal_details,ACCOUNT
+S06,Are there limits with top-up?,top_up_limits,TOPUPS
+S07,Can someone assist me with explaining how I can unblock my pin?,pin_blocked,CARDS
+S08,There is a cash withdrawal on my statement that I don't recognize,cash_withdrawal_not_recognised,FRAUD
+S09,Is it possible to exchange USD and GBP on the app?,exchange_via_app,CHARGES
+S10,I would like to know if I can top up with Google Pay.,apple_pay_or_google_pay,CARDS
+S11,Do I need to go to an office to change my pin?,change_pin,CARDS
+S12,Why was the exchange wrong for the item I purchased?,card_payment_wrong_exchange_rate,CHARGES
+S13,I have been overcharged. I just changed over Russian Ruble to UK pounds and it was too much. It seems something was wrong with my exchange.,card_payment_wrong_exchange_rate,CHARGES
+S14,I think someone stole my card because I can't find it.,lost_or_stolen_card,FRAUD
+S15,i disagree with a charge,card_payment_not_recognised,FRAUD
+S16,What is the purpose of requiring my identification?,why_verify_identity,ACCOUNT
+S17,The cash withdrawal I took seems to be off. The exchange rate is wrong.,wrong_exchange_rate_for_cash_withdrawal,CHARGES
+S18,What are the steps for the identity checks?,verify_my_identity,ACCOUNT
+S19,I bought an item and the exchange rate was wrong.,card_payment_wrong_exchange_rate,CHARGES
+S20,I tried activation my card and it didn't employment,activate_my_card,CARDS
+S21,I need to know what's going on. I was under the impression you offered cryto top up which doesn't seem to be working and money has just vanished from my account.,top_up_reverted,TOPUPS
+S22,"Someone stole my account, there's a withdrawal but it wasn't me, can we put a stop to it please?",cash_withdrawal_not_recognised,FRAUD
+S23,My card payment might have been reverted.,reverted_card_payment?,CHARGES
+S24,There's a card payment I didn't make,card_payment_not_recognised,FRAUD
+S25,I received my salary in the wrong currency. How do I change this?,receiving_money,TRANSFERS
+S26,What currencies does google pay top up accept?,apple_pay_or_google_pay,CARDS
+S27,Can I use this card at any ATM?,atm_support,CASH
+S28,My card hasn't came in the mail yet?,card_arrival,CARDS
+S29,Is there a place to check for fee for payments? I feel like I'm getting charged too much at times.,card_payment_fee_charged,CHARGES
+S30,How can I change my PIN even though I'm out of the country in Austria at the moment?,change_pin,CARDS
+S31,I have been trying to make transfers to another account but I keep getting a declined notice. I have checked all of my information more than once and my information is accurate.,declined_transfer,TRANSFERS
+S32,Which ATMs am I allowed to get money from?,atm_support,CASH
+S33,Who charged me a fee for paying by card?,card_payment_fee_charged,CHARGES
+S34,I am seeing in the App a payment that its not mine,card_payment_not_recognised,FRAUD
+S35,It's been some time ago that I placed an order and it just isn't coming. At this point just give me back my money because I'm not paying them.,request_refund,CHARGES
+S36,"After inputting the wrong pin too many times, can you now help me unblock my pin?",pin_blocked,CARDS
+S37,Help Me!  I lost my card.  What should I do?,lost_or_stolen_card,FRAUD
+S38,Close down my account.  I don't like your service.,terminate_account,ACCOUNT
+S39,What is the appropriate age for my child to be able to open an account?,age_limit,ACCOUNT
+S40,My card payment wasn't accepted.,declined_card_payment,CARDS
+S41,Why are my transfers being declined? It normally works but now it's declining my card. I've tried it a few times but it's still not working.,declined_transfer,TRANSFERS
+S42,Who gets support?,country_support,ACCOUNT
+S43,How can I use my credit card to transfer money?,topping_up_by_card,TOPUPS
+S44,Is the 1 pound charge going to be reimbursed on my card?,extra_charge_on_statement,CHARGES
+S45,"The transfer keeps rejected, I tried to transfer some money to friends but it keeps getting rejected for some reason, Would you please check the issue?",failed_transfer,TRANSFERS
+S46,I didn't withdraw the amount of cash that is showing up in the app.,cash_withdrawal_not_recognised,FRAUD
+S47,"Even though I added money ey to the card, I couldn't use it",pending_top_up,TOPUPS
+S48,What do I do to close my account?,terminate_account,ACCOUNT
+S49,Why is my physical card not working?,card_not_working,CARDS
+S50,Do I have to pay more for exchanges?,exchange_charge,CHARGES
