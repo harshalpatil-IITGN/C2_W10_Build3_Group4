@@ -1,0 +1,24 @@
+{
+  "gold": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\data\\splits\\val.csv",
+  "pred": "C:\\Users\\shiva\\C2_W10_Build3_Group4\\results\\val\\ablation_direct_7_queues.csv",
+  "scoring_source": "client/accept.py",
+  "n": 2096,
+  "auto": 1944,
+  "mis": 90,
+  "fraud": 159,
+  "fraud_missed": 11,
+  "oos": 100,
+  "oos_auto": 28,
+  "humans": 152,
+  "cost": 13083.97,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": false,
+    "Out-of-scope messages auto-routed": false,
+    "Misroutes among auto-routed messages": false,
+    "Messages auto-routed": true,
+    "Cost per 1,000 messages": false
+  },
+  "all_terms_pass": false,
+  "experiment": "train directly on 7 queue labels",
+  "threshold_reused_for_comparison": 0.45
+}

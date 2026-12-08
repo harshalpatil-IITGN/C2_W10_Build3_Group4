@@ -1,0 +1,14 @@
+{
+  "global_threshold": 0.45,
+  "fraud_guard_cutoff": 0.2,
+  "fraud_auto_cutoff": 0.25,
+  "per_queue_thresholds": {
+    "FRAUD": 0.05,
+    "CARDS": 0.45,
+    "CHARGES": 0.45,
+    "TRANSFERS": 0.35,
+    "TOPUPS": 0.45,
+    "ACCOUNT": 0.3,
+    "CASH": 0.7
+  }
+}

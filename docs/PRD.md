@@ -54,8 +54,8 @@ The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.
 **The client's claims and how we test them.**
 
 1. "About one message in five lands in the wrong queue." Settled by the keyword router's misroute rate on our validation set, scored by `client/accept.py`. A rate near 20% supports the claim; a very different rate means it was a guess.
-2. "93% accuracy." Addressed in the data audit (label quality) and by reporting the five client terms instead of one accuracy figure.
-3. "Customers write like the dataset." Tested with field samples A and B.
+2. "93% accuracy." Settled by the number of fraud messages auto-routed to a wrong queue on the frozen test (client limit 4 of 240), in `results/final/<system>.json`. If a system exceeds the limit, an accuracy figure does not make it safe to ship. Label quality, which limits what any accuracy figure means, is covered in the data audit, and we report all five client terms.
+3. "Customers write like the dataset." Settled by the misroute rate among auto-routed messages on field sample B, in `results/field/b_<system>.json`, compared with the same system's rate on validation. More than double the validation rate counts against the claim. Field sample A (`results/field/a_<system>.json`) is a second check.
 
 ## I: Inputs. What you have and what you lack
 
@@ -90,8 +90,8 @@ Our validation targets are stricter than the client's limits because we tune on 
 | Option | What it is | Evidence for | Evidence against | The deciding number | Verdict and date |
 |---|---|---|---|---|---|
 | Hand every message to a person | No automation | Passes every safety term | Fails both business terms | 0% auto-routed against the 70% minimum; Rs 12,000 per 1,000, not below the limit (brief, page 7) | Eliminated, Mon 7 Dec |
-| Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
-| Keep the bank's keyword router | The current system | Already in production | The client says one in five land wrong | Misroute rate on validation *(pending, `results/val/keyword.json`)* | Pending, Mon 7 Dec |
+| Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms; every fraud report goes to a desk that cannot freeze the card | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
+| Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation *(pending, `results/val/keyword.json`)* | Kept as the reference system; deployment verdict pending, Mon 7 Dec |
 | Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen threshold *(pending, Tue 8 and Wed 9 Dec)* | Pending |
 
 ## G: Guardrails. When the system refuses and hands over
