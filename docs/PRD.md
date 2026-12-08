@@ -1,73 +1,123 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Product requirements: support inbox triage for the bank
 
-One page when filled. Cut words, never sections. Each section follows a letter of TRIAGE, the framework to think from the brief (our construction). Replace every line in angle brackets.
+Each section follows a letter of TRIAGE. Figures marked *(invented)* come from the bank's cost model, which is invented for teaching. Figures marked *(pending)* will be filled from our own runs.
 
 | Owner | Reviewed by | Version and date | Pull request |
 |---|---|---|---|
-| <Product and Field Owner> | <two teammates> | <v1, Mon 7 Dec> | <#n> |
+| Sharad (Product and Field Owner) | Harshal, Shivam | v1, Mon 7 Dec | #1 |
 
 ## T: Task. The problem in the client's money
 
-<Two or three sentences. What does the inbox cost the bank today, who pays that cost, and what decision does your system take on every message? Use the bank's cost model from the brief, and say which figures are invented for teaching.>About 40,000 customer messages reach the bank’s inbox each week. For each message, the router chooses one of seven desks or hands it to a human triage agent. The operations lead needs to know how often the router chooses the wrong desk and what those decisions cost under the project’s teaching cost model.
+About 40,000 messages reach the bank's inbox each week. A person reading and routing every message costs Rs 12 per message, which is Rs 12,000 per 1,000 messages *(invented)*; this is what the bank pays today to be safe. For every message our system takes one decision: send it to one of seven queues (FRAUD, CARDS, CHARGES, TRANSFERS, TOPUPS, ACCOUNT, CASH) or hand it to a person (HUMAN). The system pays off only if it cuts that Rs 12,000 without letting a fraud message wait in a queue that cannot freeze the card.
 
-**Users and their journey.** <Name every person who touches a message: the customer, the triage agent, the queue agents, the fraud desk, the operations lead. Draw one message's journey with its decision points. A Mermaid flowchart renders on GitHub; replace the placeholders.>
+**Users and their journey.**
+
+- Customer: writes one message and wants it handled quickly.
+- Triage system: our model, which chooses a queue or HUMAN with a confidence.
+- Triage agent: reads the messages handed to HUMAN and routes them by hand (Rs 12).
+- Queue agents: handle their queue, and move a message that landed in the wrong queue (Rs 40).
+- Fraud desk: the only team that can freeze a card, within minutes.
+- Operations lead: owns the intent-to-queue map and decides on our change requests.
 
 ```mermaid
 flowchart LR
-  A[<arrives>] --> B{<first decision>}
-  B -- <yes> --> C[<who acts>]
-  B -- <no> --> D{<next decision>}
+  A[Customer message arrives] --> B{Empty or nonsense?}
+  B -- yes --> H[HUMAN: person reads and routes, Rs 12]
+  B -- no --> C{Model confidence at or above threshold?}
+  C -- no --> H
+  C -- yes --> D{Predicted queue}
+  D -- FRAUD --> F[Fraud desk freezes card]
+  D -- other queue --> Q[Queue agent handles it]
+  Q --> E{Right queue?}
+  E -- yes --> R[Resolved]
+  E -- no --> M[Agent re-routes by hand, Rs 40]
+  M --> X{Was it a fraud message?}
+  X -- yes --> Z[Card stayed live while it waited, + Rs 2,000]
+  X -- no --> R
 ```
 
 ## R: Risk. What each wrong call costs
 
 | Wrong call | Who is hurt, and how | Cost in the client's model | Cost the model leaves out |
 |---|---|---|---|
-| Fraud message routed to a non-fraud queue | The customer waits while the card remains live. The receiving agent must involve the fraud desk. | ₹2,040 = ₹40 to reroute + ₹2,000 for delayed fraud handling | Possible customer loss while the card remains active |
-| Ordinary message routed to the wrong queue | The receiving agent must forward it, delaying the customer's request. | ₹40 | Additional waiting time |
-| Out-of-scope message automatically routed | A bank agent receives a request their queue cannot resolve. | ₹40 | Time the customer spends seeking help elsewhere |
-| Clear banking message handed to a person | A triage agent reads it and selects the appropriate desk. | ₹12 | Extra waiting time before the right desk sees it |
+| A fraud message routed to a non-fraud queue | The customer, whose card stays live while the message waits; the bank, which carries the loss | Rs 40 + Rs 2,000 = Rs 2,040 *(invented)* | Money actually lost to the fraud, customer trust, regulatory exposure |
+| A misroute between two ordinary queues | The customer waits longer; the queue agent spends time moving it | Rs 40 *(invented)* | Delay to the customer, which grows if nobody notices the misroute quickly |
+| An out-of-scope message auto-routed to a queue | A queue agent reads something that is not banking | Rs 40, counted as a misroute *(invented)* | Queue clutter and agent time spent on the wrong kind of message |
+| A clear banking message handed to a person | The triage agent spends time on an easy message | Rs 12 *(invented)* | The saving we failed to make; no harm to the customer |
+
+The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.md`):
+
+- An ordinary message is worth auto-routing only when the chance of a wrong queue is under 30% (Rs 40 x 30% = Rs 12).
+- A possible fraud message may go to a non-fraud queue only if the chance that is wrong is under about 0.6% (Rs 2,040 x 0.6% = about Rs 12). When unsure about fraud, hand it over.
+- At exactly the client's limits (70% auto-routed, 3% misroutes) and no fraud missed, the cost is about Rs 4,440 per 1,000, so the Rs 12,000 ceiling is loose until fraud messages are missed.
+
+**The client's claims and how we test them.**
+
+1. "About one message in five lands in the wrong queue." Settled by the keyword router's misroute rate on our validation set, scored by `client/accept.py`. A rate near 20% supports the claim; a very different rate means it was a guess.
+2. "93% accuracy." Settled by the number of fraud messages auto-routed to a wrong queue on the frozen test (client limit 4 of 240), in `results/final/<system>.json`. If a system exceeds the limit, an accuracy figure does not make it safe to ship. Label quality, which limits what any accuracy figure means, is covered in the data audit, and we report all five client terms.
+3. "Customers write like the dataset." Settled by the misroute rate among auto-routed messages on field sample B, in `results/field/b_<system>.json`, compared with the same system's rate on validation. More than double the validation rate counts against the claim. Field sample A (`results/field/a_<system>.json`) is a second check.
+
 ## I: Inputs. What you have and what you lack
 
-<Three bullets from docs/DATA_AUDIT.md: what the data is and where it comes from, its biggest weakness for an Indian bank, and how field sample B will test that weakness.>
+- **What the data is:** Banking77, 10,003 training and 3,080 test messages across 77 intents (35 to 187 training messages per intent), mapped by the bank to seven queues with `client/intent_to_queue.csv`. Out-of-scope examples come from CLINC150. Both are public sets under open licences. Exact counts in our split: *(pending, see `docs/DATA_AUDIT.md`)*.
+- **Biggest weakness for an Indian bank:** the messages were not written by this bank's customers, and the training labels contain some errors (Ying and Thomas 2022). Wording from Indian customers, such as rupee amounts, UPI, IMPS, NEFT and Hinglish phrasing, is likely missing. How often these appear in training: *(pending, data audit section 7)*.
+- **How field sample B tests this:** we gather about 10 messages per team member from family, friends and other cohorts, each labelled twice by two members (`docs/FIELD_B_BRIEF.md`). We score them apart from the frozen test and report the agreement between the two labellers, so the gap between dataset wording and real wording becomes a number.
 
 ## Scope and non-goals
 
-- In scope: <...>
-- Not in scope this week: <at least two things someone will ask for, written down now>
+- **In scope:** route each message to one of seven queues or HUMAN; return a confidence; send empty or nonsense input to HUMAN; prove the result against the bank's five terms; a command the helpdesk can call with one message.
+- **Not in scope this week:**
+  - Auto-replies to customers.
+  - Live integration with the bank's helpdesk, real-time serving, or monitoring.
+  - Changing the bank's intent-to-queue map. We score against the official map and raise any disagreement as a change request with evidence.
+  - Routing one message to two queues. We pick the queue that must act first, and possible fraud is FRAUD.
+  - Hindi or Hinglish support, and any retraining on the bank's own history, which the client says is unusable because the router produced its labels.
 
 ## Success measures linked to the client terms
 
 | Client term | How we measure it | Our target on validation, with margin | Evidence file |
 |---|---|---|---|
-| Fraud messages auto-routed to a wrong queue | `client/accept.py` | <...> | `results/val/...json` |
-| Out-of-scope messages auto-routed | | | |
-| Misroutes among auto-routed messages | | | |
-| Messages auto-routed | | | |
-| Cost per 1,000 messages | | | |
+| Fraud messages auto-routed to a wrong queue | `client/accept.py` | at most 2 of 240-equivalent (client limit 4 of 240) *(proposed)* | `results/val/*.json` |
+| Out-of-scope messages auto-routed | `client/accept.py` | at most 20 of 300-equivalent (client limit 30 of 300) *(proposed)* | `results/val/*.json` |
+| Misroutes among auto-routed messages | `client/accept.py` | at most 2.5% (client limit 3%) *(proposed)* | `results/val/*.json` |
+| Messages auto-routed | `client/accept.py` | at least 75% (client limit 70%) *(proposed)* | `results/val/*.json` |
+| Cost per 1,000 messages | `client/accept.py` | below Rs 9,000 (client limit below Rs 12,000) *(proposed)* | `results/val/*.json` |
 
-<One sentence: why your validation target is stricter than the client's limit.>
+Our validation targets are stricter than the client's limits because we tune on validation and the frozen test is a different sample of messages, so a system that only just passes on validation can fail there. These targets are proposals until the baseline is scored on Tuesday.
 
 ## A: Alternatives. Eliminated one at a time, with a number
 
 | Option | What it is | Evidence for | Evidence against | The deciding number | Verdict and date |
 |---|---|---|---|---|---|
-| Human review for every message | A person chooses the desk each time. | No automatic misroutes. | Every message needs manual review. | 0% automated; ₹12,000 per 1,000 messages. | Eliminated as a deployment option, 7 Dec. |
-| Send every message to CARDS | Every message goes straight to the cards desk. | 100% automated. | Every fraud report goes to a desk that cannot freeze the card. | 100% of fraud reports go to the wrong desk. | Eliminated on fraud safety, 7 Dec. |
-| Bank’s current keyword router | Check the seven rules in priority order. The first match wins. Empty input or no match goes to HUMAN. | Gives the team a reference for comparing later models. | Wording outside the rules can trigger a handoff or a wrong route. | Validation wrong-route rate pending in `results/val/keyword.json`. | Kept as the reference system, 7 Dec. |
+| Hand every message to a person | No automation | Passes every safety term | Fails both business terms | 0% auto-routed against the 70% minimum; Rs 12,000 per 1,000, not below the limit (brief, page 7) | Eliminated, Mon 7 Dec |
+| Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms; every fraud report goes to a desk that cannot freeze the card | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
+| Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation *(pending, `results/val/keyword.json`)* | Kept as the reference system; deployment verdict pending, Mon 7 Dec |
+| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen threshold *(pending, Tue 8 and Wed 9 Dec)* | Pending |
 
 ## G: Guardrails. When the system refuses and hands over
 
-<List each condition under which a message goes to a person, and the test that proves the rule fires. Include empty input and a message that is not about banking.>
+| Condition | Test that proves the rule fires |
+|---|---|
+| Empty, whitespace-only or nonsense input | `predict` on `""`, `"???"` and a random string returns HUMAN |
+| Message not about banking | A CLINC150 out-of-scope sample returns HUMAN |
+| Confidence below the threshold chosen on validation | A deliberately vague message such as "I need help" returns HUMAN |
+| Possible fraud with low confidence in FRAUD | A message about a payment the customer does not recognise is never auto-routed to a non-fraud queue; if unsure it goes to HUMAN (fraud rule, set by the Baseline Owner on validation) |
+| The model cannot be loaded or the input cannot be read | With the model file renamed, `predict` returns HUMAN and logs the error |
 
 ## E: Evidence that would change the decision
 
-<Write two or three kill criteria before you see results: results that would make you refuse to ship, each tied to a client term and the data set it is measured on.>
+Kill criteria, set before we see results. Each is measured on validation unless stated.
+
+1. If we cannot get fraud messages auto-routed to a wrong queue to 4 or fewer of 240-equivalent while keeping at least 70% auto-routed, we do not recommend shipping.
+2. If our best model's misroute rate among auto-routed messages exceeds 3% at the threshold that gives 70% auto-routing, we do not ship.
+3. If on field sample B the auto-routed share is more than 15 points below validation, the misroute rate is more than double validation's, or any fraud message goes to a wrong queue (`results/field/b_*.json`), we report that the dataset does not match real customers and recommend a launch with a person checking only.
+4. If the two labellers of field sample B agree at a kappa below 0.6 (`data/field_b.csv`), we do not treat B as ground truth and say so.
 
 ## Risks to the project this week
 
 | Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|
-| | | | | |
+| Field sample B messages arrive late or too few | Medium | Claim 3 stays untested | Brief contacts tonight; keep a target of 10 per member | Sharad |
+| Threshold chosen on the frozen test by accident | Low | Invalidates the evidence | Only validation is used; every frozen run is logged | Harshal |
+| A teammate cannot explain a merged part | Medium | Lower individual marks | Read every merged pull request; Thursday viva rehearsal | All |
+| Splits change after Monday | Low | Comparisons become unfair | Commit splits tonight and check ids unchanged on Wednesday | Harshal |
