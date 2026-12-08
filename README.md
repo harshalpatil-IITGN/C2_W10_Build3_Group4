@@ -53,7 +53,7 @@ python client/build_data.py       # downloads and checks the data; builds the fr
 
 ## Known limitations
 
-- <Each limitation in one line, with the evidence or the reason you could not test it.>
+- Field sample B agreement is 1.00 (40 of 40); the messages are mostly single-topic and may be easier than real inbox traffic.
 
 ## Team and roles
 
