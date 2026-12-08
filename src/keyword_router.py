@@ -78,4 +78,4 @@ if __name__ == "__main__":
     if args.validation:
         score_validation()
     else:
-        print(route(args.message, load_rules()))
+        print(route(args.message, load_rules())) o
