@@ -28,6 +28,20 @@ A misroute is any auto-routed message whose queue differs from the gold label, s
 
 Reading: the Rs 12,000 ceiling is easy to beat on its own, but each fraud miss adds Rs 2,000 per 1,000 messages, so a few fraud misses can use up the cost term. Fraud and out-of-scope are the terms to defend.
 
-## Still to do (Tue 8 Dec, Product and Field Owner)
+## Cost against the confidence cut-off (validation, TF-IDF baseline)
 
-Cost per 1,000 against the confidence threshold, computed from validation results written by `client/accept.py`, for the trade-off discussion with the Baseline Owner. No numbers belong here until `results/val/*.json` exist.
+![Cost per 1,000 messages by cut-off](../results/val/cost_chart.png)
+
+Redraw with `python src/product_charts.py`.
+
+| Setting | Cost per 1,000 | File |
+|---|---|---|
+| No cut-off | Rs 22,080 | `results/val/baseline.json` |
+| One cut-off, 0.45 (cheapest single value) | Rs 3,584 | `results/val/threshold_0.45.json` |
+| One cut-off, 0.95 | Rs 10,311 | `results/val/threshold_0.95.json` |
+| One cut-off per queue | Rs 2,471 | `results/val/per_queue_thresholds.json` |
+| 0.45 plus the two-cut-off fraud rule (selected) | Rs 2,634 | `results/val/fraud_two_cutoffs.json` |
+
+The selected setup is not the cheapest: it pays Rs 163 more per 1,000 for a fraud check that applies even when FRAUD is not the top queue.
+
+Reading: below 0.45 missed fraud drives the cost; above it the cost of handing messages to a person does.
