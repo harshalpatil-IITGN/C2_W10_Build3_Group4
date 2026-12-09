@@ -47,13 +47,16 @@ python client/build_data.py       # downloads and checks the data; builds the fr
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
 | A | 360 banking and card messages written for another dataset | | `results/field/` |
-| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | | `results/field/` |
+| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | 37.5% auto-routed (validation 83.3%); misroutes 26.7% (4 of 15); 1 of 8 fraud messages sent to a wrong queue | `results/field/b_baseline.json` |
 
-<Two sentences: what the field samples say about the client's third claim.>
+Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. Field sample A is not yet scored.
 
 ## Known limitations
 
 - Field sample B agreement is 1.00 (40 of 40); the messages are mostly single-topic and may be easier than real inbox traffic.
+- Field sample B has only 40 messages, 8 of them fraud, so one miss changes its rates a lot; it was not used to tune anything.
+- On field sample B, English messages were handed to a person about as often as Hinglish ones (roughly 21 of 29 against 4 of 11, by a keyword count), so the gap comes from wording as well as language.
+- A message with a FRAUD probability below 0.20 can still go to another queue: B09, an unrecognised ATM withdrawal, was sent to CASH (`results/field/b_baseline.csv`).
 
 ## Team and roles
 
