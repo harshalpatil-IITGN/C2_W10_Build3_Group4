@@ -14,17 +14,17 @@
     "seed": 42
   },
   "best_epoch": 24,
-  "train_file": "data/wordcloud/with_sl_train.csv",
-  "val_file": "data/wordcloud/with_sl_val.csv",
+  "train_file": "data\\wordcloud\\with_sl_train.csv",
+  "val_file": "data\\wordcloud\\with_sl_val.csv",
   "test_overlap_rows_excluded": 20,
   "chosen_alternative": "3",
   "thresholds": {
     "FRAUD": 0.55,
-    "CARDS": 0.95,
-    "CHARGES": 0.85,
-    "TRANSFERS": 0.65,
+    "CARDS": 0.9,
+    "CHARGES": 0.95,
+    "TRANSFERS": 0.95,
     "TOPUPS": 0.95,
-    "ACCOUNT": 0.9,
+    "ACCOUNT": 0.85,
     "CASH": 0.85
   },
   "fraud_guard": null,
@@ -37,13 +37,13 @@
       "metrics": {
         "n": 2096,
         "auto": 2096,
-        "mis": 184,
+        "mis": 186,
         "fraud": 159,
-        "fraud_missed": 15,
+        "fraud_missed": 16,
         "oos": 100,
         "oos_auto": 100,
         "humans": 0,
-        "cost": 17824.427480916027
+        "cost": 18816.79389312977
       }
     },
     "2": {
@@ -53,66 +53,66 @@
       "terms_failed": 0,
       "metrics": {
         "n": 2096,
-        "auto": 1556,
-        "mis": 15,
+        "auto": 1525,
+        "mis": 14,
         "fraud": 159,
         "fraud_missed": 0,
         "oos": 100,
-        "oos_auto": 9,
-        "humans": 540,
-        "cost": 3377.862595419847
+        "oos_auto": 8,
+        "humans": 571,
+        "cost": 3536.259541984733
       }
     },
     "3": {
       "label": "per-queue cut-offs",
       "thresholds": {
         "FRAUD": 0.55,
-        "CARDS": 0.95,
-        "CHARGES": 0.85,
-        "TRANSFERS": 0.65,
+        "CARDS": 0.9,
+        "CHARGES": 0.95,
+        "TRANSFERS": 0.95,
         "TOPUPS": 0.95,
-        "ACCOUNT": 0.9,
+        "ACCOUNT": 0.85,
         "CASH": 0.85
       },
       "fraud_guard": null,
       "terms_failed": 0,
       "metrics": {
         "n": 2096,
-        "auto": 1724,
-        "mis": 32,
+        "auto": 1634,
+        "mis": 26,
         "fraud": 159,
         "fraud_missed": 0,
         "oos": 100,
         "oos_auto": 10,
-        "humans": 372,
-        "cost": 2740.458015267175
+        "humans": 462,
+        "cost": 3141.221374045802
       }
     },
     "4": {
       "label": "per-queue cut-offs + fraud guard None",
       "thresholds": {
         "FRAUD": 0.55,
-        "CARDS": 0.95,
-        "CHARGES": 0.85,
-        "TRANSFERS": 0.65,
+        "CARDS": 0.9,
+        "CHARGES": 0.95,
+        "TRANSFERS": 0.95,
         "TOPUPS": 0.95,
-        "ACCOUNT": 0.9,
+        "ACCOUNT": 0.85,
         "CASH": 0.85
       },
       "fraud_guard": null,
       "terms_failed": 0,
       "metrics": {
         "n": 2096,
-        "auto": 1724,
-        "mis": 32,
+        "auto": 1634,
+        "mis": 26,
         "fraud": 159,
         "fraud_missed": 0,
         "oos": 100,
         "oos_auto": 10,
-        "humans": 372,
-        "cost": 2740.458015267175
+        "humans": 462,
+        "cost": 3141.221374045802
       }
     }
   },
-  "chosen_on": "data/wordcloud/with_sl_val.csv only; frozen test, field A and field B not used"
+  "chosen_on": "data\\wordcloud\\with_sl_val.csv only; frozen test, field A and field B not used"
 }
