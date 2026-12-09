@@ -1,0 +1,118 @@
+{
+  "model": "B",
+  "config": {
+    "kind": "B",
+    "embed_dim": 64,
+    "hidden": 77,
+    "dropout": 0.0,
+    "embed_dropout": 0.0,
+    "lr": 0.003,
+    "batch_size": 64,
+    "max_epochs": 60,
+    "patience": 5,
+    "min_delta": 0.0,
+    "seed": 42
+  },
+  "best_epoch": 18,
+  "train_file": "data/wordcloud/with_sl_train.csv",
+  "val_file": "data/wordcloud/with_sl_val.csv",
+  "test_overlap_rows_excluded": 20,
+  "chosen_alternative": "3",
+  "thresholds": {
+    "FRAUD": 0.0,
+    "CARDS": 0.45,
+    "CHARGES": 0.35,
+    "TRANSFERS": 0.0,
+    "TOPUPS": 0.0,
+    "ACCOUNT": 0.0,
+    "CASH": 0.0
+  },
+  "fraud_guard": null,
+  "alternatives": {
+    "1": {
+      "label": "no cut-off (auto-route everything)",
+      "thresholds": 0.0,
+      "fraud_guard": null,
+      "terms_failed": 4,
+      "metrics": {
+        "n": 2096,
+        "auto": 2096,
+        "mis": 875,
+        "fraud": 159,
+        "fraud_missed": 144,
+        "oos": 100,
+        "oos_auto": 100,
+        "humans": 0,
+        "cost": 154103.0534351145
+      }
+    },
+    "2": {
+      "label": "one global cut-off 0.45",
+      "thresholds": 0.45,
+      "fraud_guard": null,
+      "terms_failed": 2,
+      "metrics": {
+        "n": 2096,
+        "auto": 0,
+        "mis": 0,
+        "fraud": 159,
+        "fraud_missed": 0,
+        "oos": 100,
+        "oos_auto": 0,
+        "humans": 2096,
+        "cost": 12000.0
+      }
+    },
+    "3": {
+      "label": "per-queue cut-offs",
+      "thresholds": {
+        "FRAUD": 0.0,
+        "CARDS": 0.45,
+        "CHARGES": 0.35,
+        "TRANSFERS": 0.0,
+        "TOPUPS": 0.0,
+        "ACCOUNT": 0.0,
+        "CASH": 0.0
+      },
+      "fraud_guard": null,
+      "terms_failed": 1,
+      "metrics": {
+        "n": 2096,
+        "auto": 379,
+        "mis": 10,
+        "fraud": 159,
+        "fraud_missed": 0,
+        "oos": 100,
+        "oos_auto": 4,
+        "humans": 1717,
+        "cost": 10020.992366412214
+      }
+    },
+    "4": {
+      "label": "per-queue cut-offs + fraud guard None",
+      "thresholds": {
+        "FRAUD": 0.0,
+        "CARDS": 0.45,
+        "CHARGES": 0.35,
+        "TRANSFERS": 0.0,
+        "TOPUPS": 0.0,
+        "ACCOUNT": 0.0,
+        "CASH": 0.0
+      },
+      "fraud_guard": null,
+      "terms_failed": 1,
+      "metrics": {
+        "n": 2096,
+        "auto": 379,
+        "mis": 10,
+        "fraud": 159,
+        "fraud_missed": 0,
+        "oos": 100,
+        "oos_auto": 4,
+        "humans": 1717,
+        "cost": 10020.992366412214
+      }
+    }
+  },
+  "chosen_on": "data/wordcloud/with_sl_val.csv only; frozen test, field A and field B not used"
+}
