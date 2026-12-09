@@ -2,10 +2,12 @@
   "model": "C",
   "config": {
     "kind": "C",
-    "embed_dim": 32,
+    "embed_dim": 64,
     "hidden": 64,
-    "dropout": 0.7,
-    "embed_dropout": 0.0,
+    "dropout": 0.5,
+    "embed_dropout": 0.25,
+    "fraud_weight": 2.0,
+    "calibrate": true,
     "lr": 0.003,
     "batch_size": 64,
     "max_epochs": 60,
@@ -13,19 +15,19 @@
     "min_delta": 0.0,
     "seed": 42
   },
-  "best_epoch": 26,
-  "train_file": "data/wordcloud/with_sl_train.csv",
-  "val_file": "data/wordcloud/with_sl_val.csv",
+  "best_epoch": 33,
+  "train_file": "data\\wordcloud\\with_sl_train.csv",
+  "val_file": "data\\wordcloud\\with_sl_val.csv",
   "test_overlap_rows_excluded": 20,
   "chosen_alternative": "3",
   "thresholds": {
-    "FRAUD": 0.8,
-    "CARDS": 0.95,
-    "CHARGES": 0.8,
-    "TRANSFERS": 0.8,
-    "TOPUPS": 0.9,
-    "ACCOUNT": 0.99,
-    "CASH": 0.85
+    "FRAUD": 0.75,
+    "CARDS": 0.97,
+    "CHARGES": 0.75,
+    "TRANSFERS": 0.6,
+    "TOPUPS": 0.8,
+    "ACCOUNT": 0.95,
+    "CASH": 0.9
   },
   "fraud_guard": null,
   "alternatives": {
@@ -37,82 +39,82 @@
       "metrics": {
         "n": 2096,
         "auto": 2096,
-        "mis": 233,
+        "mis": 187,
         "fraud": 159,
-        "fraud_missed": 21,
+        "fraud_missed": 9,
         "oos": 100,
         "oos_auto": 100,
         "humans": 0,
-        "cost": 24484.732824427483
+        "cost": 12156.48854961832
       }
     },
     "2": {
-      "label": "one global cut-off 0.95",
-      "thresholds": 0.95,
+      "label": "one global cut-off 0.97",
+      "thresholds": 0.97,
       "fraud_guard": null,
-      "terms_failed": 2,
+      "terms_failed": 0,
       "metrics": {
         "n": 2096,
-        "auto": 1636,
-        "mis": 45,
+        "auto": 1568,
+        "mis": 3,
         "fraud": 159,
-        "fraud_missed": 3,
+        "fraud_missed": 0,
         "oos": 100,
-        "oos_auto": 31,
-        "humans": 460,
-        "cost": 6354.961832061068
+        "oos_auto": 1,
+        "humans": 528,
+        "cost": 3080.1526717557254
       }
     },
     "3": {
       "label": "per-queue cut-offs",
       "thresholds": {
-        "FRAUD": 0.8,
-        "CARDS": 0.95,
-        "CHARGES": 0.8,
-        "TRANSFERS": 0.8,
-        "TOPUPS": 0.9,
-        "ACCOUNT": 0.99,
-        "CASH": 0.85
+        "FRAUD": 0.75,
+        "CARDS": 0.97,
+        "CHARGES": 0.75,
+        "TRANSFERS": 0.6,
+        "TOPUPS": 0.8,
+        "ACCOUNT": 0.95,
+        "CASH": 0.9
       },
       "fraud_guard": null,
-      "terms_failed": 1,
+      "terms_failed": 0,
       "metrics": {
         "n": 2096,
-        "auto": 1700,
-        "mis": 39,
+        "auto": 1787,
+        "mis": 31,
         "fraud": 159,
-        "fraud_missed": 3,
+        "fraud_missed": 0,
         "oos": 100,
-        "oos_auto": 7,
-        "humans": 396,
-        "cost": 5874.045801526718
+        "oos_auto": 10,
+        "humans": 309,
+        "cost": 2360.6870229007636
       }
     },
     "4": {
       "label": "per-queue cut-offs + fraud guard None",
       "thresholds": {
-        "FRAUD": 0.8,
-        "CARDS": 0.95,
-        "CHARGES": 0.8,
-        "TRANSFERS": 0.8,
-        "TOPUPS": 0.9,
-        "ACCOUNT": 0.99,
-        "CASH": 0.85
+        "FRAUD": 0.75,
+        "CARDS": 0.97,
+        "CHARGES": 0.75,
+        "TRANSFERS": 0.6,
+        "TOPUPS": 0.8,
+        "ACCOUNT": 0.95,
+        "CASH": 0.9
       },
       "fraud_guard": null,
-      "terms_failed": 1,
+      "terms_failed": 0,
       "metrics": {
         "n": 2096,
-        "auto": 1700,
-        "mis": 39,
+        "auto": 1787,
+        "mis": 31,
         "fraud": 159,
-        "fraud_missed": 3,
+        "fraud_missed": 0,
         "oos": 100,
-        "oos_auto": 7,
-        "humans": 396,
-        "cost": 5874.045801526718
+        "oos_auto": 10,
+        "humans": 309,
+        "cost": 2360.6870229007636
       }
     }
   },
-  "chosen_on": "data/wordcloud/with_sl_val.csv only; frozen test, field A and field B not used"
+  "chosen_on": "data\\wordcloud\\with_sl_val.csv only; frozen test, field A and field B not used"
 }
