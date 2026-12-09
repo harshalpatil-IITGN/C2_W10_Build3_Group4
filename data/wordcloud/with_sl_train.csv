@@ -1377,8 +1377,6 @@ TR01374,unblock block pin,CARDS,pin_blocked,Can you unblock my blocked pin?
 TR01375,pin unlock,CARDS,pin_blocked,"My PIN is unlocked, what do I do?"
 TR01376,account lock us wrong pin time help p,CARDS,pin_blocked,My account is locked because I used the wrong pin too many times.  Please help.p
 TR01377,put wrong pin time block assist chang,CARDS,pin_blocked,"After putting in the wrong PIN too many times, I was blocked. Can you assist me in changing it?"
-TR01378,unblock pin,CARDS,pin_blocked,"
-How do I unblock my PIN?"
 TR01379,happen forget pin,CARDS,pin_blocked,What happens if I forget my PIN?
 TR01380,manag drunken block card help,CARDS,pin_blocked,I managed to drunken block my card :(( Help!
 TR01381,pin block,CARDS,pin_blocked,Why is my PIN blocked?
@@ -1651,7 +1649,6 @@ TR01647,know go,TOPUPS,pending_top_up,How do I know if my top-up went through?
 TR01648,sort need asap realli need monei pend hour,TOPUPS,pending_top_up,Can you please sort out your top up? I need this to go through asap because I really need the money. It's already been pending for an hour.
 TR01649,tell pop pend,TOPUPS,pending_top_up,Can you tell me why my pop-up is still pending?
 TR01650,what take long,TOPUPS,pending_top_up,What's taking my top-up so long?
-TR01651,process,TOPUPS,pending_top_up,When will my top up process?
 TR01652,explain pend,TOPUPS,pending_top_up,Can you explain to me why a top-up would still be pending?
 TR01653,long work pend,TOPUPS,pending_top_up,How long will it take for my top up to work? It's still pending
 TR01654,isnt suppos mean complet,TOPUPS,pending_top_up,Isn't my top-up supposed to mean its complete?
@@ -1852,12 +1849,9 @@ TR01848,need us limit up,TOPUPS,top_up_limits,Do I need to use a limit on top-up
 TR01849,,TOPUPS,top_up_limits,What amount can I top-up?
 TR01850,tell limit up,TOPUPS,top_up_limits,Can you tell me the limit for top ups?
 TR01851,need assist explain,TOPUPS,top_up_limits,I need someone to assist me with explaining how much I can top-up.
-TR01852,,TOPUPS,top_up_limits,What is the most I can top-up?
-TR01853,limit up,TOPUPS,top_up_limits,Is there a limit for top ups?
 TR01854,account,TOPUPS,top_up_limits,How often can I top up my account?
 TR01855,what,TOPUPS,top_up_limits,What's the amount that I can top-up?
 TR01856,limit up,TOPUPS,top_up_limits,Do you limit my top-ups?
-TR01857,limit up,TOPUPS,top_up_limits,is there a limit on top ups
 TR01858,limit card,TOPUPS,top_up_limits,What is the top-up limit on my cards?
 TR01859,what limit top,TOPUPS,top_up_limits,What's my limit for topping up?
 TR01860,limit,TOPUPS,top_up_limits,what are limits to top up
@@ -1866,7 +1860,6 @@ TR01862,limit up,TOPUPS,top_up_limits,How much is the limit for top-ups?
 TR01863,card,TOPUPS,top_up_limits,How much can I top up on my card?
 TR01864,limit up,TOPUPS,top_up_limits,limits on top ups
 TR01865,daili limit card,TOPUPS,top_up_limits,What is the daily limit on my card?
-TR01866,what limit,TOPUPS,top_up_limits,What's the top-up limit?
 TR01867,do receiv partial try withdraw,CASH,wrong_amount_of_cash_received,Why did I only receive a partial amount of what I tried to withdraw?
 TR01868,atm transact wrong,CASH,wrong_amount_of_cash_received,my atm transaction was wrong
 TR01869,atm didnt monei,CASH,wrong_amount_of_cash_received,The ATM didn't give me enough money.
@@ -2485,7 +2478,6 @@ TR02481,know us card,CARDS,card_acceptance,How do I know where I can use my card
 TR02482,busi dont accept card,CARDS,card_acceptance,Are there businesses that don't accept this card?
 TR02483,card welcom everybodi,CARDS,card_acceptance,Is the card welcomed by everybody?
 TR02484,list busi accept card,CARDS,card_acceptance,Do you have a list of businesses that accept this card?
-TR02485,busi accept card,CARDS,card_acceptance,What businesses accept this card?
 TR02486,card accept busi,CARDS,card_acceptance,This card is accepted by what businesses?
 TR02487,atmospher,CARDS,card_acceptance,WHAT IS THE ATMOSPHERE OF IT
 TR02488,kind busi card,CARDS,card_acceptance,What kind of businesses will take my card?
@@ -2495,8 +2487,6 @@ TR02491,accept card,CARDS,card_acceptance,Who accepts the card?
 TR02492,accept card,CARDS,card_acceptance,You accepts my card?
 TR02493,card accept,CARDS,card_acceptance,Is my card accepted anywhere?
 TR02494,card deni,CARDS,card_acceptance,Is my card denied anywhere?
-TR02495,us card,CARDS,card_acceptance,"
-Where can I use my card?"
 TR02496,us mastercard,CARDS,card_acceptance,Where can I use my Mastercard?
 TR02497,card accept,CARDS,card_acceptance,where is card accepted
 TR02498,card us,CARDS,card_acceptance,Where can my card be used?
@@ -2972,7 +2962,6 @@ TR02967,chang locat need chang detail,ACCOUNT,edit_personal_details,"Change of l
 TR02968,edit person detail app,ACCOUNT,edit_personal_details,How can I edit my personal details in the app?
 TR02969,like chang person detail,ACCOUNT,edit_personal_details,I would like to change my personal details.
 TR02970,walk edit person inform,ACCOUNT,edit_personal_details,Can you walk me through how I can edit some of my personal information?
-TR02971,chang address,ACCOUNT,edit_personal_details,How do I change my address ?
 TR02972,chang marri,ACCOUNT,edit_personal_details,Can I change my name?  I am not married.
 TR02973,get marri need chang,ACCOUNT,edit_personal_details,"Since I got married, I need to change my name."
 TR02974,possibl chang address,ACCOUNT,edit_personal_details,Is it possible to change my address?
@@ -2991,7 +2980,6 @@ TR02986,just get marri need chang account,ACCOUNT,edit_personal_details,I just g
 TR02987,updat address,ACCOUNT,edit_personal_details,How do I update my address?
 TR02988,just get marri need chang,ACCOUNT,edit_personal_details,I just got married and I need to change my name
 TR02989,updat detail,ACCOUNT,edit_personal_details,Can I update my details?
-TR02990,need updat address,ACCOUNT,edit_personal_details,I need to update my address.
 TR02991,wai chang,ACCOUNT,edit_personal_details,is there a way to change name?
 TR02992,chang address,ACCOUNT,edit_personal_details,I must change my address.
 TR02993,modifi detail,ACCOUNT,edit_personal_details,How do I modify my details?
@@ -3582,8 +3570,6 @@ TR03577,see suspici spend credit card dont recal,FRAUD,compromised_card,I sees s
 TR03578,charg card havent purchas,FRAUD,compromised_card,There are charges on my card that I haven't purchased.
 TR03579,suspect us card,FRAUD,compromised_card,I suspect someone used my card.
 TR03580,tell stop unauthor payment card happen transact place iv,FRAUD,compromised_card,Please tell me how you can stop unauthorized payments from being made on my card since on this bill I see that this has happened. There are transactions that I never made from a place I've never been to.
-TR03581,transact dont recogn think manag card detail us,FRAUD,compromised_card,"There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.
-"
 TR03582,us card unfamiliar transact freez card happen,FRAUD,compromised_card,Someone has been using my card. There are unfamiliar transactions on there. Can you freeze the card to keep this from happening?
 TR03583,card detail steal car think us card bui ga,FRAUD,compromised_card,What can I do if my card details where stolen from my car? I think they used my card to buy gas.
 TR03584,sure think us card,FRAUD,compromised_card,"I can't be sure, but I think that someone may be using my card."
@@ -3661,8 +3647,6 @@ TR03655,wai atm,CASH,atm_support,Is there a way to find an ATM around me?
 TR03656,atm declin card,CASH,atm_support,Will any ATM's decline my card?
 TR03657,atm us card,CASH,atm_support,What ATMs can I use my card?
 TR03658,cash station card,CASH,atm_support,What cash stations take this card?
-TR03659,atm us card,CASH,atm_support,"
-At which ATMs can I use this card?"
 TR03660,provid list atm accept card,CASH,atm_support,Please provide me a list of ATMs that accept my card.
 TR03661,us card atm,CASH,atm_support,Can I use my card at an ATM?
 TR03662,nearest mastercard atm,CASH,atm_support,Where is the nearest Mastercard ATM?
@@ -5744,7 +5728,6 @@ TR05735,didnt know charg tranfer charg,CHARGES,transfer_fee_charged,I didn't kno
 TR05736,transfer monei charg extra fee,CHARGES,transfer_fee_charged,"I transferred money, why was charged for an extra fee?"
 TR05737,transfer charg extra,CHARGES,transfer_fee_charged,When I made a transfer I was charged extra.
 TR05738,iv us account abroad recent iv charg fee charg fee,CHARGES,transfer_fee_charged,I've been using my account while abroad for a while but only recently I've been charged a fee. Why am I only being charged a fee now.
-TR05739,charg fee transfer monei,CHARGES,transfer_fee_charged,why am I being charged a fee for transferring money ?
 TR05740,transfer monei account account charg fee,CHARGES,transfer_fee_charged,I transferred money from one account to another account and I charged a fee for it. Why is that?
 TR05741,charg extra transfer,CHARGES,transfer_fee_charged,Why was I charged extra when transferring?
 TR05742,month us account make payment place abroad notic fee increas wonder shouldnt frequent user fee incent us instead increas,CHARGES,transfer_fee_charged,During the last month I used this account to make payments for my place abroad. I noticed the fees have increased and I wonder why. Shouldn't frequent users have less fees as incentive to keep using instead of increasing them out of nowhere?
@@ -6033,7 +6016,6 @@ TR06024,hello im try transfer monei friend keep get reject help,TRANSFERS,failed
 TR06025,iv try make transfer doesnt work 5 time wrong,TRANSFERS,failed_transfer,I've been trying to make a transfer and it doesn't seem to be working. (5 times) What is wrong with your system?
 TR06026,transfer go try 4 time work just simpl transfer caus break,TRANSFERS,failed_transfer,Why are my transfers not going through.  I have tried over 4 times to get it to work.  This is just a simple transfer.  Is something else causing this in the system?  Is it broken?
 TR06027,abl complet transfer,TRANSFERS,failed_transfer,Why was I not able to complete my transfer?
-TR06028,transfer keep fail try transfer monei friend morn keep get reject reason check issu,TRANSFERS,failed_transfer,"The transfer keeps failing , I tried to transfer some money to friends this morning but it keeps getting rejected for some reason, Would you please check the issue?"
 TR06029,transact declin,TRANSFERS,failed_transfer,Why was my transaction declined?
 TR06030,wouldnt transfer,TRANSFERS,failed_transfer,Why wouldn't a transfer go through?
 TR06031,tell transfer fail,TRANSFERS,failed_transfer,Can you please tell me why my transfer failed?
@@ -6165,7 +6147,6 @@ TR06155,reason authent,TOPUPS,verify_top_up,For what reason must I authenticate 
 TR06156,what verif code,TOPUPS,verify_top_up,what's my top-up verification code?
 TR06157,do need verifi,TOPUPS,verify_top_up,Does the top-up need verified?
 TR06158,have troubl find card verif code,TOPUPS,verify_top_up,I am having trouble finding the top-up card verification code.
-TR06159,verif code,TOPUPS,verify_top_up,Where can I find the top up verification code?
 TR06160,verifi,TOPUPS,verify_top_up,How is top-up verified?
 TR06161,need verifi card,TOPUPS,verify_top_up,Do I need to verify my top-up card?
 TR06162,verifi card,TOPUPS,verify_top_up,How do i verify my card?
@@ -6390,7 +6371,6 @@ TR06380,cash deposit account,TOPUPS,top_up_by_cash_or_cheque,Can I cash deposit 
 TR06381,dp chequ,TOPUPS,top_up_by_cash_or_cheque,How dp i top up with a cheque ?
 TR06382,like us chequ tell,TOPUPS,top_up_by_cash_or_cheque,I would like to use this cheque to top up.  Can you tell me how to do that?
 TR06383,step deposit cash account,TOPUPS,top_up_by_cash_or_cheque,What are the steps for depositing cash into my account?
-TR06384,chequ,TOPUPS,top_up_by_cash_or_cheque,Can I top-up by cheque?
 TR06385,us chequ account,TOPUPS,top_up_by_cash_or_cheque,Can I use a cheque to top up my account
 TR06386,im try us chequ,TOPUPS,top_up_by_cash_or_cheque,I'm trying to use a cheque to top up
 TR06387,chequ,TOPUPS,top_up_by_cash_or_cheque,How do you top up with a cheque?
@@ -6830,7 +6810,6 @@ TR06820,attempt card morn transact unsuccess receiv card dai ago success us prev
 TR06821,try get deni,TOPUPS,top_up_failed,I tried to top-up but it got denied.
 TR06822,think fail,TOPUPS,top_up_failed,I think the top up failed
 TR06823,credit card just deni tell happen what go,TOPUPS,top_up_failed,My credit card was just denied for top up! Can you tell me why this happened and what's going on?
-TR06824,fail,TOPUPS,top_up_failed,My top up has failed
 TR06825,fail,TOPUPS,top_up_failed,Why is it failing to top-up?
 TR06826,work what go,TOPUPS,top_up_failed,I can't get the top-up to work! What's going on here.
 TR06827,know work,TOPUPS,top_up_failed,How do I know if my top up worked?
@@ -6845,7 +6824,6 @@ TR06835,fund us,TOPUPS,top_up_failed,"I have the funds, why can I not use my top
 TR06836,hello try card todai didnt work try time work todai isnt look,TOPUPS,top_up_failed,"Hello, I trying to top up with my card today but it didn't work. When I tried last time it worked but today it isn't. Could you take a look at it for me?"
 TR06837,keep monei declin card go,TOPUPS,top_up_failed,Why are you keeping my money from me by declining my card? What is going on?
 TR06838,desper need card declin solv need us card immedi,TOPUPS,top_up_failed,"I desperately need to top-up my card, so why is it being declined? Can you solve this for me? I need to use my card immediately!"
-TR06839,do app deni,TOPUPS,top_up_failed,Why did the app deny my top-up?
 TR06840,reject,TOPUPS,top_up_failed,My top-up was rejected
 TR06841,fix,TOPUPS,top_up_failed,Fix my top up
 TR06842,have problem,TOPUPS,top_up_failed,I am having problems with a top-up.
@@ -6871,7 +6849,6 @@ TR06861,try unsuccessfulli card work properli,TOPUPS,top_up_failed,I have been t
 TR06862,have huge problem card declin realli import todai look let know fix,TOPUPS,top_up_failed,I am having a huge problem with my card being declined and it's really important that I top-up today.  Would you please look into this further and let me know how I can get this fixed?
 TR06863,card keep get declin try us like go,TOPUPS,top_up_failed,"My card keeps getting declined when I try to use it.  I would like to top-up, but it is not going though."
 TR06864,just top app deni,TOPUPS,top_up_failed,"I just topped up, and the app denied it."
-TR06865,do work,TOPUPS,top_up_failed,Why did my top-up not work?
 TR06866,hi iv try card past dai get declin need top urgent somebodi resolv explain differ wai card,TOPUPS,top_up_failed,"Hi I've been trying to top up my card for the past day but it gets declined, I need it topped up urgently! Can somebody get back to me to resolve this or explain any different ways I can top up my card?"
 TR06867,explain didnt,TOPUPS,top_up_failed,Please explain why my top-up didn't go through.
 TR06868,tell credit card declin try,TOPUPS,top_up_failed,Can you tell me why my credit card was declined while trying to top-up?
@@ -7754,7 +7731,6 @@ TR07744,us appl watch make,CARDS,apple_pay_or_google_pay,Can I use the apple wat
 TR07745,american express work appl pai work,CARDS,apple_pay_or_google_pay,"My American express works with my apple pay, why is top up not working?"
 TR07746,like know googl pai,CARDS,apple_pay_or_google_pay,I would like to know if I can top up with Google Pay.
 TR07747,us appl watch,CARDS,apple_pay_or_google_pay,Can I top up using my apple watch?
-TR07748,us appl pai,CARDS,apple_pay_or_google_pay,Can I use Apple Pay to top-up?
 TR07749,doesnt googl pai work,CARDS,apple_pay_or_google_pay,Why doesn't my Google pay top up work?
 TR07750,set googl pai devic,CARDS,apple_pay_or_google_pay,How can I set up Google Pay on my device?
 TR07751,googl plai,CARDS,apple_pay_or_google_pay,Can you show me how to top up with Google play?
@@ -8014,3 +7990,103 @@ TR08004,live like card get,ACCOUNT,country_support,I live in the US and I would 
 TR08005,just move card,ACCOUNT,country_support,I just moved to the US how do I get a card?
 TR08006,card avail eu,ACCOUNT,country_support,Are cards available in the EU?
 TR08007,countri repres,ACCOUNT,country_support,Which countries are represented?
+OOS_TR001,overdraft fee bank,OUT_OF_SCOPE,OUT_OF_SCOPE,how much is an overdraft fee for bank
+OOS_TR002,expon preform multipl order oper,OUT_OF_SCOPE,OUT_OF_SCOPE,why are exponents preformed before multiplication in the order of operations
+OOS_TR003,size wiper do car,OUT_OF_SCOPE,OUT_OF_SCOPE,what size wipers does this car take
+OOS_TR004,dipstick,OUT_OF_SCOPE,OUT_OF_SCOPE,where is the dipstick
+OOS_TR005,1 share aapl,OUT_OF_SCOPE,OUT_OF_SCOPE,how much is 1 share of aapl
+OOS_TR006,glue,OUT_OF_SCOPE,OUT_OF_SCOPE,how is glue made
+OOS_TR007,headlin area,OUT_OF_SCOPE,OUT_OF_SCOPE,any headlines from my area
+OOS_TR008,largest state,OUT_OF_SCOPE,OUT_OF_SCOPE,what is the largest state in the us
+OOS_TR009,current market trend,OUT_OF_SCOPE,OUT_OF_SCOPE,what is the current market trend
+OOS_TR010,popular airlin,OUT_OF_SCOPE,OUT_OF_SCOPE,what is the most popular airline
+OOS_TR011,formula circumfer circl,OUT_OF_SCOPE,OUT_OF_SCOPE,what is the formula for the circumference of a circle
+OOS_TR012,wai reduc spend,OUT_OF_SCOPE,OUT_OF_SCOPE,what are some ways to reduce spending
+OOS_TR013,time do louvr open,OUT_OF_SCOPE,OUT_OF_SCOPE,what time does the louvre open
+OOS_TR014,local station cover moral march raleigh februaryu,OUT_OF_SCOPE,OUT_OF_SCOPE,are there any local stations covering the moral march in raleigh in februaryu
+OOS_TR015,planet discov,OUT_OF_SCOPE,OUT_OF_SCOPE,how many planets have we discovered
+OOS_TR016,chang bill address,OUT_OF_SCOPE,OUT_OF_SCOPE,how do i change my billing address
+OOS_TR017,open onlin line credit,OUT_OF_SCOPE,OUT_OF_SCOPE,how do i open an online line of credit
+OOS_TR018,remov coffe blemish,OUT_OF_SCOPE,OUT_OF_SCOPE,how do i remove a coffee blemish
+OOS_TR019,expens appl share,OUT_OF_SCOPE,OUT_OF_SCOPE,how expensive is an apple share
+OOS_TR020,cruis control kia sportag 2010,OUT_OF_SCOPE,OUT_OF_SCOPE,where can i find the cruise control on my kia sportage 2010
+OOS_TR021,side hexagon,OUT_OF_SCOPE,OUT_OF_SCOPE,how many sides are in a hexagon
+OOS_TR022,fast do airplan travel,OUT_OF_SCOPE,OUT_OF_SCOPE,how fast does an airplane travel
+OOS_TR023,worth invest target,OUT_OF_SCOPE,OUT_OF_SCOPE,is it worth investing in target
+OOS_TR024,need speak custom servic regard flight,OUT_OF_SCOPE,OUT_OF_SCOPE,i need to speak to customer service regarding my flight
+OOS_TR025,long wire transfer,OUT_OF_SCOPE,OUT_OF_SCOPE,how long do wire transfers take
+OOS_TR026,deal amazon,OUT_OF_SCOPE,OUT_OF_SCOPE,what are some deals on amazon
+OOS_TR027,citi super bowl,OUT_OF_SCOPE,OUT_OF_SCOPE,what city is the super bowl
+OOS_TR028,tree chang color autumn,OUT_OF_SCOPE,OUT_OF_SCOPE,what trees change color in autumn
+OOS_TR029,person prefer summer fall,OUT_OF_SCOPE,OUT_OF_SCOPE,do people prefer summer over fall
+OOS_TR030,long winter,OUT_OF_SCOPE,OUT_OF_SCOPE,how long is winter
+OOS_TR031,ben franklin notabl accomplish,OUT_OF_SCOPE,OUT_OF_SCOPE,what were some of ben franklin's notable accomplishments
+OOS_TR032,john denver born,OUT_OF_SCOPE,OUT_OF_SCOPE,where was john denver born
+OOS_TR033,do abraham lincoln live,OUT_OF_SCOPE,OUT_OF_SCOPE,where did abraham lincoln live
+OOS_TR034,kobe bryant born,OUT_OF_SCOPE,OUT_OF_SCOPE,when was kobe bryant born
+OOS_TR035,who toledo start point guard game,OUT_OF_SCOPE,OUT_OF_SCOPE,who's toledo's starting point guard for the next game
+OOS_TR036,player chicago bull,OUT_OF_SCOPE,OUT_OF_SCOPE,how many players are on the chicago bulls
+OOS_TR037,coach chicago bull,OUT_OF_SCOPE,OUT_OF_SCOPE,who is the coach of the chicago bulls
+OOS_TR038,utah jazz plai,OUT_OF_SCOPE,OUT_OF_SCOPE,when do the utah jazz play next
+OOS_TR039,nation involv chines trade war,OUT_OF_SCOPE,OUT_OF_SCOPE,what other nations were involved in the chinese trade war
+OOS_TR040,year korea war,OUT_OF_SCOPE,OUT_OF_SCOPE,what years has korea been at war
+OOS_TR041,theori evolut consid,OUT_OF_SCOPE,OUT_OF_SCOPE,when was the theory of evolution first considered
+OOS_TR042,formul theori rel,OUT_OF_SCOPE,OUT_OF_SCOPE,who formulated the theory of relativity
+OOS_TR043,stage evolut,OUT_OF_SCOPE,OUT_OF_SCOPE,what stage of evolution am i
+OOS_TR044,person type compat infj,OUT_OF_SCOPE,OUT_OF_SCOPE,what other personality type is most compatible with infjs
+OOS_TR045,do person mean,OUT_OF_SCOPE,OUT_OF_SCOPE,what does my personality mean
+OOS_TR046,what domin scale bluegrass,OUT_OF_SCOPE,OUT_OF_SCOPE,what's the most dominant scale in bluegrass
+OOS_TR047,year saxaphon plai,OUT_OF_SCOPE,OUT_OF_SCOPE,what year was saxaphone first played
+OOS_TR048,piano best classic,OUT_OF_SCOPE,OUT_OF_SCOPE,which piano is best for classical
+OOS_TR049,k 12 educ requir outsid unit state,OUT_OF_SCOPE,OUT_OF_SCOPE,is k-12 education required outside of the united states
+OOS_TR050,benefit complet colleg,OUT_OF_SCOPE,OUT_OF_SCOPE,what are the benefits of completing college
+OOS_TR051,abl answer algebra equat,OUT_OF_SCOPE,OUT_OF_SCOPE,are you able to answer algebra equations
+OOS_TR052,help studi histori exam,OUT_OF_SCOPE,OUT_OF_SCOPE,can you help me study for a history exam
+OOS_TR053,point game lebron jame averag season,OUT_OF_SCOPE,OUT_OF_SCOPE,how many points per game is lebron james averaging this season
+OOS_TR054,team do eli mannign plai,OUT_OF_SCOPE,OUT_OF_SCOPE,what team does eli mannign play for
+OOS_TR055,dwight howard shoot averag,OUT_OF_SCOPE,OUT_OF_SCOPE,get me dwight howard shooting average
+OOS_TR056,list tiger wood stat,OUT_OF_SCOPE,OUT_OF_SCOPE,can you list me tiger wood's stats
+OOS_TR057,what runtim lord ring movi combin,OUT_OF_SCOPE,OUT_OF_SCOPE,what's the runtime of all the lord of the rings movies combined
+OOS_TR058,charact famou titan,OUT_OF_SCOPE,OUT_OF_SCOPE,which character is the most famous from titanic
+OOS_TR059,oscar do star war film win,OUT_OF_SCOPE,OUT_OF_SCOPE,how many oscars did star wars films win
+OOS_TR060,year shawshank redempt releas,OUT_OF_SCOPE,OUT_OF_SCOPE,what year was shawshank redemption released
+OOS_TR061,marvel charact appear movi,OUT_OF_SCOPE,OUT_OF_SCOPE,which marvel character has appeared in the most movies
+OOS_TR062,when movi star thor set come,OUT_OF_SCOPE,OUT_OF_SCOPE,when's the next movie starring thor set to come out
+OOS_TR063,capcom charact,OUT_OF_SCOPE,OUT_OF_SCOPE,who was the first capcom character
+OOS_TR064,justic leagu movi come,OUT_OF_SCOPE,OUT_OF_SCOPE,are any justice league movies coming out
+OOS_TR065,tell nfl,OUT_OF_SCOPE,OUT_OF_SCOPE,can you tell me something about the nfl
+OOS_TR066,explain catch rule,OUT_OF_SCOPE,OUT_OF_SCOPE,please explain the catch rule to me
+OOS_TR067,overtim colleg footbal,OUT_OF_SCOPE,OUT_OF_SCOPE,is there overtime in college football
+OOS_TR068,do ml start,OUT_OF_SCOPE,OUT_OF_SCOPE,when did the mls start
+OOS_TR069,what best price super smash bro ultim right,OUT_OF_SCOPE,OUT_OF_SCOPE,what's the best price on super smash bros ultimate right now
+OOS_TR070,highest earn game atari,OUT_OF_SCOPE,OUT_OF_SCOPE,what is the highest earning game on atari
+OOS_TR071,nintendo direct,OUT_OF_SCOPE,OUT_OF_SCOPE,when is the next nintendo direct
+OOS_TR072,nintendo creat,OUT_OF_SCOPE,OUT_OF_SCOPE,when was nintendo created
+OOS_TR073,capit pakistan popul,OUT_OF_SCOPE,OUT_OF_SCOPE,please find the capital of pakistan and its population
+OOS_TR074,person live taiwan,OUT_OF_SCOPE,OUT_OF_SCOPE,how many people live in taiwan
+OOS_TR075,picasso famou work,OUT_OF_SCOPE,OUT_OF_SCOPE,what are some of picasso's most famous works
+OOS_TR076,van gogh best piec,OUT_OF_SCOPE,OUT_OF_SCOPE,what are van gogh's best pieces
+OOS_TR077,art,OUT_OF_SCOPE,OUT_OF_SCOPE,where can i see art
+OOS_TR078,do camu die,OUT_OF_SCOPE,OUT_OF_SCOPE,when did camus die
+OOS_TR079,monei do radiohead earn year,OUT_OF_SCOPE,OUT_OF_SCOPE,how much money does radiohead earn a year
+OOS_TR080,radiohead,OUT_OF_SCOPE,OUT_OF_SCOPE,who is radiohead
+OOS_TR081,what biggest saa market compani unit state,OUT_OF_SCOPE,OUT_OF_SCOPE,what's the biggest saas marketing company in the united states
+OOS_TR082,start market firm,OUT_OF_SCOPE,OUT_OF_SCOPE,how do i start my own marketing firm
+OOS_TR083,involv restaur market,OUT_OF_SCOPE,OUT_OF_SCOPE,how can i get involved in restaurant marketing
+OOS_TR084,saa market,OUT_OF_SCOPE,OUT_OF_SCOPE,what is saas marketing
+OOS_TR085,born segovia,OUT_OF_SCOPE,OUT_OF_SCOPE,what do you call someone who was born in segovia
+OOS_TR086,rhineland,OUT_OF_SCOPE,OUT_OF_SCOPE,what is rhineland
+OOS_TR087,scariest charact start trek,OUT_OF_SCOPE,OUT_OF_SCOPE,who is the scariest character in start trek
+OOS_TR088,current captain ship,OUT_OF_SCOPE,OUT_OF_SCOPE,who is the current captain of this ship
+OOS_TR089,year star trek releas,OUT_OF_SCOPE,OUT_OF_SCOPE,what year was star trek released
+OOS_TR090,toyota creat,OUT_OF_SCOPE,OUT_OF_SCOPE,when was toyota created
+OOS_TR091,notabl alumni ucsd,OUT_OF_SCOPE,OUT_OF_SCOPE,who are some notable alumni of ucsd
+OOS_TR092,footbal game,OUT_OF_SCOPE,OUT_OF_SCOPE,what is the next football game
+OOS_TR093,student attend ucsb,OUT_OF_SCOPE,OUT_OF_SCOPE,how many students attend ucsb
+OOS_TR094,class start,OUT_OF_SCOPE,OUT_OF_SCOPE,when do classes start
+OOS_TR095,aerospac engin,OUT_OF_SCOPE,OUT_OF_SCOPE,how can i become an aerospace engineer
+OOS_TR096,percentag speci displai cold blood trait,OUT_OF_SCOPE,OUT_OF_SCOPE,what percentage of species display cold blooded traits
+OOS_TR097,do mean alpha male,OUT_OF_SCOPE,OUT_OF_SCOPE,what does it mean to be an alpha male
+OOS_TR098,anim alpha male,OUT_OF_SCOPE,OUT_OF_SCOPE,what animals have alpha males
+OOS_TR099,male want alpha,OUT_OF_SCOPE,OUT_OF_SCOPE,why do males want to be alpha
+OOS_TR100,what averag batteri life android phone,OUT_OF_SCOPE,OUT_OF_SCOPE,what's the average battery life of an android phone
