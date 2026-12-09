@@ -1,6 +1,6 @@
-# <Product name> Support inbox triage for an Indian digital bank
+# Support inbox triage for an Indian digital bank
 
-<One paragraph, three sentences at most. Who uses this, what it decides for every message, and what it saves the bank, in the client's money. Write it last, when you have the numbers.>
+The bank's support agents receive about 40,000 messages a week. For every message the system sends it to one of seven queues or hands it to a person, and a fraud rule keeps possible fraud out of ordinary queues. On validation the TF-IDF baseline brings the cost from Rs 12,000 to Rs 2,634 per 1,000 messages, but on real customers' messages (field sample B) it auto-routed only 37.5%, so our recommendation is to launch with a person checking.
 
 Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. The client and every business figure are invented for teaching. Freshworks and Freshdesk are named to make the scenario concrete; Freshworks did not supply this project or its data.
 
@@ -21,26 +21,48 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 ```
 bash setup.sh                     # CPU-only PyTorch and the libraries
 python client/build_data.py       # downloads and checks the data; builds the frozen test
-<command>                         # route one message with the saved model, no training
-<command>                         # reproduce every result file from scratch
-<command>                         # regenerate the threshold trade-off chart
+python src/predict.py "UPI payment failed but money got debited"   # route one message with the saved model, no training
+python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv   # route a whole file
+python client/accept.py score --gold data/field_b.csv --pred results/field/b_baseline.csv --out results/field/b_baseline.json
+python src/run_tuesday.py         # retrain the baseline and rewrite results/val/ (Baseline Owner)
+python src/plot_tradeoff.py       # regenerate the threshold trade-off chart
+python src/product_charts.py      # regenerate the cost chart and the out-of-scope histogram
 ```
 
-<State how long each command takes on a 2-core Codespace. A stranger should be able to clone and run this in under five minutes.>
+Timed on one Windows 11 laptop (Python 3.15), not yet on a 2-core Codespace: `predict.py` takes about 1.7 seconds for one message, and `product_charts.py` about 3.7 seconds. The other commands are not yet timed. The PyTorch model's commands will be added when it is merged.
 
 ## Architecture
 
-<Replace this paragraph with your own diagram, as an image in `docs/` or a Mermaid block: every component from an incoming message to a queue or a person, the saved models, the settings file and the scorer. Then explain in two or three sentences how a message flows through it.>
+```mermaid
+flowchart LR
+  M[Customer message] --> P[src/predict.py]
+  P --> E{Empty or no known word?}
+  E -- yes --> H[HUMAN]
+  E -- no --> V[TF-IDF vectoriser and logistic regression, 77 intents<br/>models/tfidf_logreg_bundle.joblib]
+  V --> Q[Add 77 intents into 7 queue probabilities]
+  Q --> F{Fraud probability}
+  F -- "0.25 or more" --> FR[FRAUD]
+  F -- "0.20 to 0.25" --> H
+  F -- "below 0.20" --> C{Top queue at or above 0.45?}
+  C -- yes --> QU[That queue]
+  C -- no --> H
+  S[config/thresholds.json] -.-> F
+  S -.-> C
+  P -. predictions file .-> A[client/accept.py scorer]
+  A --> R[results/val, results/field, results/final]
+```
+
+A message goes through `src/predict.py`, which sends empty or unrecognisable text straight to a person. Otherwise the saved baseline gives a probability for each of 77 intents, which are added up into seven queue probabilities. The fraud rule and the 0.45 cut-off, both read from `config/thresholds.json`, decide between a queue and HUMAN. The client's scorer, never our own code, turns the predictions files into the numbers in `results/`. The PyTorch model will be added alongside the baseline.
 
 ## Decisions that shaped the system
 
 | Decision | Alternatives eliminated, with numbers | Entry |
 |---|---|---|
-| <operating point for the baseline> | | `docs/DECISIONS.md` DEC-00n |
-| <operating point for the neural model> | | |
-| <the one change from the error sheet> | | |
+| Operating point for the baseline: 0.45 cut-off plus the two-cut-off fraud rule | No cut-off, Rs 22,080 per 1,000 (`results/val/baseline.json`); 0.45 alone, Rs 3,584 (`results/val/threshold_0.45.json`); one cut-off per queue, Rs 2,471 (`results/val/per_queue_thresholds.json`); chosen setup, Rs 2,634 with no fraud sent to a wrong queue (`results/val/fraud_two_cutoffs.json`) | `docs/DECISIONS.md` DEC-002, DEC-003 |
+| Operating point for the neural model | Pending: Neural Model Owner | |
+| The one change from the error sheet | Pending: Baseline Owner, Thursday | |
 
-**Stopping rule for the neural model:** <the rule, and the epoch where it stopped>.
+**Stopping rule for the neural model:** pending, to be written by the Neural Model Owner before training.
 
 ## Field samples
 
@@ -62,22 +84,22 @@ Field sample B does not support the client's third claim: with the validated set
 
 | Member | GitHub | Role | Main video chapter |
 |---|---|---|---|
-| | | Data and Evaluation Owner | |
-| | | Baseline and Operating-Point Owner | |
-| | | Neural Model Owner | |
-| | | Product and Field Owner | |
+| Harshal Patil | `harshalpatil-IITGN` | Data and Evaluation Owner | Pending |
+| Shivam Singh | `Shiv-25-AI` | Baseline and Operating-Point Owner | Pending |
+| Vasudev Kamath Mundkur | `vasudevkamath` | Neural Model Owner | Pending |
+| Sharad Panchal | `sharad-o1` | Product and Field Owner | Pending |
 
 Who did what, with pull request numbers: `docs/CONTRIBUTIONS.md`.
 
 ## Videos
 
-Main video, `video/main.mp4`, <length>. Chapters: <mm:ss member, part>; <...>.
+Main video, `video/main.mp4`: not yet recorded; length and chapter times to be added once it is joined.
 
-Top-up video, `video/topup.mp4`, <length>. Changes shown, each with its commits: <change: commit hashes>; <...>.
+Top-up video, `video/topup.mp4`: due Sunday 13 December; changes and commits to be added then.
 
 ## How we used AI
 
-<Three or four sentences: which tools, for what, what you rejected, and where the chats are kept (`ai/`).>
+The Product and Field Owner used Claude Code (Claude Sonnet 5.5) to prepare field sample B for labelling, write `src/predict.py` and `src/product_charts.py`, and draft parts of the PRD, DEC-003 and this README. We kept the two sets of field sample B labels human and independent, did not rewrite the Hinglish messages after seeing the score, and did not tune any cut-off on field sample B. Every number was checked against files written by `client/accept.py`, and `predict.py` was checked to reproduce the scored validation predictions on all 2,096 messages. Chat records go in `ai/`, one file per chat; the other members add theirs.
 
 ## Data sources and licences
 
