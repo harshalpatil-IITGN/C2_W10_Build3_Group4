@@ -64,14 +64,24 @@ A message goes through `src/predict.py`, which sends empty or unrecognisable tex
 
 **Stopping rule for the neural model:** pending, to be written by the Neural Model Owner before training.
 
+## Three-system comparison on validation
+
+Each system at its own operating point on `data/splits/val.csv` (`2,096` messages: `159` fraud, `100` out-of-scope), copied from the scorer JSON files:
+
+| System (cut-off) | Fraud missed (of 159) | OOS auto-routed (of 100) | Misroutes among auto-routed | Auto-routed | Cost per 1,000 | Validation terms | Source file |
+|---|---|---|---|---|---|---|---|
+| Keyword router (client rules) | 58 | 2 | 352 / 1,524 (23.1%) | 1,524 / 2,096 (72.7%) | Rs 65,335.88 | FAIL | `results/val/keyword.json` |
+| TF-IDF + logistic regression (`0.45` global; `0.20`/`0.25` fraud) | 0 | 5 | 33 / 1,746 (1.9%) | 1,746 / 2,096 (83.3%) | Rs 2,633.59 | PASS | `results/val/fraud_two_cutoffs.json` |
+| PyTorch model | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | `results/val/neural.json` |
+
 ## Field samples
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for another dataset | | `results/field/` |
+| A | 360 banking and card messages written for another dataset | Baseline: 48.1% auto-routed (173/360), misroutes 8.7% (15/173), 3 of 90 fraud missed, Rs 24,567/1,000; Keyword: 72.5% auto-routed (261/360), misroutes 11.5% (30/261), 26 of 90 fraud missed, Rs 151,078/1,000 | `results/field/a_baseline.json`, `results/field/a_keyword.json` |
 | B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | 37.5% auto-routed (validation 83.3%); misroutes 26.7% (4 of 15); 1 of 8 fraud messages sent to a wrong queue | `results/field/b_baseline.json` |
 
-Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. Field sample A is not yet scored.
+Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. On field sample A (360 messages), the baseline cuts fraud misses from 26/90 (keyword) to 3/90 and cost from Rs 151,078 to Rs 24,567 per 1,000, though auto-routing drops to 48.1% under distribution shift (`a_neural.json` pending Role 3).
 
 ## Known limitations
 
