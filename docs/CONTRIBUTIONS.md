@@ -62,9 +62,9 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 | Field | Entry |
 |---|---|
 | Role | Role 4 — Product and Field Owner |
-| Files I own | `docs/PRD.md`, `src/predict.py` *(pending)*, `data/field_b.csv`, `results/field/` (`results/field/b_agreement.txt`), cost chart *(pending)*, `README.md`, `docs/CONTRIBUTIONS.md`, `docs/FEEDBACK_LOG.md` *(pending)*, `tools/snapshot.py`, `video/README.md`, `.gitattributes` |
-| Pull requests I authored | `#1`, `#2`, `#6`, `#7`, `#8` (`Sharad_Product_and_Field_Owner` — `docs/PRD.md`, `tools/snapshot.py`, `video/README.md`, `.gitattributes`, client-built data files, `data/field_b.csv` messages & `label_1`/`label_2` settlement, `results/field/b_agreement.txt`, `README.md` field sample B limitation) |
+| Files I own | `docs/PRD.md`, `src/predict.py`, `src/product_charts.py` (cost chart `results/val/cost_chart.png` and histogram `results/val/oos_histogram.png`), `data/field_b.csv`, `results/field/` (`b_agreement.txt`, `b_baseline.json`), `README.md`, `docs/CONTRIBUTIONS.md`, `docs/COST_MODEL.md`, `docs/FEEDBACK_LOG.md` *(pending)*, `tools/snapshot.py`, `video/README.md`, `.gitattributes` |
+| Pull requests I authored | `#1`, `#2`, `#6`, `#7`, `#8`, `#13`, `#14`, `#21` (branch `Sharad_Product_and_Field_Owner`): PRD and cost model; client-built data files; field sample B messages, labels and agreement; PRD claims 2 and 3; moving `train.csv` and `val.csv` back to `data/splits/`; `src/predict.py`, cost chart and histogram; ruled-out options in the PRD; DEC-003; field sample B scored with `predict.py`; README |
 | Pull requests I reviewed | Merged `#1`, `#2`, `#6`, `#8` on `main` / `staging` |
 | Decisions I own | Whether to ship, and which system to recommend to the bank in the client's money |
-| The one number I will defend, and its file | Field sample B inter-labeller agreement (`kappa 1.00` in `results/field/b_agreement.txt`) and cost per 1,000 messages at our chosen operating point (`results/val/baseline.json`, pending) |
+| The one number I will defend, and its file | Cost per 1,000 messages at our chosen operating point, Rs 2,634 on validation (`results/val/fraud_two_cutoffs.json`); on field sample B only 37.5% of messages were auto-routed against 83.3% on validation (`results/field/b_baseline.json`) |
 | My chapter in the main video (start time) | Field samples, agreement, and what they say about the client's third claim *(start time pending Wednesday's recording)* |
