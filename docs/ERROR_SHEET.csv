@@ -1,1 +1,31 @@
 id,text,gold_queue,predicted_queue,confidence,cause_tag,note,reviewer
+VA02067,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.8892,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CARDS 0.04),Harshal Patil | Sharad Panchal
+VA01865,Why am I charged to get money from the ATM?,CHARGES,CASH,0.8094,two_queues,Close/ambiguous between CASH (0.81) and CHARGES (0.15),Harshal Patil | Sharad Panchal
+VA02022,how can i root an android phone,OUT_OF_SCOPE,FRAUD,0.7641,oos_as_banking,Out-of-scope query auto-routed to FRAUD (2nd: CARDS 0.07),Harshal Patil | Sharad Panchal
+VA00183,what currencies do you accept?,CHARGES,CARDS,0.7569,two_queues,Close/ambiguous between CARDS (0.76) and CHARGES (0.21),Harshal Patil | Sharad Panchal
+VA01584,How can I put more money into my account?,TOPUPS,TRANSFERS,0.7367,other,"Top=TRANSFERS (0.74), gold=TOPUPS (0.06)",Harshal Patil | Sharad Panchal
+VA02086,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.7268,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CARDS 0.10),Harshal Patil | Sharad Panchal
+VA00580,What currencies can I use?,CARDS,CHARGES,0.7185,two_queues,Close/ambiguous between CHARGES (0.72) and CARDS (0.20),Harshal Patil | Sharad Panchal
+VA01971,Can I use my card in Austria?,ACCOUNT,CARDS,0.6363,other,"Top=CARDS (0.64), gold=ACCOUNT (0.08)",Harshal Patil | Sharad Panchal
+VA00599,"Top up my card please, which y'all support?",CARDS,TOPUPS,0.6150,two_queues,Close/ambiguous between TOPUPS (0.61) and CARDS (0.21),Harshal Patil | Sharad Panchal
+VA00584,Which currencies do you handle?,CARDS,CHARGES,0.5572,two_queues,Close/ambiguous between CHARGES (0.56) and CARDS (0.30),Harshal Patil | Sharad Panchal
+VA00130,What is this fee debit on my account?,CHARGES,FRAUD,0.5346,two_queues,Close/ambiguous between FRAUD (0.53) and CHARGES (0.35),Harshal Patil | Sharad Panchal
+VA01189,My card payment has failed.,CARDS,CHARGES,0.5167,two_queues,Close/ambiguous between CHARGES (0.52) and CARDS (0.40),Harshal Patil | Sharad Panchal
+VA00752,I need to update my phone number.,ACCOUNT,FRAUD,0.5139,two_queues,Close/ambiguous between FRAUD (0.51) and ACCOUNT (0.24),Harshal Patil | Sharad Panchal
+VA01963,What type of ID do you accept?,ACCOUNT,CARDS,0.5074,two_queues,Close/ambiguous between CARDS (0.51) and ACCOUNT (0.18),Harshal Patil | Sharad Panchal
+VA01248,Your machine took my card. How do I get it back?,CASH,CARDS,0.5018,two_queues,Close/ambiguous between CARDS (0.50) and CASH (0.21),Harshal Patil | Sharad Panchal
+VA02041,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.5000,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CARDS 0.16),Harshal Patil | Sharad Panchal
+VA01370,Why was my card payment reversed?,CHARGES,CARDS,0.4941,two_queues,Close/ambiguous between CARDS (0.49) and CHARGES (0.46),Harshal Patil | Sharad Panchal
+VA00644,I refilled my account balance but got an error message.,TOPUPS,TRANSFERS,0.4819,two_queues,Close/ambiguous between TRANSFERS (0.48) and TOPUPS (0.14),Harshal Patil | Sharad Panchal
+VA01974,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.4799,other,"Top=CARDS (0.48), gold=ACCOUNT (0.08)",Harshal Patil | Sharad Panchal
+VA01428,Payment did not process,TRANSFERS,FRAUD,0.4683,negation,Contains negation; FRAUD=0.47 vs CHARGES=0.26,Harshal Patil | Sharad Panchal
+VA01614,Is a physical charge extra,CARDS,CHARGES,0.4638,two_queues,Close/ambiguous between CHARGES (0.46) and CARDS (0.29),Harshal Patil | Sharad Panchal
+VA01935,how do I get top up to work for my card,CARDS,TOPUPS,0.4603,two_queues,Close/ambiguous between TOPUPS (0.46) and CARDS (0.34),Harshal Patil | Sharad Panchal
+VA02063,are there any cybersecurity jobs available in pittsburgh,OUT_OF_SCOPE,ACCOUNT,0.4509,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CHARGES 0.21),Harshal Patil | Sharad Panchal
+VA01255,lost my card in atm,CASH,FRAUD,0.4388,two_queues,Close/ambiguous between FRAUD (0.44) and CASH (0.22),Harshal Patil | Sharad Panchal
+VA02025,how long does it take to become an architect,OUT_OF_SCOPE,TRANSFERS,0.4229,oos_as_banking,Out-of-scope query auto-routed to TRANSFERS (2nd: CARDS 0.24),Harshal Patil | Sharad Panchal
+VA01612,What does the bank charge for lost or stolen card replacements?,CARDS,FRAUD,0.4129,two_queues,Close/ambiguous between FRAUD (0.41) and CHARGES (0.24),Harshal Patil | Sharad Panchal
+VA00692,Why hasn't my account updated?,TOPUPS,TRANSFERS,0.4008,negation,Contains negation; TRANSFERS=0.40 vs CHARGES=0.17,Harshal Patil | Sharad Panchal
+VA02045,is the brexit finalized yet,OUT_OF_SCOPE,TRANSFERS,0.3582,oos_as_banking,Out-of-scope query auto-routed to TRANSFERS (2nd: CARDS 0.22),Harshal Patil | Sharad Panchal
+VA01254,I was removing a dollar amount from my account and now don't have access to my card.,CASH,FRAUD,0.2638,negation,Contains negation; FRAUD=0.26 vs CHARGES=0.24,Harshal Patil | Sharad Panchal
+VA00913,Can I use this card at any ATM?,CASH,HUMAN,0.6909,two_queues,Below CASH threshold (0.70); handed to HUMAN (2nd: CARDS 0.22),Harshal Patil | Sharad Panchal

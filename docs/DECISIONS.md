@@ -17,6 +17,7 @@ Rules:
 |---|---|---|---|---|
 | DEC-000 | Example | Cap message length at 64 tokens | Example | Example |
 | DEC-002 | 8 Dec 2026 | Select validation operating policy for TF-IDF baseline | Baseline Owner | Teammate reviewer (PR pending) |
+| DEC-003 | 9 Dec 2026 | Replace per-queue cut-offs with the 0.45 cut-off plus the two-cut-off fraud rule | Product and Field Owner | Pending (Baseline Owner) |
 
 ## Entry format
 
@@ -58,3 +59,15 @@ Rules:
 - **V, Verified where we did not tune:** no frozen-test, field sample A or field sample B data was used to fit models or choose thresholds. The frozen test remains sealed; no `accept.py test` command was run.
 - **E, Explain and record:** keep the 77-intent word-level TF-IDF model with no stop-word list and the seven queue-specific thresholds in `config/thresholds.json`. The seven-threshold policy costs **Rs 2,471.37 per 1,000**, has zero fraud wrong-queue messages, 7/100 OOS auto-routes, 29/1,761 misroutes (1.65%), and auto-routes 1,761/2,096 (84.0%); all five client terms pass on validation (`results/val/per_queue_thresholds.json`). The separate two-cutoff fraud rule is retained as a documented, tested policy option; it is not layered on top of the per-queue policy because that combination was not the lowest-cost validation result.
 - **What would change this decision:** a later validation-only comparison showing lower cost while still satisfying all five client terms, or evidence from field sample B that the current model's fraud or out-of-scope handling is unsafe. Do not change thresholds using frozen-test results.
+
+### DEC-003 Use the 0.45 cut-off with the two-cut-off fraud rule (revises the choice in DEC-002)
+
+- **Date and owner:** 9 Dec 2026, Sharad (GitHub: sharad-o1). **Reviewed by:** pending, Shivam Singh (Baseline Owner).
+- **P, Partition:** validation split `data/splits/val.csv`, 2,096 messages (159 fraud, 100 out of scope). Contents unchanged by the move back into `data/splits/` (commit 18390c9).
+- **R, Reference first:** DEC-002's choice, one cut-off per queue: Rs 2,471 per 1,000; 0 fraud messages to a wrong queue; 7 of 100 out-of-scope auto-routed; 29 of 1,761 misroutes (1.65%); 84.0% auto-routed (`results/val/per_queue_thresholds.json`).
+- **O, One change:** use one cut-off of 0.45 for all queues, plus the fraud rule: a FRAUD probability of 0.25 or more routes to FRAUD, and from 0.20 to below 0.25 goes to HUMAN. Rs 2,634 per 1,000; 0 fraud messages to a wrong queue; 5 of 100 out-of-scope auto-routed; 33 of 1,746 misroutes (1.89%); 83.3% auto-routed (`results/val/fraud_two_cutoffs.json`). All five client terms pass.
+- **V, Verified where we did not tune:** open, 9 Dec. Field samples A and B are not yet scored with this setup, and the frozen test has not been run.
+- **Alternatives eliminated:** no cut-off (Rs 22,080; 19 fraud messages to a wrong queue, `results/val/baseline.json`); one cut-off of 0.45 without the fraud rule (Rs 3,584; 1 fraud message to a wrong queue, `results/val/threshold_0.45.json`); one cut-off per queue (Rs 2,471, the reference above).
+- **E, Explain and record:** we pay Rs 163 more per 1,000 on validation than per-queue cut-offs. Per-queue cut-offs check fraud only when FRAUD is the top queue; the fraud rule also checks it when another queue scores higher, which matters because a missed fraud costs Rs 2,040. Both setups missed no fraud on validation, so this is a safety margin we have not measured, not a measured gain. Messages with a FRAUD probability below 0.20 can still go to another queue. `src/predict.py` implements this setup using `config/thresholds.json`.
+- **Correction to DEC-002:** the stop-word removal and stemming experiment fails only the fraud term. Its misroute rate is 53 of 1,789 (2.96%), within the 3% limit (`results/val/ablation_stopwords_stemming.json`).
+- **What would change this decision:** a fraud message sent to a wrong queue on a field sample, or a validation-only comparison showing a setup that keeps the separate fraud check at lower cost.
