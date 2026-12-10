@@ -1,6 +1,6 @@
 # Support inbox triage for an Indian digital bank
 
-The bank's support agents receive about 40,000 messages a week. For every message the system sends it to one of seven queues or hands it to a person, and a fraud rule keeps possible fraud out of ordinary queues. On validation the TF-IDF baseline brings the cost from Rs 12,000 to Rs 2,634 per 1,000 messages, but on real customers' messages (field sample B) it auto-routed only 37.5%, so our recommendation is to launch with a person checking.
+The bank's support agents receive about 40,000 messages a week. For every message the system sends it to one of seven queues or hands it to a person, and a fraud rule keeps possible fraud out of ordinary queues. On validation the TF-IDF baseline brings the cost from Rs 12,000 to Rs 2,670 per 1,000 messages, but on real customers' messages (field sample B) it auto-routed only 37.5%, so our recommendation is to launch with a person checking.
 
 Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. The client and every business figure are invented for teaching. Freshworks and Freshdesk are named to make the scenario concrete; Freshworks did not supply this project or its data.
 
@@ -38,9 +38,11 @@ flowchart LR
   M[Customer message] --> P[src/predict.py]
   P --> E{Empty or no known word?}
   E -- yes --> H[HUMAN]
-  E -- no --> V[TF-IDF vectoriser and logistic regression, 77 intents<br/>models/tfidf_logreg_bundle.joblib]
+  E -- no --> V[TF-IDF vectoriser and logistic regression, 77 intents plus not banking<br/>models/tfidf_logreg_oos78_bundle.joblib]
   V --> Q[Add 77 intents into 7 queue probabilities]
-  Q --> F{Fraud probability}
+  Q --> N{More like not banking than the best queue?}
+  N -- yes --> H
+  N -- no --> F{Fraud probability}
   F -- "0.25 or more" --> FR[FRAUD]
   F -- "0.20 to 0.25" --> H
   F -- "below 0.20" --> C{Top queue at or above 0.45?}
@@ -52,13 +54,13 @@ flowchart LR
   A --> R[results/val, results/field, results/final]
 ```
 
-A message goes through `src/predict.py`, which sends empty or unrecognisable text straight to a person. Otherwise the saved baseline gives a probability for each of 77 intents, which are added up into seven queue probabilities. The fraud rule and the 0.45 cut-off, both read from `config/thresholds.json`, decide between a queue and HUMAN. The client's scorer, never our own code, turns the predictions files into the numbers in `results/`. The PyTorch model will be added alongside the baseline.
+A message goes through `src/predict.py`, which sends empty or unrecognisable text straight to a person. Otherwise the saved model gives a probability for each of 77 banking intents and for "not banking"; the intents are added up into seven queue probabilities. A message that looks more like "not banking" than like its best queue goes to a person. For the rest, the fraud rule and the 0.45 cut-off, both read from `config/thresholds.json`, decide between a queue and HUMAN. The client's scorer, never our own code, turns the predictions files into the numbers in `results/`. The PyTorch model will be added alongside the baseline.
 
 ## Decisions that shaped the system
 
 | Decision | Alternatives eliminated, with numbers | Entry |
 |---|---|---|
-| Operating point for the baseline: 0.45 cut-off plus the two-cut-off fraud rule | No cut-off, Rs 22,080 per 1,000 (`results/val/baseline.json`); 0.45 alone, Rs 3,584 (`results/val/threshold_0.45.json`); one cut-off per queue, Rs 2,471 (`results/val/per_queue_thresholds.json`); chosen setup, Rs 2,634 with no fraud sent to a wrong queue (`results/val/fraud_two_cutoffs.json`) | `docs/DECISIONS.md` DEC-002, DEC-003 |
+| Operating point for the baseline: a "not banking" class, then the two-cut-off fraud rule and the 0.45 cut-off | No cut-off, Rs 22,080 per 1,000 (`results/val/baseline.json`); 0.45 alone, Rs 3,584 (`results/val/threshold_0.45.json`); one cut-off per queue, Rs 2,471 (`results/val/per_queue_thresholds.json`); 0.45 with the fraud rule, Rs 2,634 (`results/val/fraud_two_cutoffs.json`); chosen setup, Rs 2,670 with no fraud sent to a wrong queue and 3 of 100 out-of-scope messages auto-routed (`results/val/w14_oos78.json`) | `docs/DECISIONS.md` DEC-002, DEC-003, DEC-005 |
 | Operating point for the neural model: seven per-queue cut-offs (`results/val/neural_policy.json`) | Other neural variants: Rs 3,141 (`results/val/neural_a.json`); Rs 10,448, fails one term (`results/val/neural_b.json`); Rs 2,448 (`results/val/neural_d.json`); chosen variant Rs 2,361 (`results/val/neural.json`) | Neural Model Owner's decision, not yet in `docs/DECISIONS.md` on main |
 | The one change from the error sheet | Pending: Baseline Owner, Thursday | |
 
@@ -71,7 +73,7 @@ Each system at its own operating point on `data/splits/val.csv` (`2,096` message
 | System (cut-off) | Fraud missed (of 159) | OOS auto-routed (of 100) | Misroutes among auto-routed | Auto-routed | Cost per 1,000 | Validation terms | Source file |
 |---|---|---|---|---|---|---|---|
 | Keyword router (client rules) | 58 | 2 | 352 / 1,524 (23.1%) | 1,524 / 2,096 (72.7%) | Rs 65,335.88 | FAIL | `results/val/keyword.json` |
-| TF-IDF + logistic regression (`0.45` global; `0.20`/`0.25` fraud) | 0 | 5 | 33 / 1,746 (1.9%) | 1,746 / 2,096 (83.3%) | Rs 2,633.59 | PASS | `results/val/fraud_two_cutoffs.json` |
+| TF-IDF + logistic regression with a "not banking" class (`0.45` global; `0.20`/`0.25` fraud) | 0 | 3 | 31 / 1,733 (1.8%) | 1,733 / 2,096 (82.7%) | Rs 2,670 | PASS | `results/val/w14_oos78.json` |
 | PyTorch model (per-queue cut-offs, temperature 1.24, no fraud rule) | 0 | 10 | 31 / 1,787 (1.7%) | 1,787 / 2,096 (85.3%) | Rs 2,360.69 | PASS | `results/val/neural.json` |
 
 ## The vendor's 93% accuracy claim
@@ -81,9 +83,9 @@ Accuracy does not tell the bank whether to ship: it counts a wrong queue for an 
 | Baseline setup | Banking messages in the right queue | Terms passed | Fraud sent to a wrong queue | Cost per 1,000 |
 |---|---|---|---|---|
 | No cut-off: every message auto-routed | 94.6% (1,889 of 1,996) | 1 of 5 | 19 of 159 | Rs 22,080 |
-| 0.45 cut-off plus fraud rule (ours) | 85.8% (1,713 of 1,996) | 5 of 5 | 0 of 159 | Rs 2,634 |
+| "Not banking" class, 0.45 cut-off and fraud rule (ours) | 85.3% (1,702 of 1,996) | 5 of 5 | 0 of 159 | Rs 2,670 |
 
-Sources: `results/val/baseline.json` and `results/val/fraud_two_cutoffs.json`, with the right-queue counts read from the matching predictions files. The setup with the higher accuracy is the one the bank cannot ship, because it sends all 100 out-of-scope messages and 19 fraud messages to a queue. Ours gets fewer messages "right" only because it hands 255 banking messages to a person (and sends 28 to a wrong queue), which is what keeps fraud safe. On the 77 intents, the baseline's top guess is correct for 86.7% of banking messages (1,731 of 1,996), below 93%. We do not know which test set the vendor used, so we make no claim about it; our verdict comes from the frozen-test terms (see the table above), not from one accuracy figure.
+Sources: `results/val/baseline.json` and `results/val/w14_oos78.json`, with the right-queue counts read from the matching predictions files. The setup with the higher accuracy is the one the bank cannot ship, because it sends all 100 out-of-scope messages and 19 fraud messages to a queue. Ours gets fewer messages "right" only because it hands 266 banking messages to a person (and sends 28 to a wrong queue), which is what keeps fraud safe. On the 77 intents, the baseline's top guess is correct for 86.7% of banking messages (1,731 of 1,996), below 93%. We do not know which test set the vendor used, so we make no claim about it; our verdict comes from the frozen-test terms (see the table above), not from one accuracy figure.
 
 ## Field samples
 

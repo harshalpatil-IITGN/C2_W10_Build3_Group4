@@ -2,11 +2,11 @@
   "split": "data/splits/val.csv",
   "single_cutoff": 0.45,
   "in_scope_n": 1996,
-  "in_scope_below_cutoff": 281,
-  "in_scope_median_top_probability": 0.785,
+  "in_scope_below_cutoff": 292,
+  "in_scope_median_top_probability": 0.78,
   "oos_n": 100,
-  "oos_below_cutoff": 95,
-  "oos_median_top_probability": 0.282,
-  "oos_max_top_probability": 0.889,
-  "oos_handed_over_with_selected_setup": 95
+  "oos_below_cutoff": 97,
+  "oos_median_top_probability": 0.244,
+  "oos_max_top_probability": 0.841,
+  "oos_handed_over_with_selected_setup": 97
 }
