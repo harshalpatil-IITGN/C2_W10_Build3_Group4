@@ -65,7 +65,21 @@ def score_validation():
         print("With zero automatic routes, the wrong-route percentage is undefined.")
 
 
-# %% 6. Run one message or score the approved split
+def route_file(in_path, out_path):
+    rules = load_rules()
+    with (ROOT / in_path).open(encoding="utf-8-sig", newline="") as file:
+        rows = list(csv.DictReader(file))
+    out = ROOT / out_path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["id", "queue"])
+        for row in rows:
+            writer.writerow([row["id"], route(row["text"], rules)])
+    print(f"Wrote {len(rows)} predictions to {out_path}")
+
+
+# %% 6. Run one message, score validation, or route a CSV file
 if __name__ == "__main__":
     import argparse
 
@@ -74,8 +88,14 @@ if __name__ == "__main__":
     group.add_argument("--message", help="One customer message in quotes")
     group.add_argument("--validation", action="store_true",
                        help="Score Role 1's approved split")
+    group.add_argument("--file", help="Input CSV file to route")
+    parser.add_argument("--out", help="Output predictions CSV path (with --file)")
     args = parser.parse_args()
     if args.validation:
         score_validation()
+    elif args.file:
+        if not args.out:
+            parser.error("--out is required when --file is given")
+        route_file(args.file, args.out)
     else:
         print(route(args.message, load_rules()))
