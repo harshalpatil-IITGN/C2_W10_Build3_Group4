@@ -64,6 +64,17 @@ A message goes through `src/predict.py`, which sends empty or unrecognisable tex
 
 **Stopping rule for the neural model:** pending, to be written by the Neural Model Owner before training.
 
+## The vendor's 93% accuracy claim
+
+Accuracy does not tell the bank whether to ship: it counts a wrong queue for an ordinary message the same as a missed fraud, and it gives no credit for handing a doubtful message to a person. On our validation split (2,096 messages, 1,996 about banking, 100 not):
+
+| Baseline setup | Banking messages in the right queue | Terms passed | Fraud sent to a wrong queue | Cost per 1,000 |
+|---|---|---|---|---|
+| No cut-off: every message auto-routed | 94.6% (1,889 of 1,996) | 1 of 5 | 19 of 159 | Rs 22,080 |
+| 0.45 cut-off plus fraud rule (ours) | 85.8% (1,713 of 1,996) | 5 of 5 | 0 of 159 | Rs 2,634 |
+
+Sources: `results/val/baseline.json` and `results/val/fraud_two_cutoffs.json`, with the right-queue counts read from the matching predictions files. The setup with the higher accuracy is the one the bank cannot ship, because it sends all 100 out-of-scope messages and 19 fraud messages to a queue. Ours gets fewer messages "right" only because it hands 255 banking messages to a person (and sends 28 to a wrong queue), which is what keeps fraud safe. On the 77 intents, the baseline's top guess is correct for 86.7% of banking messages (1,731 of 1,996), below 93%. We do not know which test set the vendor used, so we make no claim about it; our verdict comes from the frozen-test terms (see the table above), not from one accuracy figure.
+
 ## Field samples
 
 | Sample | What it is | Result | Evidence |
