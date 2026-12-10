@@ -1,10 +1,12 @@
-"""Route bank support messages with the saved TF-IDF baseline. Never trains.
+"""Route bank support messages with the saved neural model A. Never trains.
 
 One message:   python src/predict.py "i lost my card, please block it"
-A whole file:  python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv
+A whole file:  python src/predict.py --file data/field_b.csv --out results/field/b_neural_a.csv
 
-Operating point (config/thresholds.json): one cut-off for all queues plus the
-two-cut-off fraud rule. Anything the system cannot handle goes to HUMAN.
+Model A averages the word embeddings of a message and predicts one of 77 intents or
+out of scope. Its operating point (one cut-off per queue) is the one chosen on
+validation, in results/val/neural_a_policy.json. Anything the system cannot handle
+goes to HUMAN.
 """
 import argparse
 import csv
@@ -13,61 +15,85 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "models" / "tfidf_logreg_bundle.joblib"
-SETTINGS = ROOT / "config" / "thresholds.json"
+MODEL = ROOT / "models" / "neural_a.pt"
+VOCAB = ROOT / "models" / "neural_a_vocab.json"
+BUNDLE = ROOT / "models" / "tfidf_logreg_bundle.joblib"  # model A reuses its tokenizer
+POLICY = ROOT / "results" / "val" / "neural_a_policy.json"
+INTENT_TO_QUEUE = ROOT / "client" / "intent_to_queue.csv"
 HUMAN = "HUMAN"
 
 
 def load():
-    """Load the saved model and the cut-offs."""
+    """Load the saved model, its vocabulary and the cut-offs."""
     import joblib
+    import torch
 
-    bundle = joblib.load(MODEL)  # only ever our own team's file
-    cuts = json.loads(SETTINGS.read_text(encoding="utf-8"))
-    return bundle, cuts
+    saved = torch.load(MODEL, weights_only=True)
+    vocab = json.loads(VOCAB.read_text(encoding="utf-8"))
+    vectorizer = joblib.load(BUNDLE)["vectorizer"]  # only ever our own team's file
+    with open(INTENT_TO_QUEUE, encoding="utf-8-sig", newline="") as f:
+        intent_to_queue = {row["intent"]: row["queue"] for row in csv.DictReader(f)}
+    intent_to_queue["OUT_OF_SCOPE"] = HUMAN
+
+    policy = json.loads(POLICY.read_text(encoding="utf-8"))
+    chosen = policy["alternatives"][policy["chosen"]]
+    if chosen["fraud_guard"] is not None or chosen["fraud_auto"] is not None:
+        raise ValueError("the saved policy uses a fraud rule that predict.py does not apply")
+
+    state = saved["state_dict"]
+    return {
+        "embed": state["embed.weight"],
+        "weight": state["head.weight"],
+        "bias": state["head.bias"],
+        "temperature": saved["temperature"],
+        "queues": [intent_to_queue[c] for c in saved["classes"]],
+        "words": vocab["words"],
+        "unk": vocab["unk_id"],
+        "preprocess": vectorizer.build_preprocessor(),
+        "tokenize": vectorizer.build_tokenizer(),
+        "cuts": chosen["thresholds"],  # one number, or a dict per queue
+    }
 
 
-def queue_probabilities(bundle, features):
-    """Add the 77 intent probabilities into the 7 queue probabilities."""
-    totals = {queue: 0.0 for queue in bundle["queues"]}
-    for intent, p in zip(bundle["model"].classes_, bundle["model"].predict_proba(features)[0]):
-        totals[bundle["intent_to_queue"][intent]] += float(p)
+def queue_probabilities(model, ids):
+    """Run model A and add the intent probabilities into queue probabilities."""
+    mean = model["embed"][ids].mean(0)
+    logits = model["weight"] @ mean + model["bias"]
+    probs = (logits / model["temperature"]).softmax(0)
+    totals = {}
+    for queue, p in zip(model["queues"], probs.tolist()):
+        totals[queue] = totals.get(queue, 0.0) + p
     return totals
 
 
 def decide(probs, cuts):
     """Return (queue or HUMAN, confidence) from the queue probabilities."""
-    fraud = probs["FRAUD"]
-    if fraud >= cuts["fraud_auto_cutoff"]:
-        return "FRAUD", fraud
     top = max(probs, key=probs.get)
-    if fraud >= cuts["fraud_guard_cutoff"]:
-        return HUMAN, probs[top]  # possible fraud: never send it to another queue
-    if probs[top] >= cuts["global_threshold"]:
-        return top, probs[top]
-    return HUMAN, probs[top]
+    cut = cuts.get(top, 0.0) if isinstance(cuts, dict) else cuts
+    return (top if probs[top] >= cut else HUMAN), probs[top]
 
 
-def route(text, bundle, cuts):
+def route(text, model):
     """Route one message. Empty or unrecognisable text goes to HUMAN."""
     if not text or not text.strip():
         return HUMAN, 0.0
-    features = bundle["vectorizer"].transform([text])
-    if features.nnz == 0:  # not one word the model has ever seen
+    ids = [model["words"].get(w, model["unk"]) for w in model["tokenize"](model["preprocess"](text))]
+    if all(i == model["unk"] for i in ids):  # not one word the model has ever seen
         return HUMAN, 0.0
-    return decide(queue_probabilities(bundle, features), cuts)
+    return decide(queue_probabilities(model, ids), model["cuts"])
 
 
-def route_file(in_path, out_path, bundle, cuts):
+def route_file(in_path, out_path, model):
     """Write an id,queue predictions file that client/accept.py can score."""
     with open(in_path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    text_column = "raw_text" if rows and "raw_text" in rows[0] else "text"  # model A needs unstemmed words
     with open(out_path, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["id", "queue"])
         for row in rows:
-            writer.writerow([row["id"], route(row["text"], bundle, cuts)[0]])
+            writer.writerow([row["id"], route(row[text_column], model)[0]])
     print(f"Wrote {len(rows)} predictions to {out_path}")
 
 
@@ -81,11 +107,11 @@ def main():
         parser.error("--file and --out go together")
 
     try:
-        bundle, cuts = load()
+        model = load()
         if args.file:
-            route_file(args.file, args.out, bundle, cuts)
+            route_file(args.file, args.out, model)
             return
-        queue, confidence = route(args.message, bundle, cuts)
+        queue, confidence = route(args.message, model)
     except Exception as error:  # guardrail: if anything fails, a person reads it
         print(f"ERROR: {type(error).__name__}: {error}", file=sys.stderr)
         if args.file:
