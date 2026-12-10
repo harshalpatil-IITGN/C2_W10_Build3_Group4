@@ -21,7 +21,7 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 ```
 bash setup.sh                     # CPU-only PyTorch and the libraries
 python client/build_data.py       # downloads and checks the data; builds the frozen test
-python src/predict.py "UPI payment failed but money got debited"   # route one message with the saved model, no training
+python src/predict.py "why was i charged twice"   # route one message with the saved model, no training
 python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv   # route a whole file
 python client/accept.py score --gold data/field_b.csv --pred results/field/b_baseline.csv --out results/field/b_baseline.json
 python src/run_tuesday.py         # retrain the baseline and rewrite results/val/ (Baseline Owner)

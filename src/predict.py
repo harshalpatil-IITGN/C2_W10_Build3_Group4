@@ -20,9 +20,17 @@ HUMAN = "HUMAN"
 
 def load():
     """Load the saved model and the cut-offs."""
-    import joblib
+    import warnings
 
-    bundle = joblib.load(MODEL)  # only ever our own team's file
+    import joblib
+    from sklearn.exceptions import InconsistentVersionWarning
+
+    # The model was saved with scikit-learn 1.9.1. A newer install prints a long
+    # version warning on every call; we checked that its answers do not change
+    # (same predictions on all 2,096 validation and 40 field B messages).
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", InconsistentVersionWarning)
+        bundle = joblib.load(MODEL)  # only ever our own team's file
     cuts = json.loads(SETTINGS.read_text(encoding="utf-8"))
     return bundle, cuts
 
