@@ -1,6 +1,6 @@
 # Support inbox triage for an Indian digital bank
 
-The bank's support agents receive about 40,000 messages a week. For every message the system sends it to one of seven queues or hands it to a person, and a fraud rule keeps possible fraud out of ordinary queues. On validation the TF-IDF baseline brings the cost from Rs 12,000 to Rs 2,634 per 1,000 messages, but on real customers' messages (field sample B) it auto-routed only 37.5%, so our recommendation is to launch with a person checking.
+The bank's support agents receive about 40,000 messages a week. For every message the system sends it to one of seven queues or hands it to a person. It routes with our PyTorch model A, which brings the validation cost to Rs 2,252 per 1,000 messages (the TF-IDF baseline: Rs 2,634). On messages written differently it is not good enough: it auto-routed only 37.5% of field sample B and sent 22 of 90 fraud messages in field sample A to a wrong queue, so our recommendation is to launch with a person checking.
 
 Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. The client and every business figure are invented for teaching. Freshworks and Freshdesk are named to make the scenario concrete; Freshworks did not supply this project or its data.
 
@@ -22,14 +22,14 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 bash setup.sh                     # CPU-only PyTorch and the libraries
 python client/build_data.py       # downloads and checks the data; builds the frozen test
 python src/predict.py "UPI payment failed but money got debited"   # route one message with the saved model, no training
-python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv   # route a whole file
-python client/accept.py score --gold data/field_b.csv --pred results/field/b_baseline.csv --out results/field/b_baseline.json
+python src/predict.py --file data/field_b.csv --out results/field/b_neural_a.csv   # route a whole file
+python client/accept.py score --gold data/field_b.csv --pred results/field/b_neural_a.csv --out results/field/b_neural_a.json
 python src/run_tuesday.py         # retrain the baseline and rewrite results/val/ (Baseline Owner)
 python src/plot_tradeoff.py       # regenerate the threshold trade-off chart
 python src/product_charts.py      # regenerate the cost chart and the out-of-scope histogram
 ```
 
-Timed on one Windows 11 laptop (Python 3.15), not yet on a 2-core Codespace: `predict.py` takes about 1.7 seconds for one message, and `product_charts.py` about 3.7 seconds. The other commands are not yet timed. The PyTorch model's commands will be added when it is merged.
+`predict.py` takes about 2.7 seconds for one message on one Mac; `product_charts.py` takes about 3.7 seconds on one Windows 11 laptop (Python 3.15). Neither is yet timed on a 2-core Codespace, and the other commands are not yet timed.
 
 ## Architecture
 
@@ -38,31 +38,29 @@ flowchart LR
   M[Customer message] --> P[src/predict.py]
   P --> E{Empty or no known word?}
   E -- yes --> H[HUMAN]
-  E -- no --> V[TF-IDF vectoriser and logistic regression, 77 intents<br/>models/tfidf_logreg_bundle.joblib]
-  V --> Q[Add 77 intents into 7 queue probabilities]
-  Q --> F{Fraud probability}
-  F -- "0.25 or more" --> FR[FRAUD]
-  F -- "0.20 to 0.25" --> H
-  F -- "below 0.20" --> C{Top queue at or above 0.45?}
+  E -- no --> V[Model A: average of word embeddings, 77 intents and out of scope<br/>models/neural_a.pt]
+  V --> Q[Add probabilities into 7 queues and out of scope]
+  Q --> O{Top is out of scope?}
+  O -- yes --> H
+  O -- no --> C{At or above that queue's cut-off?}
   C -- yes --> QU[That queue]
   C -- no --> H
-  S[config/thresholds.json] -.-> F
-  S -.-> C
+  S[results/val/neural_a_policy.json] -.-> C
   P -. predictions file .-> A[client/accept.py scorer]
   A --> R[results/val, results/field, results/final]
 ```
 
-A message goes through `src/predict.py`, which sends empty or unrecognisable text straight to a person. Otherwise the saved baseline gives a probability for each of 77 intents, which are added up into seven queue probabilities. The fraud rule and the 0.45 cut-off, both read from `config/thresholds.json`, decide between a queue and HUMAN. The client's scorer, never our own code, turns the predictions files into the numbers in `results/`. The PyTorch model will be added alongside the baseline.
+A message goes through `src/predict.py`, which sends empty text, and text with no word the model knows, straight to a person. Otherwise model A gives a probability for each of 77 intents and for out of scope, which are added up by queue. The message goes to the most likely queue if its probability reaches that queue's cut-off in `results/val/neural_a_policy.json`, and to HUMAN otherwise. There is no separate fraud rule. The client's scorer, never our own code, turns the predictions files into the numbers in `results/`. The TF-IDF baseline's model and cut-offs (`config/thresholds.json`) stay in the repository for comparison.
 
 ## Decisions that shaped the system
 
 | Decision | Alternatives eliminated, with numbers | Entry |
 |---|---|---|
 | Operating point for the baseline: 0.45 cut-off plus the two-cut-off fraud rule | No cut-off, Rs 22,080 per 1,000 (`results/val/baseline.json`); 0.45 alone, Rs 3,584 (`results/val/threshold_0.45.json`); one cut-off per queue, Rs 2,471 (`results/val/per_queue_thresholds.json`); chosen setup, Rs 2,634 with no fraud sent to a wrong queue (`results/val/fraud_two_cutoffs.json`) | `docs/DECISIONS.md` DEC-002, DEC-003 |
-| Operating point for the neural model | Pending: Neural Model Owner | |
+| Operating point for model A: one cut-off per queue (FRAUD 0.65, CARDS 0.90, CHARGES 0.80, TRANSFERS 0.40, TOPUPS 0.50, ACCOUNT 0.45, CASH 0.75) | No cut-off, Rs 17,622 per 1,000; one cut-off of 0.90, Rs 2,929; chosen per-queue cut-offs, Rs 2,252 | `results/val/neural_a_policy.json` |
 | The one change from the error sheet | Pending: Baseline Owner, Thursday | |
 
-**Stopping rule for the neural model:** pending, to be written by the Neural Model Owner before training.
+**Stopping rule for the neural model:** stop when validation loss has not improved for 5 epochs (60 epochs at most) and keep the weights of the best epoch, which was epoch 23 for model A.
 
 ## Three-system comparison on validation
 
@@ -72,23 +70,23 @@ Each system at its own operating point on `data/splits/val.csv` (`2,096` message
 |---|---|---|---|---|---|---|---|
 | Keyword router (client rules) | 58 | 2 | 352 / 1,524 (23.1%) | 1,524 / 2,096 (72.7%) | Rs 65,335.88 | FAIL | `results/val/keyword.json` |
 | TF-IDF + logistic regression (`0.45` global; `0.20`/`0.25` fraud) | 0 | 5 | 33 / 1,746 (1.9%) | 1,746 / 2,096 (83.3%) | Rs 2,633.59 | PASS | `results/val/fraud_two_cutoffs.json` |
-| PyTorch model | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | `results/val/neural.json` |
+| PyTorch model A (per-queue cut-offs) | 0 | 0 | 31 / 1,806 (1.7%) | 1,806 / 2,096 (86.2%) | Rs 2,251.91 | PASS | `results/val/neural_a.json` |
 
 ## Field samples
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for another dataset | Baseline: 48.1% auto-routed (173/360), misroutes 8.7% (15/173), 3 of 90 fraud missed, Rs 24,567/1,000; Keyword: 72.5% auto-routed (261/360), misroutes 11.5% (30/261), 26 of 90 fraud missed, Rs 151,078/1,000 | `results/field/a_baseline.json`, `results/field/a_keyword.json` |
-| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | 37.5% auto-routed (validation 83.3%); misroutes 26.7% (4 of 15); 1 of 8 fraud messages sent to a wrong queue | `results/field/b_baseline.json` |
+| A | 360 banking and card messages written for another dataset | Model A: 55.0% auto-routed (198/360), misroutes 26.3% (52/198), 22 of 90 fraud missed, Rs 133,400/1,000; Baseline: 48.1% auto-routed (173/360), misroutes 8.7% (15/173), 3 of 90 fraud missed, Rs 24,567/1,000; Keyword: 72.5% auto-routed (261/360), misroutes 11.5% (30/261), 26 of 90 fraud missed, Rs 151,078/1,000 | `results/field/a_neural_a.json`, `results/field/a_baseline.json`, `results/field/a_keyword.json` |
+| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | Model A: 37.5% auto-routed (15/40), misroutes 26.7% (4 of 15), 0 of 8 fraud missed, Rs 11,500/1,000; Baseline: 37.5% auto-routed (15/40), misroutes 26.7% (4 of 15), 1 of 8 fraud missed, Rs 61,500/1,000 | `results/field/b_neural_a.json`, `results/field/b_baseline.json` |
 
-Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. On field sample A (360 messages), the baseline cuts fraud misses from 26/90 (keyword) to 3/90 and cost from Rs 151,078 to Rs 24,567 per 1,000, though auto-routing drops to 48.1% under distribution shift (`a_neural.json` pending Role 3).
+Field sample B does not support the client's third claim: with model A, auto-routing fell from 86.2% on validation to 37.5% and the misroute rate rose from 1.7% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. On field sample A (360 messages), model A is much worse than the baseline on fraud: it sends 22 of 90 fraud messages to a wrong queue against the baseline's 3, and costs Rs 133,400 against Rs 24,567 per 1,000. We chose model A on validation, and its advantage there did not carry over to this sample.
 
 ## Known limitations
 
 - Field sample B agreement is 1.00 (40 of 40); the messages are mostly single-topic and may be easier than real inbox traffic.
 - Field sample B has only 40 messages, 8 of them fraud, so one miss changes its rates a lot; it was not used to tune anything.
-- On field sample B, English messages were handed to a person about as often as Hinglish ones (roughly 21 of 29 against 4 of 11, by a keyword count), so the gap comes from wording as well as language.
-- A message with a FRAUD probability below 0.20 can still go to another queue: B09, an unrecognised ATM withdrawal, was sent to CASH (`results/field/b_baseline.csv`).
+- Model A has no separate fraud rule, and a confident wrong answer can send fraud to an ordinary queue: 22 of 90 on field sample A (`results/field/a_neural_a.csv`).
+- On field sample B, 4 of the 15 auto-routed messages went to the wrong queue, for example "UPI payment failed but money got debited" (B35) went to CHARGES instead of TRANSFERS (`results/field/b_neural_a.csv`).
 
 ## Team and roles
 
@@ -110,6 +108,8 @@ Top-up video, `video/topup.mp4`: due Sunday 13 December; changes and commits to 
 ## How we used AI
 
 The Product and Field Owner used Claude Code (Claude Sonnet 5.5) to prepare field sample B for labelling, write `src/predict.py` and `src/product_charts.py`, and draft parts of the PRD, DEC-003 and this README. We kept the two sets of field sample B labels human and independent, did not rewrite the Hinglish messages after seeing the score, and did not tune any cut-off on field sample B. Every number was checked against files written by `client/accept.py`, and `predict.py` was checked to reproduce the scored validation predictions on all 2,096 messages. Chat records go in `ai/`, one file per chat; the other members add theirs.
+
+The Neural Model Owner used Claude Code (Claude Sonnet 5.5) to move `src/predict.py` to model A, score both field samples with it and update this README.
 
 ## Data sources and licences
 
