@@ -1,11 +1,14 @@
 {
   "model": "D",
+  "run_id": 3,
   "config": {
     "kind": "D",
     "embed_dim": 64,
     "hidden": 64,
     "dropout": 0.5,
     "embed_dropout": 0.3,
+    "fraud_weight": 2.0,
+    "calibrate": true,
     "lr": 0.003,
     "batch_size": 64,
     "max_epochs": 60,
@@ -13,104 +16,99 @@
     "min_delta": 0.0,
     "seed": 42
   },
-  "best_epoch": 33,
+  "best_epoch": 28,
+  "temperature": 1.239312767982483,
   "train_file": "data/wordcloud/with_sl_train.csv",
   "val_file": "data/wordcloud/with_sl_val.csv",
   "test_overlap_rows_excluded": 20,
-  "chosen_alternative": "3",
-  "thresholds": {
-    "FRAUD": 0.85,
-    "CARDS": 0.99,
-    "CHARGES": 0.97,
-    "TRANSFERS": 0.75,
-    "TOPUPS": 0.7,
-    "ACCOUNT": 0.9,
-    "CASH": 0.99
-  },
-  "fraud_guard": null,
+  "chosen": "3",
   "alternatives": {
     "1": {
       "label": "no cut-off (auto-route everything)",
       "thresholds": 0.0,
       "fraud_guard": null,
-      "terms_failed": 4,
+      "fraud_auto": null,
       "metrics": {
         "n": 2096,
-        "auto": 2096,
-        "mis": 193,
+        "auto": 1968,
+        "mis": 102,
         "fraud": 159,
-        "fraud_missed": 15,
+        "fraud_missed": 16,
         "oos": 100,
-        "oos_auto": 100,
-        "humans": 0,
-        "cost": 17996.18320610687
+        "oos_auto": 8,
+        "humans": 128,
+        "cost": 17946.564885496184,
+        "failed": 3
       }
     },
     "2": {
-      "label": "one global cut-off 0.99",
-      "thresholds": 0.99,
+      "label": "one global cut-off 0.9",
+      "thresholds": 0.9,
       "fraud_guard": null,
-      "terms_failed": 1,
+      "fraud_auto": null,
       "metrics": {
         "n": 2096,
-        "auto": 1450,
-        "mis": 4,
+        "auto": 1612,
+        "mis": 12,
         "fraud": 159,
-        "fraud_missed": 0,
+        "fraud_missed": 2,
         "oos": 100,
         "oos_auto": 2,
-        "humans": 646,
-        "cost": 3774.8091603053435
+        "humans": 484,
+        "cost": 4908.396946564886,
+        "failed": 0
       }
     },
     "3": {
       "label": "per-queue cut-offs",
       "thresholds": {
-        "FRAUD": 0.85,
-        "CARDS": 0.99,
+        "FRAUD": 0.8,
+        "CARDS": 0.95,
         "CHARGES": 0.97,
-        "TRANSFERS": 0.75,
-        "TOPUPS": 0.7,
-        "ACCOUNT": 0.9,
-        "CASH": 0.99
+        "TRANSFERS": 0.7,
+        "TOPUPS": 0.8,
+        "ACCOUNT": 0.7,
+        "CASH": 0.85
       },
       "fraud_guard": null,
-      "terms_failed": 0,
+      "fraud_auto": null,
       "metrics": {
         "n": 2096,
-        "auto": 1690,
-        "mis": 20,
+        "auto": 1589,
+        "mis": 11,
         "fraud": 159,
         "fraud_missed": 0,
         "oos": 100,
-        "oos_auto": 5,
-        "humans": 406,
-        "cost": 2706.1068702290077
+        "oos_auto": 1,
+        "humans": 507,
+        "cost": 3112.5954198473282,
+        "failed": 0
       }
     },
     "4": {
       "label": "per-queue cut-offs + fraud guard None",
       "thresholds": {
-        "FRAUD": 0.85,
-        "CARDS": 0.99,
+        "FRAUD": 0.8,
+        "CARDS": 0.95,
         "CHARGES": 0.97,
-        "TRANSFERS": 0.75,
-        "TOPUPS": 0.7,
-        "ACCOUNT": 0.9,
-        "CASH": 0.99
+        "TRANSFERS": 0.7,
+        "TOPUPS": 0.8,
+        "ACCOUNT": 0.7,
+        "CASH": 0.85
       },
       "fraud_guard": null,
-      "terms_failed": 0,
+      "fraud_auto": null,
       "metrics": {
         "n": 2096,
-        "auto": 1690,
-        "mis": 20,
+        "auto": 1589,
+        "mis": 11,
         "fraud": 159,
         "fraud_missed": 0,
         "oos": 100,
-        "oos_auto": 5,
-        "humans": 406,
-        "cost": 2706.1068702290077
+        "oos_auto": 1,
+        "humans": 507,
+        "cost": 3112.5954198473282,
+        "failed": 0
       }
     }
   },

@@ -1,22 +1,22 @@
 {
   "gold": "/Users/vasudevkamathm/Public/IITGN/Deep Learning/Build_project/data/wordcloud/with_sl_val.csv",
   "pred": "/Users/vasudevkamathm/Public/IITGN/Deep Learning/Build_project/results/val/neural_c.csv",
-  "commit": "88e2360",
+  "commit": "a720355",
   "n": 2096,
-  "auto": 1700,
-  "mis": 39,
+  "auto": 1691,
+  "mis": 16,
   "fraud": 159,
-  "fraud_missed": 3,
+  "fraud_missed": 0,
   "oos": 100,
-  "oos_auto": 7,
-  "humans": 396,
-  "cost": 5874.05,
+  "oos_auto": 1,
+  "humans": 405,
+  "cost": 2624.05,
   "terms": {
-    "Fraud messages auto-routed to a wrong queue": false,
+    "Fraud messages auto-routed to a wrong queue": true,
     "Out-of-scope messages auto-routed": true,
     "Misroutes among auto-routed messages": true,
     "Messages auto-routed": true,
     "Cost per 1,000 messages": true
   },
-  "all_terms_pass": false
+  "all_terms_pass": true
 }
