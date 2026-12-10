@@ -21,7 +21,7 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 ```
 bash setup.sh                     # CPU-only PyTorch and the libraries
 python client/build_data.py       # downloads and checks the data; builds the frozen test
-python src/predict.py "UPI payment failed but money got debited"   # route one message with the saved model, no training
+python src/predict.py "why was i charged twice"   # route one message with the saved model, no training
 python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv   # route a whole file
 python client/accept.py score --gold data/field_b.csv --pred results/field/b_baseline.csv --out results/field/b_baseline.json
 python src/run_tuesday.py         # retrain the baseline and rewrite results/val/ (Baseline Owner)
@@ -59,10 +59,20 @@ A message goes through `src/predict.py`, which sends empty or unrecognisable tex
 | Decision | Alternatives eliminated, with numbers | Entry |
 |---|---|---|
 | Operating point for the baseline: 0.45 cut-off plus the two-cut-off fraud rule | No cut-off, Rs 22,080 per 1,000 (`results/val/baseline.json`); 0.45 alone, Rs 3,584 (`results/val/threshold_0.45.json`); one cut-off per queue, Rs 2,471 (`results/val/per_queue_thresholds.json`); chosen setup, Rs 2,634 with no fraud sent to a wrong queue (`results/val/fraud_two_cutoffs.json`) | `docs/DECISIONS.md` DEC-002, DEC-003 |
-| Operating point for the neural model | Pending: Neural Model Owner | |
+| Operating point for the neural model: seven per-queue cut-offs (`results/val/neural_policy.json`) | Other neural variants: Rs 3,141 (`results/val/neural_a.json`); Rs 10,448, fails one term (`results/val/neural_b.json`); Rs 2,448 (`results/val/neural_d.json`); chosen variant Rs 2,361 (`results/val/neural.json`) | Neural Model Owner's decision, not yet in `docs/DECISIONS.md` on main |
 | The one change from the error sheet | Pending: Baseline Owner, Thursday | |
 
-**Stopping rule for the neural model:** pending, to be written by the Neural Model Owner before training.
+**Stopping rule for the neural model:** stop when validation loss has not improved for 5 epochs (at most 60 epochs) and keep the best epoch, which was epoch 33 (`results/val/neural_policy.json`).
+
+## Three-system comparison on validation
+
+Each system at its own operating point on `data/splits/val.csv` (`2,096` messages: `159` fraud, `100` out-of-scope), copied from the scorer JSON files:
+
+| System (cut-off) | Fraud missed (of 159) | OOS auto-routed (of 100) | Misroutes among auto-routed | Auto-routed | Cost per 1,000 | Validation terms | Source file |
+|---|---|---|---|---|---|---|---|
+| Keyword router (client rules) | 58 | 2 | 352 / 1,524 (23.1%) | 1,524 / 2,096 (72.7%) | Rs 65,335.88 | FAIL | `results/val/keyword.json` |
+| TF-IDF + logistic regression (`0.45` global; `0.20`/`0.25` fraud) | 0 | 5 | 33 / 1,746 (1.9%) | 1,746 / 2,096 (83.3%) | Rs 2,633.59 | PASS | `results/val/fraud_two_cutoffs.json` |
+| PyTorch model (per-queue cut-offs, temperature 1.24, no fraud rule) | 0 | 10 | 31 / 1,787 (1.7%) | 1,787 / 2,096 (85.3%) | Rs 2,360.69 | PASS | `results/val/neural.json` |
 
 ## The vendor's 93% accuracy claim
 
@@ -79,16 +89,17 @@ Sources: `results/val/baseline.json` and `results/val/fraud_two_cutoffs.json`, w
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for another dataset | | `results/field/` |
+| A | 360 banking and card messages written for another dataset | Baseline: 48.1% auto-routed (173/360), misroutes 8.7% (15/173), 3 of 90 fraud missed, Rs 24,567/1,000; Keyword: 72.5% auto-routed (261/360), misroutes 11.5% (30/261), 26 of 90 fraud missed, Rs 151,078/1,000 | `results/field/a_baseline.json`, `results/field/a_keyword.json` |
 | B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | 37.5% auto-routed (validation 83.3%); misroutes 26.7% (4 of 15); 1 of 8 fraud messages sent to a wrong queue | `results/field/b_baseline.json` |
 
-Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. Field sample A is not yet scored.
+Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. On field sample A (360 messages), the baseline cuts fraud misses from 26/90 (keyword) to 3/90 and cost from Rs 151,078 to Rs 24,567 per 1,000, though auto-routing drops to 48.1% under distribution shift (`a_neural.json` pending Role 3).
 
 ## Known limitations
 
 - Field sample B agreement is 1.00 (40 of 40); the messages are mostly single-topic and may be easier than real inbox traffic.
 - Field sample B has only 40 messages, 8 of them fraud, so one miss changes its rates a lot; it was not used to tune anything.
 - On field sample B, English messages were handed to a person about as often as Hinglish ones (roughly 21 of 29 against 4 of 11, by a keyword count), so the gap comes from wording as well as language.
+- The PyTorch model passes all five terms on validation, but with 10 of 100 out-of-scope messages auto-routed it sits exactly on the limit, and it has no separate fraud rule. As of 10 December its notebooks are in the repository but no saved model file is, so `src/predict.py` routes only with the TF-IDF baseline.
 - A message with a FRAUD probability below 0.20 can still go to another queue: B09, an unrecognised ATM withdrawal, was sent to CASH (`results/field/b_baseline.csv`).
 
 ## Team and roles

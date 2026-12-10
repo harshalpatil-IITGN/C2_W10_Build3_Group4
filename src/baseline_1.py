@@ -10,6 +10,7 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS_DIR = ROOT / "data" / "splits"
+DEFAULT_OOS_TRAIN = ROOT / "data" / "oos_train.csv"
 DEFAULT_OUT_DIR = ROOT / "results" / "preprocessed"
 WORDCLOUD_DIR = ROOT / "data" / "wordcloud"
 WORDCLOUD_EXPORTS = {
@@ -59,13 +60,20 @@ def preprocess_text(text: str, stop_words: frozenset[str]) -> str:
     return remove_stop_words(normalize_text(text), stop_words)
 
 
-def upsert_csv(df: pd.DataFrame, out_path: Path, key_col: str = "id") -> int:
+def upsert_csv(
+    df: pd.DataFrame,
+    out_path: Path,
+    key_col: str = "id",
+    prune_stale: bool = True,
+) -> int:
     """Upsert rows into out_path keyed by key_col so repeated runs never duplicate rows."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     incoming = df.drop_duplicates(subset=[key_col], keep="last")
     if out_path.exists():
         existing = pd.read_csv(out_path, encoding="utf-8-sig")
         if key_col in existing.columns:
+            if prune_stale:
+                existing = existing[existing[key_col].isin(incoming[key_col])]
             existing = existing[~existing[key_col].isin(incoming[key_col])]
             combined = pd.concat([existing, incoming], ignore_index=True)
             order = {k: i for i, k in enumerate(incoming[key_col])}
@@ -79,16 +87,37 @@ def upsert_csv(df: pd.DataFrame, out_path: Path, key_col: str = "id") -> int:
     return len(combined)
 
 
+def append_oos_train(df: pd.DataFrame, oos_path: Path | None) -> pd.DataFrame:
+    """Append oos_train.csv with synthetic IDs and intent='OUT_OF_SCOPE' before preprocessing."""
+    if oos_path is None or not oos_path.exists():
+        return df
+    oos_df = pd.read_csv(oos_path, encoding="utf-8-sig")
+    if "text" not in oos_df.columns or "queue" not in oos_df.columns:
+        raise ValueError(f"Expected 'text' and 'queue' columns in {oos_path}")
+    oos_rows = pd.DataFrame({
+        "id": [f"OOS_TR{i:03d}" for i in range(1, len(oos_df) + 1)],
+        "text": oos_df["text"].fillna("").astype(str),
+        "queue": oos_df["queue"].fillna("OUT_OF_SCOPE").astype(str),
+        "intent": "OUT_OF_SCOPE",
+    })
+    return pd.concat([df, oos_rows], ignore_index=True)
+
+
 def process_split(
     in_path: Path,
     out_path: Path,
     stop_words: frozenset[str],
     wordcloud_path: Path | None = None,
+    oos_path: Path | None = None,
 ) -> dict[str, int | float]:
     """Load a split CSV, preprocess its text column, and upsert to out_path and wordcloud_path."""
     df = pd.read_csv(in_path, encoding="utf-8-sig")
     if "text" not in df.columns:
         raise ValueError(f"Expected 'text' column in {in_path}")
+
+    df = append_oos_train(df, oos_path)
+    if "intent" in df.columns:
+        df["intent"] = df["intent"].fillna("OUT_OF_SCOPE")
 
     raw_text = df["text"].fillna("").astype(str)
     clean_text = raw_text.map(lambda s: preprocess_text(s, stop_words))
@@ -135,6 +164,17 @@ def main() -> None:
         help="Directory for without_sl_{train,val}.csv exports (default: data/wordcloud).",
     )
     parser.add_argument(
+        "--oos-train",
+        type=Path,
+        default=DEFAULT_OOS_TRAIN,
+        help="Optional OOS train CSV appended to train.csv (default: data/oos_train.csv).",
+    )
+    parser.add_argument(
+        "--no-oos-train",
+        action="store_true",
+        help="Do not append data/oos_train.csv to train.csv.",
+    )
+    parser.add_argument(
         "--keep-negations",
         action="store_true",
         help="Keep negation words (no, not, never, etc.) during stop-word removal.",
@@ -148,7 +188,14 @@ def main() -> None:
             raise FileNotFoundError(f"Missing split file: {in_path}")
         out_path = args.out_dir / split_name
         wc_path = args.wordcloud_dir / WORDCLOUD_EXPORTS[split_name]
-        stats = process_split(in_path, out_path, stop_words, wordcloud_path=wc_path)
+        oos_path = None if (split_name != "train.csv" or args.no_oos_train) else args.oos_train
+        stats = process_split(
+            in_path,
+            out_path,
+            stop_words,
+            wordcloud_path=wc_path,
+            oos_path=oos_path,
+        )
         print(
             f"{split_name}: {stats['rows']} rows -> {out_path.relative_to(ROOT)} & "
             f"{wc_path.relative_to(ROOT)} | "
