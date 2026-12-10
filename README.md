@@ -25,6 +25,8 @@ python src/predict.py "why was i charged twice"   # route one message with the s
 python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv   # route a whole file
 python client/accept.py score --gold data/field_b.csv --pred results/field/b_baseline.csv --out results/field/b_baseline.json
 python src/run_tuesday.py         # retrain the baseline and rewrite results/val/ (Baseline Owner)
+python src/neural.py --train       # retrain PyTorch Model C v2 and save models/neural_v1.* + loss artifacts
+python src/neural.py --message "UPI payment failed but money got debited"   # route one message with saved neural_v1
 python src/plot_tradeoff.py       # regenerate the threshold trade-off chart
 python src/product_charts.py      # regenerate the cost chart and the out-of-scope histogram
 ```
@@ -91,10 +93,10 @@ Sources: `results/val/baseline.json` and `results/val/w14_oos78.json`, with the 
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for another dataset | Baseline: 48.1% auto-routed (173/360), misroutes 8.7% (15/173), 3 of 90 fraud missed, Rs 24,567/1,000; Keyword: 72.5% auto-routed (261/360), misroutes 11.5% (30/261), 26 of 90 fraud missed, Rs 151,078/1,000 | `results/field/a_baseline.json`, `results/field/a_keyword.json` |
-| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | 37.5% auto-routed (validation 83.3%); misroutes 26.7% (4 of 15); 1 of 8 fraud messages sent to a wrong queue | `results/field/b_baseline.json` |
+| A | 360 banking and card messages written for another dataset | Baseline: 48.1% auto-routed (173/360), misroutes 8.7% (15/173), 3/90 fraud missed, Rs 24,567/1,000; Neural: 54.4% auto-routed (196/360), misroutes 12.8% (25/196), 5/90 fraud missed, Rs 36,022/1,000; Keyword: 72.5% auto-routed (261/360), misroutes 11.5% (30/261), 26/90 fraud missed, Rs 151,078/1,000 | `results/field/a_baseline.json`, `results/field/a_neural.json`, `results/field/a_keyword.json` |
+| B | 40 messages written by people outside the team; labeller agreement 100% (kappa 1.00), no disagreements to settle | Baseline: 37.5% auto-routed (15/40), misroutes 26.7% (4/15), 1/8 fraud missed, Rs 61,500/1,000; Neural: 40.0% auto-routed (16/40), misroutes 25.0% (4/16), 1/8 fraud missed, Rs 61,200/1,000 | `results/field/b_baseline.json`, `results/field/b_neural.json` |
 
-Field sample B does not support the client's third claim: with the validated setup, auto-routing fell from 83.3% to 37.5% and the misroute rate rose from 1.9% to 26.7%, so by our PRD's rule we recommend a launch with a person checking only. On field sample A (360 messages), the baseline cuts fraud misses from 26/90 (keyword) to 3/90 and cost from Rs 151,078 to Rs 24,567 per 1,000, though auto-routing drops to 48.1% under distribution shift (`a_neural.json` pending Role 3).
+Field sample B does not support the client's third claim: on real customers' messages, auto-routing fell from 83.3%–85.3% (validation) to 37.5% (baseline) and 40.0% (neural), while misroutes jumped to 25.0%–26.7% (with 1 of 8 fraud missed), so by our PRD's rule we recommend a launch with a person checking only. On field sample A (360 messages), both trained models sharply cut fraud misses and cost compared to the keyword router (`3`–`5` of `90` vs `26` of `90`), though auto-routing drops to 48.1%–54.4% under distribution shift.
 
 ## Known limitations
 
