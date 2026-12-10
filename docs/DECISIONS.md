@@ -75,7 +75,7 @@ Rules:
 
 ### DEC-005 W14 one change: add OUT_OF_SCOPE as class 78 ahead of the DEC-003 policy
 
-- **Date and owner:** 10 Dec 2026, Baseline and Operating-Point Owner (Role 2). **Reviewed by:** Role 3, pending, in pull request <#n>.
+- **Date and owner:** 10 Dec 2026, Shivam Singh (GitHub: Shiv-25-AI). **Reviewed by:** Role 3, pending, in pull request <#27>.
 - **P, Partition:** validation split `data/splits/val.csv`, 2,096 messages (159 fraud, 100 out of scope), unchanged. Training adds `data/oos_train.csv` (100 messages); no validation, field or frozen-test row is used for training.
 - **Why this change (W13):** the 30 most confident misroutes of the DEC-003 policy, tagged in `docs/ERROR_SHEET.csv`: two_queues 14, other 6, oos_as_banking 5, one each for two_requests, unseen_word, too_short, label_noise and map_disagreement. Every row cost Rs 40, as no fraud was missed. two_queues is the most frequent but comes from ambiguous gold labels (three "currencies" messages with opposite gold), so it needs a change request, not a model change. oos_as_banking is the only tag that is tied to a client term and fixable with data we hold; it includes the most confident error on the sheet (0.889), which no cut-off can remove. Pricing table: `docs/W14_PREDICTION.md`.
 - **Prediction, written before the run** (`docs/W14_PREDICTION.md`): out-of-scope auto-routed 5 → 2 to 3; fraud to a wrong queue stays 0; misroutes 33 → 29 to 31; handed to a person 350 → 360 to 370; cost Rs 2,634 → Rs 2,620 to 2,680. Adoption rule fixed in advance: out-of-scope falls, fraud stays 0, all terms pass, cost rises by no more than Rs 50 per 1,000.
