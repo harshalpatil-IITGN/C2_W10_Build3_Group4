@@ -21,7 +21,7 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 ```
 bash setup.sh                     # CPU-only PyTorch and the libraries
 python client/build_data.py       # downloads and checks the data; builds the frozen test
-python src/predict.py "UPI payment failed but money got debited"   # route one message with the saved model, no training
+python src/predict.py "why was i charged twice"   # route one message with the saved model, no training
 python src/predict.py --file data/field_b.csv --out results/field/b_baseline.csv   # route a whole file
 python client/accept.py score --gold data/field_b.csv --pred results/field/b_baseline.csv --out results/field/b_baseline.json
 python src/run_tuesday.py         # retrain the baseline and rewrite results/val/ (Baseline Owner)
@@ -61,10 +61,10 @@ A message goes through `src/predict.py`, which sends empty or unrecognisable tex
 | Decision | Alternatives eliminated, with numbers | Entry |
 |---|---|---|
 | Operating point for the baseline: 0.45 cut-off plus the two-cut-off fraud rule | No cut-off, Rs 22,080 per 1,000 (`results/val/baseline.json`); 0.45 alone, Rs 3,584 (`results/val/threshold_0.45.json`); one cut-off per queue, Rs 2,471 (`results/val/per_queue_thresholds.json`); chosen setup, Rs 2,634 with no fraud sent to a wrong queue (`results/val/fraud_two_cutoffs.json`) | `docs/DECISIONS.md` DEC-002, DEC-003 |
-| Operating point for the neural model: per-queue thresholds (`FRAUD` 0.75, `CARDS` 0.97, `CHARGES` 0.75, `TRANSFERS` 0.60, `TOPUPS` 0.80, `ACCOUNT` 0.95, `CASH` 0.90) with temperature scaling (`T=1.243`) and `fraud_weight=2.0` | No cut-off, Rs 12,156 per 1,000 (`9/159` fraud missed); global `0.97`, Rs 3,080 (`0/159` fraud missed, `74.8%` auto); per-queue chosen, Rs 2,361 (`0/159` fraud missed, `10/100` OOS auto, `85.3%` auto) | `results/val/neural_policy.json` |
+| Operating point for the neural model: seven per-queue cut-offs (`results/val/neural_policy.json`) | Other neural variants: Rs 3,141 (`results/val/neural_a.json`); Rs 10,448, fails one term (`results/val/neural_b.json`); Rs 2,448 (`results/val/neural_d.json`); chosen variant Rs 2,361 (`results/val/neural.json`) | Neural Model Owner's decision, not yet in `docs/DECISIONS.md` on main |
 | The one change from the error sheet | Pending: Baseline Owner, Thursday | |
 
-**Stopping rule for the neural model:** Stop after `patience=5` consecutive epochs without a validation cross-entropy loss improvement of more than `min_delta=0.0` (hard cap `max_epochs=60`), keeping the weights from the best epoch rather than the last. Model C v2 stopped at epoch 38 and kept the best weights from epoch 33 (`val_loss = 0.4863`, calibrated `NLL = 0.4673`).
+**Stopping rule for the neural model:** stop when validation loss has not improved for 5 epochs (at most 60 epochs) and keep the best epoch, which was epoch 33 (`results/val/neural_policy.json`).
 
 ## Three-system comparison on validation
 
@@ -74,7 +74,18 @@ Each system at its own operating point on `data/splits/val.csv` (`2,096` message
 |---|---|---|---|---|---|---|---|
 | Keyword router (client rules) | 58 | 2 | 352 / 1,524 (23.1%) | 1,524 / 2,096 (72.7%) | Rs 65,335.88 | FAIL | `results/val/keyword.json` |
 | TF-IDF + logistic regression (`0.45` global; `0.20`/`0.25` fraud) | 0 | 5 | 33 / 1,746 (1.9%) | 1,746 / 2,096 (83.3%) | Rs 2,633.59 | PASS | `results/val/fraud_two_cutoffs.json` |
-| PyTorch model (`neural_v1`: Model C v2, per-queue cut-offs) | 0 | 10 | 31 / 1,787 (1.7%) | 1,787 / 2,096 (85.3%) | Rs 2,360.69 | PASS | `results/val/neural.json` |
+| PyTorch model (per-queue cut-offs, temperature 1.24, no fraud rule) | 0 | 10 | 31 / 1,787 (1.7%) | 1,787 / 2,096 (85.3%) | Rs 2,360.69 | PASS | `results/val/neural.json` |
+
+## The vendor's 93% accuracy claim
+
+Accuracy does not tell the bank whether to ship: it counts a wrong queue for an ordinary message the same as a missed fraud, and it gives no credit for handing a doubtful message to a person. On our validation split (2,096 messages, 1,996 about banking, 100 not):
+
+| Baseline setup | Banking messages in the right queue | Terms passed | Fraud sent to a wrong queue | Cost per 1,000 |
+|---|---|---|---|---|
+| No cut-off: every message auto-routed | 94.6% (1,889 of 1,996) | 1 of 5 | 19 of 159 | Rs 22,080 |
+| 0.45 cut-off plus fraud rule (ours) | 85.8% (1,713 of 1,996) | 5 of 5 | 0 of 159 | Rs 2,634 |
+
+Sources: `results/val/baseline.json` and `results/val/fraud_two_cutoffs.json`, with the right-queue counts read from the matching predictions files. The setup with the higher accuracy is the one the bank cannot ship, because it sends all 100 out-of-scope messages and 19 fraud messages to a queue. Ours gets fewer messages "right" only because it hands 255 banking messages to a person (and sends 28 to a wrong queue), which is what keeps fraud safe. On the 77 intents, the baseline's top guess is correct for 86.7% of banking messages (1,731 of 1,996), below 93%. We do not know which test set the vendor used, so we make no claim about it; our verdict comes from the frozen-test terms (see the table above), not from one accuracy figure.
 
 ## Field samples
 
@@ -90,6 +101,7 @@ Field sample B does not support the client's third claim: on real customers' mes
 - Field sample B agreement is 1.00 (40 of 40); the messages are mostly single-topic and may be easier than real inbox traffic.
 - Field sample B has only 40 messages, 8 of them fraud, so one miss changes its rates a lot; it was not used to tune anything.
 - On field sample B, English messages were handed to a person about as often as Hinglish ones (roughly 21 of 29 against 4 of 11, by a keyword count), so the gap comes from wording as well as language.
+- The PyTorch model passes all five terms on validation, but with 10 of 100 out-of-scope messages auto-routed it sits exactly on the limit, and it has no separate fraud rule. As of 10 December its notebooks are in the repository but no saved model file is, so `src/predict.py` routes only with the TF-IDF baseline.
 - A message with a FRAUD probability below 0.20 can still go to another queue: B09, an unrecognised ATM withdrawal, was sent to CASH (`results/field/b_baseline.csv`).
 
 ## Team and roles
