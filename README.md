@@ -6,7 +6,7 @@ Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineerin
 
 ## Verdict on the frozen test
 
-Each system was run once on the frozen test (3,380 messages) with `client/accept.py test`. The `v1-freeze` tag is not yet set.
+Each system was run once on the frozen test (3,380 messages) with `client/accept.py test`. The `v1-freeze` tag marks this recorded v1 repository snapshot; the individual test-run commits are listed below.
 
 | System | Fraud missed (of 240), limit 4 | Out-of-scope auto-routed (of 300), limit 30 | Misroutes among auto-routed, limit 3% | Auto-routed, at least 70% | Cost per 1,000, below Rs 12,000 | Verdict |
 |---|---|---|---|---|---|---|
