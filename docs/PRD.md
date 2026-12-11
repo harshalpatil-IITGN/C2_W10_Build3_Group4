@@ -1,10 +1,10 @@
 # Product requirements: support inbox triage for the bank
 
-Each section follows a letter of TRIAGE. Figures marked *(invented)* come from the bank's cost model, which is invented for teaching. Figures marked *(pending)* will be filled from our own runs.
+Each section follows a letter of TRIAGE. Figures marked *(invented)* come from the bank's cost model, which is invented for teaching.
 
 | Owner | Reviewed by | Version and date | Pull request |
 |---|---|---|---|
-| Sharad (Product and Field Owner) | Harshal, Shivam | v2, Fri 11 Dec | #1 and later |
+| Sharad (Product and Field Owner) | Harshal, Shivam | v3, Fri 11 Dec | #1 and later |
 
 ## T: Task. The problem in the client's money
 
@@ -83,7 +83,7 @@ The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.
 | Messages auto-routed | `client/accept.py` | at least 75% (client limit 70%) *(met on validation)* | `results/val/*.json` |
 | Cost per 1,000 messages | `client/accept.py` | below Rs 9,000 (client limit below Rs 12,000) *(met on validation)* | `results/val/*.json` |
 
-Our validation targets are stricter than the client's limits because we tune on validation and the frozen test is a different sample of messages, so a system that only just passes on validation can fail there. Checked on 11 Dec against the selected setup (`results/val/w14_oos78.json`): fraud sent to a wrong queue 0 of 159; out-of-scope auto-routed 3 of 100; misroutes 1.8%; auto-routed 82.7%; cost Rs 2,670 per 1,000. All five targets are met on validation. The frozen test has not been run.
+Our validation targets are stricter than the client's limits because we tune on validation and the frozen test is a different sample of messages, so a system that only just passes on validation can fail there. Checked on 11 Dec against the selected setup (`results/val/w14_oos78.json`): fraud sent to a wrong queue 0 of 159; out-of-scope auto-routed 3 of 100; misroutes 1.8%; auto-routed 82.7%; cost Rs 2,670 per 1,000. All five targets are met on validation. On the frozen test, run on 11 Dec, the same setup passes all five client terms and also meets all five of our stricter targets (`results/final/baseline.json`): 1 of 240 fraud messages to a wrong queue, 14 of 300 out-of-scope auto-routed, 1.7% misroutes, 80.8% auto-routed, Rs 3,444 per 1,000.
 
 ## A: Alternatives. Eliminated one at a time, with a number
 
@@ -91,8 +91,8 @@ Our validation targets are stricter than the client's limits because we tune on 
 |---|---|---|---|---|---|
 | Hand every message to a person | No automation | Passes every safety term | Fails both business terms | 0% auto-routed against the 70% minimum; Rs 12,000 per 1,000, not below the limit (brief, page 7) | Eliminated, Mon 7 Dec |
 | Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms; every fraud report goes to a desk that cannot freeze the card | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
-| Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation 23.1% (352 of 1,524 auto-routed) against the 3% limit (`results/val/keyword.json`) | Kept as the reference system; deployment verdict pending, Mon 7 Dec |
-| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen setup: see the rows below | Setup chosen, Fri 11 Dec; neural model still being finished; ship decision pending the frozen test |
+| Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation 23.1% (352 of 1,524 auto-routed) against the 3% limit (`results/val/keyword.json`) | Eliminated, Fri 11 Dec: on the frozen test 84 of 240 fraud to a wrong queue, 22.6% misroutes, Rs 59,593 (`results/final/keyword.json`) |
+| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen setup: see the rows below | TF-IDF setup chosen and passes the frozen test, Fri 11 Dec |
 | TF-IDF baseline, no cut-off | 77-intent word model; every message auto-routed | Auto-routes 100% | Fails four terms | 19 fraud messages to a wrong queue of 159; Rs 22,080 per 1,000 (`results/val/baseline.json`) | Eliminated, Tue 8 Dec |
 | Balanced class weights, no cut-off | Same model with balanced weights | Auto-routes 100% | No better than unweighted | Rs 22,099 per 1,000 (`results/val/balanced_argmax.json`) | Eliminated, Tue 8 Dec |
 | Train directly on 7 queues | Cut-off 0.45 | Simpler labels | Fails four terms | 11 fraud to a wrong queue; 28 of 100 out-of-scope auto-routed; Rs 13,084 (`results/val/ablation_direct_7_queues.json`) | Eliminated, Tue 8 Dec |
@@ -103,7 +103,8 @@ Our validation targets are stricter than the client's limits because we tune on 
 | Two-cutoff fraud rule | Cut-off 0.45 plus a fraud guard | Passes all five terms; no fraud to a wrong queue; fraud is checked even when it is not the top queue | Rs 163 per 1,000 more than per-queue cut-offs on validation | Rs 2,634 per 1,000; 0 fraud to a wrong queue; 5 of 100 out-of-scope auto-routed; 83.3% auto-routed; 1.89% misroutes (`results/val/fraud_two_cutoffs.json`) | Selected Wed 9 Dec (DEC-003); extended by DEC-005, Fri 11 Dec |
 | Fraud rule plus a "not banking" class | 78-class model; HUMAN when it looks more like not banking than like its best queue, then the fraud rule and the 0.45 cut-off | Passes all five terms; 3 of 100 out-of-scope auto-routed instead of 5; the rule was fixed before the run | Rs 36 per 1,000 more than DEC-003; 11 correct banking messages handed to a person | Rs 2,670 per 1,000; 0 fraud to a wrong queue; 3 of 100 out-of-scope auto-routed; 82.7% auto-routed; 1.8% misroutes (`results/val/w14_oos78.json`) | Selected, Fri 11 Dec (DEC-005) |
 | One cut-off per queue | TF-IDF baseline, seven cut-offs (`config/thresholds.json`) | Passes all five terms at the lowest cost | No separate fraud check when fraud is not the top queue; seven cut-offs tuned on validation | Rs 2,471 per 1,000; 0 fraud to a wrong queue; 84.0% auto-routed; 1.65% misroutes (`results/val/per_queue_thresholds.json`) | Not selected, Wed 9 Dec |
-| PyTorch classifier | Per-queue cut-offs on a neural model (`results/val/neural_v1_policy.json`) | Passes all five terms; Rs 2,361 per 1,000; 0 fraud to a wrong queue | 10 of 100 out-of-scope auto-routed, exactly at the limit; no separate fraud rule; owner still finishing it | Rs 2,361 per 1,000 (`results/val/neural_v1.json`) | Pending the Neural Model Owner, Fri 11 Dec |
+| PyTorch model A | Average of word embeddings, 77 intents and out of scope, seven per-queue cut-offs (`results/val/neural_a_policy.json`) | Cheaper than TF-IDF on validation (Rs 2,252); passes all five terms on the frozen test | 22 of 90 fraud to a wrong queue on field sample A (`results/field/a_neural_a.json`); no separate fraud rule | Frozen test: Rs 5,045 per 1,000 against Rs 3,444; 4 of 240 fraud to a wrong queue against 1 (`results/final/neural_a.json`) | The neural system we compare with; not selected, Fri 11 Dec |
+| Neural candidates A1 and A2 (DEC-004) | Word embeddings, and word plus character embeddings | Pass all five terms on validation | 15 and 13 of 90 fraud to a wrong queue on field sample A | Rs 4,246 and Rs 4,462 per 1,000 on validation (`results/val/neural/`) | Eliminated, Fri 11 Dec |
 
 ## G: Guardrails. When the system refuses and hands over
 
@@ -132,19 +133,30 @@ Kill criteria, set before we see results. Each is measured on validation unless 
 |---|---|---|
 | 1. Fraud to a wrong queue within the limit while 70% or more is auto-routed | 0 of 159 fraud messages to a wrong queue, with 82.7% auto-routed (`results/val/w14_oos78.json`) | Not triggered |
 | 2. Misroutes among auto-routed messages above 3% | 1.8% (31 of 1,733) | Not triggered |
-| 3. Field sample B: auto-routing more than 15 points below validation, misroutes more than double, or a fraud message to a wrong queue | Auto-routed 37.5% against 82.7%; misroutes 26.7% against 1.8%; 1 of 8 fraud messages to a wrong queue (`results/field/b_baseline.json`). The PyTorch model is similar: 40.0%, 25.0%, 1 of 8 (`results/field/b_neural.json`) | **Triggered, all three parts** |
+| 3. Field sample B: auto-routing more than 15 points below validation, misroutes more than double, or a fraud message to a wrong queue | Auto-routed 37.5% against 82.7%; misroutes 26.7% against 1.8%; 1 of 8 fraud messages to a wrong queue (`results/field/b_baseline.json`). PyTorch model A: 37.5%, 26.7%, 0 of 8 (`results/field/b_neural_a.json`) | **Triggered, all three parts** |
 | 4. Labeller agreement kappa below 0.6 | Kappa 1.00 (`results/field/b_agreement.txt`); the messages are mostly single-topic, so this may be easier than real traffic | Not triggered |
 
-Because criterion 3 is triggered, we report that the dataset does not match real customers, and we recommend a launch with a person checking only. If the bank proceeds, the system to run alongside that check is the TF-IDF model of DEC-005. The frozen test has not been run, so this recommendation is based on validation and the two field samples and will be confirmed or changed by the results in `results/final/`.
+Because criterion 3 is triggered, we report that the dataset does not match real customers, and we recommend a launch with a person checking only. The system to run alongside that check is the TF-IDF model of DEC-005. The frozen test confirms the choice of system; it does not remove the need for the check, because its messages are written like the training data and field sample B's are not.
+
+**Frozen test (11 Dec).** 3,380 messages, scored by `client/accept.py test`.
+
+| System | Fraud to a wrong queue (limit 4 of 240) | Out-of-scope auto-routed (limit 30 of 300) | Misroutes (limit 3%) | Auto-routed (at least 70%) | Cost per 1,000 (below Rs 12,000) | Verdict |
+|---|---|---|---|---|---|---|
+| Keyword router | 84 | 9 | 22.6% | 71.5% | Rs 59,593 | Fails three terms |
+| TF-IDF (DEC-005) | 1 | 14 | 1.7% | 80.8% | Rs 3,444 | Passes all five |
+| PyTorch model A | 4 | 22 | 2.1% | 83.4% | Rs 5,045 | Passes all five |
+
+The log (`results/test_runs.log`) also holds one run of a second neural variant, `neural_d`, which fails the fraud term (5 of 240). Model A was set as the neural model before either run.
 
 ## Risks to the project
 
 | Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|
 | Field sample B too few or late | Resolved | Claim 3 untested | 40 messages collected, labelled twice and scored on 9 Dec | Sharad |
-| Threshold chosen on the frozen test by accident | Low | Invalidates the evidence | Only validation was used; no frozen-test run is logged as of 11 Dec | Harshal |
+| Threshold chosen on the frozen test by accident | Low | Invalidates the evidence | Thresholds were chosen on validation; the frozen test ran on 11 Dec and no setting of the selected system changed afterwards | Harshal |
 | A teammate cannot explain a merged part | Medium | Lower individual marks | Read every merged pull request; viva rehearsal | All |
 | Validation split changes after the gate | Low | Comparisons become unfair | `data/splits/val.csv` is unchanged and the neural files use the same validation ids (checked 11 Dec) | Harshal |
-| Freeze and `v1-freeze` tag later than planned | High | No `results/final/`, so no verdict table | Harshal to run the three final tests and tag once `src/` and `models/` are closed | Harshal |
+| `v1-freeze` tag later than planned | High | The presented version is not fixed | Results are in `results/final/`; tag once the documents are final | Harshal |
+| Neural frozen-test runs cite a commit that is not in the pushed history (`3d0f0ba`) | Open | Those two runs cannot be traced to code | Neural Model Owner to push the commit or explain it; no rerun | Vasudev |
 | Fraud message scores just under the 0.20 guard | Medium | A fraud message reaches another queue (field B09; 13 validation fraud messages are close) | Report it as a limitation; first candidate for any later change | Shivam |
-| Neural model unfinished or not saved for `predict.py` | Medium | Cannot demonstrate or compare the neural model | `models/neural_v1.pt` exists on main; the owner is still finishing it | Vasudev |
+| Neural model unfinished or not saved | Resolved | Cannot demonstrate or compare the neural model | `models/neural_a.pt` is saved and runs through `src/predict_neural_a.py` | Vasudev |
