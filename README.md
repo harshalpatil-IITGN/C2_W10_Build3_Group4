@@ -6,15 +6,17 @@ Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineerin
 
 ## Verdict on the frozen test
 
-Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accept.py test`. Copy the numbers from `results/final/*.json`; never type them from memory.
+Each system was run once on the frozen test (3,380 messages) with `client/accept.py test`. The `v1-freeze` tag is not yet set.
 
 | System | Fraud missed (of 240), limit 4 | Out-of-scope auto-routed (of 300), limit 30 | Misroutes among auto-routed, limit 3% | Auto-routed, at least 70% | Cost per 1,000, below Rs 12,000 | Verdict |
 |---|---|---|---|---|---|---|
-| Keyword router (the client's) | | | | | | |
-| TF-IDF plus logistic regression | | | | | | |
-| PyTorch model | | | | | | |
+| Keyword router (the client's) | 84, FAIL | 9, PASS | 22.6% (547 of 2,418), FAIL | 71.5%, PASS | Rs 59,593, FAIL | FAIL |
+| TF-IDF plus logistic regression | 1, PASS | 14, PASS | 1.7% (46 of 2,730), PASS | 80.8%, PASS | Rs 3,444, PASS | PASS |
+| PyTorch model A (`neural_a`) | 4, PASS | 22, PASS | 2.1% (58 of 2,819), PASS | 83.4%, PASS | Rs 5,045, PASS | PASS |
 
-<One sentence: which system you recommend the bank ships, and the single number that decides it.>
+Sources: `results/final/keyword.json` and `results/final/baseline.json`, run at commit `e37822b`; `results/final/neural_a.json`, run at commit `3d0f0ba`, which is not in the pushed history. `results/test_runs.log` also holds one run of a second neural variant, `neural_d`, which fails the fraud term (5 of 240). Model A was set as the neural model before either run.
+
+We recommend the bank ships TF-IDF plus logistic regression: it sent 1 of 240 fraud messages to a wrong queue, against 4 for model A and a limit of 4.
 
 ## How to run it
 
