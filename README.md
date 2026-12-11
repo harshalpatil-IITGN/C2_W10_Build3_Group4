@@ -131,8 +131,6 @@ Top-up video, `video/topup.mp4`: due Sunday 13 December; changes and commits to 
 
 The Product and Field Owner used Claude Code (Claude Sonnet 5.5) to prepare field sample B for labelling, write `src/predict.py` and `src/product_charts.py`, and draft parts of the PRD, DEC-003 and this README. We kept the two sets of field sample B labels human and independent, did not rewrite the Hinglish messages after seeing the score, and did not tune any cut-off on field sample B. Every number was checked against files written by `client/accept.py`, and `predict.py` was checked to reproduce the scored validation predictions on all 2,096 messages. Chat records go in `ai/`, one file per chat; the other members add theirs.
 
-The Neural Model Owner used Claude Code (Claude Sonnet 5.5) to write the model A routing script (`src/predict_neural_a.py`), score both field samples with it and update this README.
-
 ## Data sources and licences
 
 - Banking77: Casanueva et al. (2020), "Efficient Intent Detection with Dual Sentence Encoders", PolyAI. CC BY 4.0. https://github.com/PolyAI-LDN/task-specific-datasets
