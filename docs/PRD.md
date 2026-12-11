@@ -4,7 +4,7 @@ Each section follows a letter of TRIAGE. Figures marked *(invented)* come from t
 
 | Owner | Reviewed by | Version and date | Pull request |
 |---|---|---|---|
-| Sharad (Product and Field Owner) | Harshal, Shivam | v1, Mon 7 Dec | #1 |
+| Sharad (Product and Field Owner) | Harshal, Shivam | v2, Fri 11 Dec | #1 and later |
 
 ## T: Task. The problem in the client's money
 
@@ -60,7 +60,7 @@ The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.
 ## I: Inputs. What you have and what you lack
 
 - **What the data is:** Banking77, 10,003 training and 3,080 test messages across 77 intents (35 to 187 training messages per intent), mapped by the bank to seven queues with `client/intent_to_queue.csv`. Out-of-scope examples come from CLINC150. Both are public sets under open licences. Exact counts in our split: 7,987 training and 2,096 validation messages, the latter including 100 out-of-scope (`data/splits/`).
-- **Biggest weakness for an Indian bank:** the messages were not written by this bank's customers, and the training labels contain some errors (Ying and Thomas 2022). Wording from Indian customers, such as rupee amounts, UPI, IMPS, NEFT and Hinglish phrasing, is likely missing. How often these appear in training: *(pending, data audit section 7)*.
+- **Biggest weakness for an Indian bank:** the messages were not written by this bank's customers, and the training labels contain some errors (Ying and Thomas 2022). Wording from Indian customers, such as rupee amounts, UPI, IMPS, NEFT and Hinglish phrasing, is likely missing. Of 13 terms we checked, including UPI, NEFT, IMPS, KYC, OTP and rupee, none appears even once in the training messages (`docs/DATA_AUDIT.md`, section 7).
 - **How field sample B tests this:** we gather about 10 messages per team member from family, friends and other cohorts, each labelled twice by two members (`docs/FIELD_B_BRIEF.md`). We score them apart from the frozen test and report the agreement between the two labellers, so the gap between dataset wording and real wording becomes a number.
 
 ## Scope and non-goals
@@ -77,13 +77,13 @@ The asymmetry drives every later decision (our arithmetic, see `docs/COST_MODEL.
 
 | Client term | How we measure it | Our target on validation, with margin | Evidence file |
 |---|---|---|---|
-| Fraud messages auto-routed to a wrong queue | `client/accept.py` | at most 2 of 240-equivalent (client limit 4 of 240) *(proposed)* | `results/val/*.json` |
-| Out-of-scope messages auto-routed | `client/accept.py` | at most 20 of 300-equivalent (client limit 30 of 300) *(proposed)* | `results/val/*.json` |
-| Misroutes among auto-routed messages | `client/accept.py` | at most 2.5% (client limit 3%) *(proposed)* | `results/val/*.json` |
-| Messages auto-routed | `client/accept.py` | at least 75% (client limit 70%) *(proposed)* | `results/val/*.json` |
-| Cost per 1,000 messages | `client/accept.py` | below Rs 9,000 (client limit below Rs 12,000) *(proposed)* | `results/val/*.json` |
+| Fraud messages auto-routed to a wrong queue | `client/accept.py` | at most 2 of 240-equivalent (client limit 4 of 240) *(met on validation)* | `results/val/*.json` |
+| Out-of-scope messages auto-routed | `client/accept.py` | at most 20 of 300-equivalent (client limit 30 of 300) *(met on validation)* | `results/val/*.json` |
+| Misroutes among auto-routed messages | `client/accept.py` | at most 2.5% (client limit 3%) *(met on validation)* | `results/val/*.json` |
+| Messages auto-routed | `client/accept.py` | at least 75% (client limit 70%) *(met on validation)* | `results/val/*.json` |
+| Cost per 1,000 messages | `client/accept.py` | below Rs 9,000 (client limit below Rs 12,000) *(met on validation)* | `results/val/*.json` |
 
-Our validation targets are stricter than the client's limits because we tune on validation and the frozen test is a different sample of messages, so a system that only just passes on validation can fail there. These targets are proposals until the baseline is scored on Tuesday.
+Our validation targets are stricter than the client's limits because we tune on validation and the frozen test is a different sample of messages, so a system that only just passes on validation can fail there. Checked on 11 Dec against the selected setup (`results/val/w14_oos78.json`): fraud sent to a wrong queue 0 of 159; out-of-scope auto-routed 3 of 100; misroutes 1.8%; auto-routed 82.7%; cost Rs 2,670 per 1,000. All five targets are met on validation. The frozen test has not been run.
 
 ## A: Alternatives. Eliminated one at a time, with a number
 
@@ -92,28 +92,30 @@ Our validation targets are stricter than the client's limits because we tune on 
 | Hand every message to a person | No automation | Passes every safety term | Fails both business terms | 0% auto-routed against the 70% minimum; Rs 12,000 per 1,000, not below the limit (brief, page 7) | Eliminated, Mon 7 Dec |
 | Send every message to one queue (CARDS) | Full automation with no model | Passes the auto-routed term | Fails four terms; every fraud report goes to a desk that cannot freeze the card | 75.1% misroutes against the 3% limit; Rs 172,071 per 1,000 (brief, page 7) | Eliminated, Mon 7 Dec |
 | Keep the bank's keyword router | The current system: seven rules checked in priority order, first match wins; empty input or no match goes to HUMAN | Already in production; the reference for comparing later models | The client says one in five land wrong; wording outside the rules can cause a handoff or a wrong route | Misroute rate on validation 23.1% (352 of 1,524 auto-routed) against the 3% limit (`results/val/keyword.json`) | Kept as the reference system; deployment verdict pending, Mon 7 Dec |
-| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen threshold: see the rows below; neural model pending | Baseline setup chosen, Wed 9 Dec; neural model and ship decision pending |
+| Trained model with a confidence threshold and a fraud rule | Auto-route only when confident; send doubtful messages to a person. Candidates: TF-IDF plus logistic regression, and a PyTorch classifier | Lets us trade automation against safety on one dial | Needs a threshold chosen on validation only | Terms table at the chosen setup: see the rows below | Setup chosen, Fri 11 Dec; neural model still being finished; ship decision pending the frozen test |
 | TF-IDF baseline, no cut-off | 77-intent word model; every message auto-routed | Auto-routes 100% | Fails four terms | 19 fraud messages to a wrong queue of 159; Rs 22,080 per 1,000 (`results/val/baseline.json`) | Eliminated, Tue 8 Dec |
 | Balanced class weights, no cut-off | Same model with balanced weights | Auto-routes 100% | No better than unweighted | Rs 22,099 per 1,000 (`results/val/balanced_argmax.json`) | Eliminated, Tue 8 Dec |
 | Train directly on 7 queues | Cut-off 0.45 | Simpler labels | Fails four terms | 11 fraud to a wrong queue; 28 of 100 out-of-scope auto-routed; Rs 13,084 (`results/val/ablation_direct_7_queues.json`) | Eliminated, Tue 8 Dec |
 | Stop-word removal and stemming | Cut-off 0.45 | Passes the other four terms | Fails the fraud term | 8 fraud to a wrong queue; Rs 10,403 (`results/val/ablation_stopwords_stemming.json`) | Eliminated, Tue 8 Dec |
 | Character 3 to 5 grams | Cut-off 0.45 | Passes the other four terms | Narrowly fails the fraud term | 3 fraud to a wrong queue; Rs 5,017 (`results/val/ablation_char_3_5.json`) | Eliminated, Tue 8 Dec |
-| Out-of-scope as a 78th class | Cut-off 0.45 | Passes all five terms | Costs more than the selected policy | Rs 3,620 per 1,000 (`results/val/ablation_oos_78th_class.json`) | Eliminated, Tue 8 Dec |
+| Out-of-scope as a 78th class | Cut-off 0.45 | Passes all five terms | Costs more than the selected policy | Rs 3,620 per 1,000 (`results/val/ablation_oos_78th_class.json`) | Eliminated on its own, Tue 8 Dec; adopted together with the fraud rule (DEC-005), Fri 11 Dec |
 | One cut-off for all queues (0.45) | TF-IDF baseline | Passes all five terms; simplest rule | Costs more than the selected policy | Rs 3,584 per 1,000 (`results/val/threshold_0.45.json`) | Eliminated, Tue 8 Dec |
-| Two-cutoff fraud rule | Cut-off 0.45 plus a fraud guard | Passes all five terms; no fraud to a wrong queue; fraud is checked even when it is not the top queue | Rs 163 per 1,000 more than per-queue cut-offs on validation | Rs 2,634 per 1,000; 0 fraud to a wrong queue; 5 of 100 out-of-scope auto-routed; 83.3% auto-routed; 1.89% misroutes (`results/val/fraud_two_cutoffs.json`) | Selected, Wed 9 Dec |
+| Two-cutoff fraud rule | Cut-off 0.45 plus a fraud guard | Passes all five terms; no fraud to a wrong queue; fraud is checked even when it is not the top queue | Rs 163 per 1,000 more than per-queue cut-offs on validation | Rs 2,634 per 1,000; 0 fraud to a wrong queue; 5 of 100 out-of-scope auto-routed; 83.3% auto-routed; 1.89% misroutes (`results/val/fraud_two_cutoffs.json`) | Selected Wed 9 Dec (DEC-003); extended by DEC-005, Fri 11 Dec |
+| Fraud rule plus a "not banking" class | 78-class model; HUMAN when it looks more like not banking than like its best queue, then the fraud rule and the 0.45 cut-off | Passes all five terms; 3 of 100 out-of-scope auto-routed instead of 5; the rule was fixed before the run | Rs 36 per 1,000 more than DEC-003; 11 correct banking messages handed to a person | Rs 2,670 per 1,000; 0 fraud to a wrong queue; 3 of 100 out-of-scope auto-routed; 82.7% auto-routed; 1.8% misroutes (`results/val/w14_oos78.json`) | Selected, Fri 11 Dec (DEC-005) |
 | One cut-off per queue | TF-IDF baseline, seven cut-offs (`config/thresholds.json`) | Passes all five terms at the lowest cost | No separate fraud check when fraud is not the top queue; seven cut-offs tuned on validation | Rs 2,471 per 1,000; 0 fraud to a wrong queue; 84.0% auto-routed; 1.65% misroutes (`results/val/per_queue_thresholds.json`) | Not selected, Wed 9 Dec |
+| PyTorch classifier | Per-queue cut-offs on a neural model (`results/val/neural_v1_policy.json`) | Passes all five terms; Rs 2,361 per 1,000; 0 fraud to a wrong queue | 10 of 100 out-of-scope auto-routed, exactly at the limit; no separate fraud rule; owner still finishing it | Rs 2,361 per 1,000 (`results/val/neural_v1.json`) | Pending the Neural Model Owner, Fri 11 Dec |
 
 ## G: Guardrails. When the system refuses and hands over
 
 | Condition | Test that proves the rule fires |
 |---|---|
 | Empty, whitespace-only or nonsense input | `predict` on `""`, `"???"` and a random string returns HUMAN |
-| Message not about banking | A CLINC150 out-of-scope sample returns HUMAN |
+| Message not about banking | A CLINC150 out-of-scope sample returns HUMAN; the model's "not banking" check hands over any message that looks more like non-banking than like its best queue, before the fraud rule runs (DEC-005) |
 | Confidence below the threshold chosen on validation | A deliberately vague message such as "I need help" returns HUMAN |
 | Possible fraud with low confidence in FRAUD | A FRAUD probability of 0.25 or more routes to FRAUD; from 0.20 to below 0.25 goes to HUMAN, so neither is sent to another queue (`config/thresholds.json`, set by the Baseline Owner on validation) |
 | The model cannot be loaded or the input cannot be read | With the model file renamed, `predict` returns HUMAN and logs the error |
 
-**Why a confidence cut-off can reject off-topic messages:** on validation the median top-queue probability is 0.79 for banking messages and 0.28 for out-of-scope ones. At a cut-off of 0.45, 95 of 100 out-of-scope messages fall below it (95 of 100 are handed over under the selected setup). The overlap is not zero: some score as high as 0.89 (`results/val/oos_histogram.png`, `oos_histogram.json`).
+**Why a confidence cut-off can reject off-topic messages:** on validation the median top-queue probability is 0.78 for banking messages and 0.24 for out-of-scope ones. At a cut-off of 0.45, 97 of 100 out-of-scope messages fall below it, and 97 are handed over under the selected setup. The overlap is not zero: some score as high as 0.84 (`results/val/oos_histogram.png`, `oos_histogram.json`).
 
 ## E: Evidence that would change the decision
 
@@ -124,11 +126,25 @@ Kill criteria, set before we see results. Each is measured on validation unless 
 3. If on field sample B the auto-routed share is more than 15 points below validation, the misroute rate is more than double validation's, or any fraud message goes to a wrong queue (`results/field/b_*.json`), we report that the dataset does not match real customers and recommend a launch with a person checking only.
 4. If the two labellers of field sample B agree at a kappa below 0.6 (`data/field_b.csv`), we do not treat B as ground truth and say so.
 
-## Risks to the project this week
+## Outcome against the kill criteria (11 Dec)
+
+| Criterion | Measured | Result |
+|---|---|---|
+| 1. Fraud to a wrong queue within the limit while 70% or more is auto-routed | 0 of 159 fraud messages to a wrong queue, with 82.7% auto-routed (`results/val/w14_oos78.json`) | Not triggered |
+| 2. Misroutes among auto-routed messages above 3% | 1.8% (31 of 1,733) | Not triggered |
+| 3. Field sample B: auto-routing more than 15 points below validation, misroutes more than double, or a fraud message to a wrong queue | Auto-routed 37.5% against 82.7%; misroutes 26.7% against 1.8%; 1 of 8 fraud messages to a wrong queue (`results/field/b_baseline.json`). The PyTorch model is similar: 40.0%, 25.0%, 1 of 8 (`results/field/b_neural.json`) | **Triggered, all three parts** |
+| 4. Labeller agreement kappa below 0.6 | Kappa 1.00 (`results/field/b_agreement.txt`); the messages are mostly single-topic, so this may be easier than real traffic | Not triggered |
+
+Because criterion 3 is triggered, we report that the dataset does not match real customers, and we recommend a launch with a person checking only. If the bank proceeds, the system to run alongside that check is the TF-IDF model of DEC-005. The frozen test has not been run, so this recommendation is based on validation and the two field samples and will be confirmed or changed by the results in `results/final/`.
+
+## Risks to the project
 
 | Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|
-| Field sample B messages arrive late or too few | Medium | Claim 3 stays untested | Brief contacts tonight; keep a target of 10 per member | Sharad |
-| Threshold chosen on the frozen test by accident | Low | Invalidates the evidence | Only validation is used; every frozen run is logged | Harshal |
-| A teammate cannot explain a merged part | Medium | Lower individual marks | Read every merged pull request; Thursday viva rehearsal | All |
-| Splits change after Monday | Low | Comparisons become unfair | Commit splits tonight and check ids unchanged on Wednesday | Harshal |
+| Field sample B too few or late | Resolved | Claim 3 untested | 40 messages collected, labelled twice and scored on 9 Dec | Sharad |
+| Threshold chosen on the frozen test by accident | Low | Invalidates the evidence | Only validation was used; no frozen-test run is logged as of 11 Dec | Harshal |
+| A teammate cannot explain a merged part | Medium | Lower individual marks | Read every merged pull request; viva rehearsal | All |
+| Validation split changes after the gate | Low | Comparisons become unfair | `data/splits/val.csv` is unchanged and the neural files use the same validation ids (checked 11 Dec) | Harshal |
+| Freeze and `v1-freeze` tag later than planned | High | No `results/final/`, so no verdict table | Harshal to run the three final tests and tag once `src/` and `models/` are closed | Harshal |
+| Fraud message scores just under the 0.20 guard | Medium | A fraud message reaches another queue (field B09; 13 validation fraud messages are close) | Report it as a limitation; first candidate for any later change | Shivam |
+| Neural model unfinished or not saved for `predict.py` | Medium | Cannot demonstrate or compare the neural model | `models/neural_v1.pt` exists on main; the owner is still finishing it | Vasudev |
