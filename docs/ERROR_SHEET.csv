@@ -1,31 +1,31 @@
 id,text,gold_queue,predicted_queue,confidence,cause_tag,note,reviewer
-VA02067,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.8892,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CARDS 0.04),Harshal Patil | Sharad Panchal
-VA01865,Why am I charged to get money from the ATM?,CHARGES,CASH,0.8094,two_queues,Close/ambiguous between CASH (0.81) and CHARGES (0.15),Harshal Patil | Sharad Panchal
-VA02022,how can i root an android phone,OUT_OF_SCOPE,FRAUD,0.7641,oos_as_banking,Out-of-scope query auto-routed to FRAUD (2nd: CARDS 0.07),Harshal Patil | Sharad Panchal
-VA00183,what currencies do you accept?,CHARGES,CARDS,0.7569,two_queues,Close/ambiguous between CARDS (0.76) and CHARGES (0.21),Harshal Patil | Sharad Panchal
-VA01584,How can I put more money into my account?,TOPUPS,TRANSFERS,0.7367,other,"Top=TRANSFERS (0.74), gold=TOPUPS (0.06)",Harshal Patil | Sharad Panchal
-VA02086,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.7268,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CARDS 0.10),Harshal Patil | Sharad Panchal
-VA00580,What currencies can I use?,CARDS,CHARGES,0.7185,two_queues,Close/ambiguous between CHARGES (0.72) and CARDS (0.20),Harshal Patil | Sharad Panchal
-VA01971,Can I use my card in Austria?,ACCOUNT,CARDS,0.6363,other,"Top=CARDS (0.64), gold=ACCOUNT (0.08)",Harshal Patil | Sharad Panchal
-VA00599,"Top up my card please, which y'all support?",CARDS,TOPUPS,0.6150,two_queues,Close/ambiguous between TOPUPS (0.61) and CARDS (0.21),Harshal Patil | Sharad Panchal
-VA00584,Which currencies do you handle?,CARDS,CHARGES,0.5572,two_queues,Close/ambiguous between CHARGES (0.56) and CARDS (0.30),Harshal Patil | Sharad Panchal
-VA00130,What is this fee debit on my account?,CHARGES,FRAUD,0.5346,two_queues,Close/ambiguous between FRAUD (0.53) and CHARGES (0.35),Harshal Patil | Sharad Panchal
-VA01189,My card payment has failed.,CARDS,CHARGES,0.5167,two_queues,Close/ambiguous between CHARGES (0.52) and CARDS (0.40),Harshal Patil | Sharad Panchal
-VA00752,I need to update my phone number.,ACCOUNT,FRAUD,0.5139,two_queues,Close/ambiguous between FRAUD (0.51) and ACCOUNT (0.24),Harshal Patil | Sharad Panchal
-VA01963,What type of ID do you accept?,ACCOUNT,CARDS,0.5074,two_queues,Close/ambiguous between CARDS (0.51) and ACCOUNT (0.18),Harshal Patil | Sharad Panchal
-VA01248,Your machine took my card. How do I get it back?,CASH,CARDS,0.5018,two_queues,Close/ambiguous between CARDS (0.50) and CASH (0.21),Harshal Patil | Sharad Panchal
-VA02041,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.5000,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CARDS 0.16),Harshal Patil | Sharad Panchal
-VA01370,Why was my card payment reversed?,CHARGES,CARDS,0.4941,two_queues,Close/ambiguous between CARDS (0.49) and CHARGES (0.46),Harshal Patil | Sharad Panchal
-VA00644,I refilled my account balance but got an error message.,TOPUPS,TRANSFERS,0.4819,two_queues,Close/ambiguous between TRANSFERS (0.48) and TOPUPS (0.14),Harshal Patil | Sharad Panchal
-VA01974,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.4799,other,"Top=CARDS (0.48), gold=ACCOUNT (0.08)",Harshal Patil | Sharad Panchal
-VA01428,Payment did not process,TRANSFERS,FRAUD,0.4683,negation,Contains negation; FRAUD=0.47 vs CHARGES=0.26,Harshal Patil | Sharad Panchal
-VA01614,Is a physical charge extra,CARDS,CHARGES,0.4638,two_queues,Close/ambiguous between CHARGES (0.46) and CARDS (0.29),Harshal Patil | Sharad Panchal
-VA01935,how do I get top up to work for my card,CARDS,TOPUPS,0.4603,two_queues,Close/ambiguous between TOPUPS (0.46) and CARDS (0.34),Harshal Patil | Sharad Panchal
-VA02063,are there any cybersecurity jobs available in pittsburgh,OUT_OF_SCOPE,ACCOUNT,0.4509,oos_as_banking,Out-of-scope query auto-routed to ACCOUNT (2nd: CHARGES 0.21),Harshal Patil | Sharad Panchal
-VA01255,lost my card in atm,CASH,FRAUD,0.4388,two_queues,Close/ambiguous between FRAUD (0.44) and CASH (0.22),Harshal Patil | Sharad Panchal
-VA02025,how long does it take to become an architect,OUT_OF_SCOPE,TRANSFERS,0.4229,oos_as_banking,Out-of-scope query auto-routed to TRANSFERS (2nd: CARDS 0.24),Harshal Patil | Sharad Panchal
-VA01612,What does the bank charge for lost or stolen card replacements?,CARDS,FRAUD,0.4129,two_queues,Close/ambiguous between FRAUD (0.41) and CHARGES (0.24),Harshal Patil | Sharad Panchal
-VA00692,Why hasn't my account updated?,TOPUPS,TRANSFERS,0.4008,negation,Contains negation; TRANSFERS=0.40 vs CHARGES=0.17,Harshal Patil | Sharad Panchal
-VA02045,is the brexit finalized yet,OUT_OF_SCOPE,TRANSFERS,0.3582,oos_as_banking,Out-of-scope query auto-routed to TRANSFERS (2nd: CARDS 0.22),Harshal Patil | Sharad Panchal
-VA01254,I was removing a dollar amount from my account and now don't have access to my card.,CASH,FRAUD,0.2638,negation,Contains negation; FRAUD=0.26 vs CHARGES=0.24,Harshal Patil | Sharad Panchal
-VA00913,Can I use this card at any ATM?,CASH,HUMAN,0.6909,two_queues,Below CASH threshold (0.70); handed to HUMAN (2nd: CARDS 0.22),Harshal Patil | Sharad Panchal
+VA02067,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.8892,oos_as_banking,"""countries"" pulls to country_support; no banking request",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01865,Why am I charged to get money from the ATM?,CHARGES,CASH,0.8094,two_queues,ATM fee: CHARGES (fee) vs CASH (ATM); queues.md lists ATMs under CASH,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA02022,how can i root an android phone,OUT_OF_SCOPE,FRAUD,0.7641,oos_as_banking,"""android phone"" pulls to lost_or_stolen_phone; OOS sent to the fraud desk",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00183,what currencies do you accept?,CHARGES,CARDS,0.7569,two_queues,Near-identical to VA00580/VA00584 whose gold is CARDS; source intents overlap,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01584,How can I put more money into my account?,TOPUPS,TRANSFERS,0.7367,two_queues,Top up (TOPUPS) vs money in by transfer (TRANSFERS),Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA02086,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.7268,oos_as_banking,"""come from"" pulls to verify_source_of_funds",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00580,What currencies can I use?,CARDS,CHARGES,0.7185,two_queues,"Mirror of VA00183 (gold CHARGES); same words, opposite gold",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01874,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.6824,two_queues,"ATM fee, same pattern as VA01865",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01971,Can I use my card in Austria?,ACCOUNT,CARDS,0.6363,two_queues,Card use abroad: card_acceptance (CARDS) vs country_support (ACCOUNT),Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00599,"Top up my card please, which y'all support?",CARDS,TOPUPS,0.6150,two_requests,Asks to top up and which cards are supported,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00584,Which currencies do you handle?,CARDS,CHARGES,0.5572,two_queues,Mirror of VA00183; currencies CARDS vs CHARGES,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00130,What is this fee debit on my account?,CHARGES,FRAUD,0.5346,two_queues,"""fee debit"" reads as unrecognised debit; FRAUD vs CHARGES, safe direction",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01189,My card payment has failed.,CARDS,CHARGES,0.5167,two_queues,"Failed payment: declined (CARDS) vs reverted (CHARGES), 0.52 vs 0.40",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00752,I need to update my phone number.,ACCOUNT,FRAUD,0.5139,other,"Word shortcut: ""phone"" is lost_or_stolen_phone in 79 of 85 training messages",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01963,What type of ID do you accept?,ACCOUNT,CARDS,0.5074,other,"""what type ... accept"" pulls to supported cards; ""ID"" ignored",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01248,Your machine took my card. How do I get it back?,CASH,CARDS,0.5018,other,"""card"" outweighs ""machine took""; queues.md puts card kept by machine in CASH",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA02041,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.5000,oos_as_banking,"""come from"" pulls to verify_source_of_funds",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01370,Why was my card payment reversed?,CHARGES,CARDS,0.4941,two_queues,Reversed vs declined; 0.49 vs 0.46,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00644,I refilled my account balance but got an error message.,TOPUPS,TRANSFERS,0.4819,unseen_word,"""refilled"" in 1 training message; ""error message"" pulls to TRANSFERS",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01974,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.4799,two_queues,Card mailed abroad: delivery (CARDS) vs country_support (ACCOUNT),Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01428,Payment did not process,TRANSFERS,FRAUD,0.4683,too_short,"Four words; second cause negation (""did not""); gold intent beneficiary_not_allowed looks doubtful",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01614,Is a physical charge extra,CARDS,CHARGES,0.4638,two_queues,Fee for a physical card: CHARGES vs CARDS,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01935,how do I get top up to work for my card,CARDS,TOPUPS,0.4603,label_noise,Gold intent apple_pay_or_google_pay but text is about top-up; predicted TOPUPS looks right,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA02063,are there any cybersecurity jobs available in pittsburgh,OUT_OF_SCOPE,ACCOUNT,0.4509,oos_as_banking,Place name pulls to country_support,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01255,lost my card in atm,CASH,FRAUD,0.4388,two_queues,Lost card (FRAUD per queues.md) vs card kept by ATM (CASH); bank rule 3 favours FRAUD,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA01612,What does the bank charge for lost or stolen card replacements?,CARDS,FRAUD,0.4129,other,"Fee question containing ""lost or stolen""; no fraud reported, fraud rule fired",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00144,There is a charge for 1£ on my statement.  I do not think that I bought anything that costed 1£.  What is going on?,CHARGES,FRAUD,0.3907,map_disagreement,"Reports a charge the customer did not make; bank rule 3 says FRAUD, gold CHARGES. Change request",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00735,I need to change my phone number.,ACCOUNT,FRAUD,0.3551,other,"Word shortcut ""phone"", as VA00752; fraud rule overrode top queue",Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00145,What is this €1 charge?,CHARGES,FRAUD,0.3522,two_queues,Unknown small charge: FRAUD vs CHARGES; fraud rule overrode top queue,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending
+VA00164,How long until I see a cash withdrawal?,CASH,FRAUD,0.3036,other,Top queue CASH was correct; fraud rule (P(FRAUD) 0.30) overrode it,Tagger 1: Role 2 (Shivam Singh) | Tagger 2: Role 3 (Vasudev) - pending

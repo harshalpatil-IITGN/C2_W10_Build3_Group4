@@ -1,0 +1,50 @@
+{
+  "split": "data/splits/val.csv",
+  "model": "models/tfidf_logreg_bundle.joblib",
+  "score": "sum of the FRAUD-queue intent probabilities",
+  "positives": 159,
+  "negatives": 1937,
+  "auc_fraud_vs_rest": 0.9962,
+  "at_fraud_guard_cutoff": {
+    "cutoff": 0.2,
+    "fraud_caught": 146,
+    "fraud_total": 159,
+    "non_fraud_flagged": 19,
+    "non_fraud_total": 1937
+  },
+  "at_fraud_auto_cutoff": {
+    "cutoff": 0.25,
+    "fraud_caught": 142,
+    "fraud_total": 159,
+    "non_fraud_flagged": 13,
+    "non_fraud_total": 1937
+  },
+  "lowest_scored_fraud_messages": [
+    {
+      "id": "VA00927",
+      "p_fraud": 0.0627,
+      "text": "what is the matter?"
+    },
+    {
+      "id": "VA00300",
+      "p_fraud": 0.0809,
+      "text": "Are you able to guide me to my card's location?"
+    },
+    {
+      "id": "VA00720",
+      "p_fraud": 0.106,
+      "text": "A random charge got added to my card"
+    },
+    {
+      "id": "VA00936",
+      "p_fraud": 0.1207,
+      "text": "How long after I receive my statement can I dispute payments on it?"
+    },
+    {
+      "id": "VA00713",
+      "p_fraud": 0.126,
+      "text": "This card payment isn't is recognition."
+    }
+  ],
+  "note": "AUC is ranking quality over all cut-offs. The client terms are judged at one operating point, so read the two cut-off rows, not the AUC, for the fraud term."
+}

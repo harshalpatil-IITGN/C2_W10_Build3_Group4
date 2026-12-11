@@ -34,7 +34,7 @@ plt.rcParams.update({
 
 def cost_chart():
     s = pd.read_csv(VAL_RESULTS / "threshold_sweep.csv")
-    chosen = json.loads((VAL_RESULTS / "fraud_two_cutoffs.json").read_text())
+    chosen = json.loads((VAL_RESULTS / "w14_oos78.json").read_text())
     parts = [
         ("Handed to a person (Rs 12 each)", s.humans * 12, BLUE),
         ("Wrong queue (Rs 40 each)", s.mis * 40, AQUA),
@@ -53,7 +53,7 @@ def cost_chart():
     ax.text(0.975, 12300, "Bank limit: below Rs 12,000", ha="right", color=INK)
     best = s.loc[s.cost.idxmin()]
     ax.annotate(f"Cheapest single cut-off {best.threshold:.2f}: Rs {best.cost:,.0f}\n"
-                f"Chosen, 0.45 plus fraud rule: Rs {chosen['cost']:,.0f}",
+                f"Chosen (DEC-005 model, same cut-offs): Rs {chosen['cost']:,.0f}",
                 xy=(best.threshold, best.cost + 200), xytext=(0.47, 8200),
                 arrowprops={"arrowstyle": "-", "color": MUTED})
     ax.set_xticks(s.threshold[1::2])
@@ -70,24 +70,24 @@ def cost_chart():
 
 
 def oos_histogram():
-    bundle = joblib.load(ROOT / "models" / "tfidf_logreg_bundle.joblib")
+    bundle, cuts = load()
     val = pd.read_csv(ROOT / "data" / "splits" / "val.csv").fillna("")
     queues = bundle["queues"]
     probs = bundle["model"].predict_proba(bundle["vectorizer"].transform(val.text.astype(str)))
     qprobs = np.zeros((len(val), len(queues)))
-    for j, intent in enumerate(bundle["model"].classes_):
-        qprobs[:, queues.index(bundle["intent_to_queue"][intent])] += probs[:, j]
+    for j, label in enumerate(bundle["model"].classes_):
+        if label != bundle["oos_label"]:
+            qprobs[:, queues.index(bundle["intent_to_queue"][label])] += probs[:, j]
     top_p = qprobs.max(axis=1)
 
     # The saved model must reproduce the scored predictions before we chart it.
-    _, cuts = load()
     pred = [route(text, bundle, cuts)[0] for text in val.text.astype(str)]
-    scored = pd.read_csv(VAL_RESULTS / "fraud_two_cutoffs.csv")
+    scored = pd.read_csv(VAL_RESULTS / "w14_oos78.csv")
     differ = int((np.array(pred) != scored.queue.to_numpy()).sum())
     assert differ == 0, f"saved model disagrees with the scored predictions on {differ} rows"
 
     oos = (val.queue == "OUT_OF_SCOPE").to_numpy()
-    cut = bundle["threshold"]
+    cut = cuts["global_threshold"]
     fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True, sharey=True)
     bins = np.linspace(0, 1, 21)
     for ax, mask, colour, name in [(axes[0], ~oos, BLUE, "Banking messages"),
