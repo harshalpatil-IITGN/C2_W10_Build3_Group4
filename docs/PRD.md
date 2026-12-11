@@ -156,7 +156,7 @@ The log (`results/test_runs.log`) also holds one run of a second neural variant,
 | Threshold chosen on the frozen test by accident | Low | Invalidates the evidence | Thresholds were chosen on validation; the frozen test ran on 11 Dec and no setting of the selected system changed afterwards | Harshal |
 | A teammate cannot explain a merged part | Medium | Lower individual marks | Read every merged pull request; viva rehearsal | All |
 | Validation split changes after the gate | Low | Comparisons become unfair | `data/splits/val.csv` is unchanged and the neural files use the same validation ids (checked 11 Dec) | Harshal |
-| `v1-freeze` tag later than planned | High | The presented version is not fixed | Results are in `results/final/`; tag once the documents are final | Harshal |
-| Neural frozen-test runs cite a commit that is not in the pushed history (`3d0f0ba`) | Open | Those two runs cannot be traced to code | Neural Model Owner to push the commit or explain it; no rerun | Vasudev |
+| `v1-freeze` tag later than planned | Resolved | The presented version is not fixed | `v1-freeze` is set at commit `0a4ce9e`, with the results in `results/final/` | Harshal |
+| Neural frozen-test runs cite a commit that is not in the pushed history (`3d0f0ba`) | Open | The code that ran cannot be identified | Model A's predictions were regenerated from `v1-freeze` on 11 Dec, without scoring, and match the logged fingerprint (`4b4dac05f0c9`); `neural_d` was not checked. Neural Model Owner to push the commit or explain it; no rerun | Vasudev |
 | Fraud message scores just under the 0.20 guard | Medium | A fraud message reaches another queue (field B09; 13 validation fraud messages are close) | Report it as a limitation; first candidate for any later change | Shivam |
 | Neural model unfinished or not saved | Resolved | Cannot demonstrate or compare the neural model | `models/neural_a.pt` is saved and runs through `src/predict_neural_a.py` | Vasudev |
