@@ -1,0 +1,18 @@
+{
+  "candidates": [
+    {
+      "config": "a1",
+      "val_cost": 4246.18,
+      "field_a_fraud_missed": 15,
+      "passes": true
+    },
+    {
+      "config": "a2",
+      "val_cost": 4461.83,
+      "field_a_fraud_missed": 13,
+      "passes": true
+    }
+  ],
+  "candidate": null,
+  "replace_baseline": false
+}

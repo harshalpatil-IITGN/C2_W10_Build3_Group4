@@ -1,0 +1,3 @@
+config,best_epoch,stop_epoch,val_loss,val_intent_accuracy,val_mean_confidence,val_cost,passes,field_a_fraud_missed
+a1,30,30,0.6027245158422925,0.8557114228456913,0.7435606572336567,4246.18,True,15
+a2,30,30,0.7163703114331844,0.8547094188376754,0.6521703231788589,4461.83,True,13

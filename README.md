@@ -66,6 +66,8 @@ A message goes through `src/predict.py`, which sends empty or unrecognisable tex
 
 **Stopping rule for the neural model:** Stop after `patience=5` consecutive epochs without a validation cross-entropy loss improvement of more than `min_delta=0.0` (hard cap `max_epochs=60`), keeping the weights from the best epoch rather than the last. Model C v2 stopped at epoch 38 and kept the best weights from epoch 33 (`val_loss = 0.4863`, calibrated `NLL = 0.4673`).
 
+The separate [A1/A2 neural plan experiment](docs/NEURAL_PLAN_IMPLEMENTATION.md) uses the fixed `data/splits/` files, train-only vocabulary, raw softmax routing, and a 30-epoch / 3-epoch patience stopping rule. Its artifacts live under `results/val/neural/` and `models/neural_a1.pt` / `models/neural_a2.pt`; it does not change the Model C v2 figures above.
+
 ## Three-system comparison on validation
 
 Each system at its own operating point on `data/splits/val.csv` (`2,096` messages: `159` fraud, `100` out-of-scope), copied from the scorer JSON files:

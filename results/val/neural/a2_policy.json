@@ -1,0 +1,12 @@
+{
+  "threshold": 0.75,
+  "fraud_rule": "human_020_fraud_025",
+  "fraud_guard": 0.2,
+  "fraud_auto": 0.25,
+  "cost": 4461.83,
+  "auto": 1600,
+  "mis": 35,
+  "fraud_missed": 1,
+  "oos_auto": 7,
+  "all_terms_pass": true
+}
